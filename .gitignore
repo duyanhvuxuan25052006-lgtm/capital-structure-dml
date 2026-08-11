@@ -11,6 +11,8 @@ build/
 venv/
 env/
 .env/
+.env
+.enb
 
 # IDE and editors
 .vscode/
@@ -32,3 +34,6 @@ desktop.ini
 
 # Resumable CafeF page-level cache (aggregate snapshot is versionable)
 data/raw/cafef_cache/
+
+# Resumable VCI v2 API cache (aggregate CSV snapshots are versionable)
+data/raw/vci_v2_cache/

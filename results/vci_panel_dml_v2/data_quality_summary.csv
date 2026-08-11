@@ -1,0 +1,13 @@
+﻿metric,value
+historical_security_master,924
+verified_hose_hnx_securities,750
+listing_windows,785
+delisted_or_transferred_windows,90
+master_rows,18618
+master_firms,677
+analysis_rows,17362
+analysis_firms,673
+accounting_rows_invalid,19
+accounting_identity_error_gt_5pct,2
+low_coverage_periods,"2018-Q1,2021-Q2,2021-Q3"
+continuously_listed_firms,511

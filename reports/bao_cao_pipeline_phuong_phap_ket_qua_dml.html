@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo pipeline, phương pháp và kết quả Panel DML</title>
+  <style>
+    :root {
+      --ink: #18212b;
+      --muted: #5d6873;
+      --paper: #ffffff;
+      --bg: #f3f6f7;
+      --line: #d6dde2;
+      --teal: #0b7b7d;
+      --teal-soft: #e8f4f3;
+      --blue: #336aa5;
+      --blue-soft: #edf4fb;
+      --gold: #a8770b;
+      --gold-soft: #fff6dd;
+      --red: #b34a37;
+      --red-soft: #faeeeb;
+      --green: #33764b;
+      --green-soft: #ecf5ef;
+      --shadow: 0 8px 24px rgba(24, 33, 43, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      letter-spacing: 0;
+    }
+
+    h1, h2, h3, p, li, td, code, .equation { overflow-wrap: anywhere; }
+    h1, h2, h3 { margin-top: 0; letter-spacing: 0; }
+    h1 { max-width: 980px; margin-bottom: 15px; font-size: clamp(36px, 5vw, 60px); line-height: 1.08; }
+    h2 { margin-bottom: 18px; font-size: 28px; line-height: 1.2; }
+    h3 { margin-bottom: 9px; font-size: 18px; line-height: 1.3; }
+    p { margin-top: 0; }
+    a { color: var(--blue); text-underline-offset: 3px; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      min-width: 0;
+      margin: 0 auto;
+    }
+
+    .masthead {
+      padding: 46px 0 36px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 900px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 8px 0;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      color: var(--ink);
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 680;
+      text-decoration: none;
+    }
+
+    .nav a:hover { color: #075b5e; background: var(--teal-soft); }
+    main { padding: 30px 0 58px; }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-result {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 27px;
+      align-items: start;
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid #afd2d1;
+      border-left: 6px solid var(--teal);
+      border-radius: 7px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-result > *, .grid-2 > *, .grid-3 > *, .kpis > *, .pipeline > * { min-width: 0; }
+    .hero-result p { margin-bottom: 0; }
+
+    .hero-side {
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .small-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+      text-transform: uppercase;
+    }
+
+    .big-number {
+      display: block;
+      margin: 5px 0 7px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note { color: var(--muted); font-size: 13px; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .kpi {
+      min-height: 118px;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .panel {
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .panel h3 { margin-bottom: 12px; }
+    .clean-list { margin: 12px 0 0; padding-left: 20px; }
+    .clean-list li { margin-bottom: 8px; }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: pipeline;
+    }
+
+    .pipe-step {
+      position: relative;
+      min-height: 184px;
+      padding: 46px 15px 15px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal);
+      border-radius: 6px;
+    }
+
+    .pipe-step::before {
+      counter-increment: pipeline;
+      content: counter(pipeline);
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      width: 25px;
+      height: 25px;
+      color: white;
+      background: var(--ink);
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 760;
+      line-height: 25px;
+      text-align: center;
+    }
+
+    .pipe-step h3 { font-size: 15px; }
+    .pipe-step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .equation-block {
+      margin: 16px 0;
+      padding: 20px;
+      overflow-x: auto;
+      background: #fbfcfd;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 5px;
+    }
+
+    .equation {
+      min-width: max-content;
+      color: #172b43;
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .equation .hat { text-decoration: overline; }
+    .equation-caption {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .formula-card {
+      min-height: 176px;
+      padding: 19px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 6px;
+    }
+
+    .formula-card .equation {
+      min-width: 0;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .formula-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #39444e;
+      background: #edf2f3;
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .negative { color: var(--red); font-weight: 760; }
+    .positive { color: var(--green); font-weight: 760; }
+    .muted { color: var(--muted); }
+
+    .callout {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: var(--teal-soft);
+      border-left: 5px solid var(--teal);
+      border-radius: 5px;
+    }
+
+    .callout.warning { background: var(--gold-soft); border-left-color: var(--gold); }
+    .callout.danger { background: var(--red-soft); border-left-color: var(--red); }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .fold-visual {
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .fold-row {
+      display: grid;
+      grid-template-columns: 74px repeat(5, minmax(42px, 1fr));
+      gap: 6px;
+      align-items: center;
+      margin: 9px 0;
+    }
+
+    .fold-row span:first-child { font-size: 12px; font-weight: 720; }
+
+    .fold-cell {
+      height: 33px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 33px;
+      text-align: center;
+    }
+
+    .train { color: #205c37; background: var(--green-soft); }
+    .test { color: #7a5507; background: var(--gold-soft); border: 1px solid #d7b75f; }
+
+    .coef-chart {
+      position: relative;
+      padding: 24px 24px 20px 190px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .zero-axis {
+      position: absolute;
+      top: 20px;
+      bottom: 36px;
+      left: 66.7%;
+      width: 1px;
+      background: #7e8992;
+    }
+
+    .coef-row {
+      position: relative;
+      height: 58px;
+      border-bottom: 1px dashed #dce2e6;
+    }
+
+    .coef-row:last-of-type { border-bottom: 0; }
+
+    .coef-label {
+      position: absolute;
+      top: 17px;
+      right: calc(100% + 20px);
+      width: 165px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .ci {
+      position: absolute;
+      top: 27px;
+      height: 4px;
+      border-radius: 3px;
+      background: var(--blue);
+    }
+
+    .dot {
+      position: absolute;
+      top: 21px;
+      width: 15px;
+      height: 15px;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 1px rgba(24, 33, 43, 0.25);
+    }
+
+    .ci-main { left: 30.7%; width: 29.0%; }
+    .dot-main { left: 45.2%; }
+    .ci-ibd { left: 3.1%; width: 25.1%; background: var(--red); }
+    .dot-ibd { left: 15.6%; background: var(--red); }
+    .ci-op { left: 62.1%; width: 30.9%; background: var(--gold); }
+    .dot-op { left: 77.6%; background: var(--gold); }
+    .ci-next { left: 37.7%; width: 33.3%; background: var(--teal); }
+    .dot-next { left: 54.4%; background: var(--teal); }
+
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .coverage-bars { padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; }
+    .coverage-row { display: grid; grid-template-columns: 92px 1fr 72px; gap: 10px; align-items: center; margin: 12px 0; }
+    .coverage-track { height: 24px; overflow: hidden; background: #e7ecef; border-radius: 4px; }
+    .coverage-fill { height: 100%; border-radius: 4px; background: var(--teal); }
+    .cov-q1 { width: 92.6%; }
+    .cov-q2 { width: 14.3%; background: var(--red); }
+    .cov-q3 { width: 14.1%; background: var(--gold); }
+    .cov-q4 { width: 91.3%; }
+
+    .script {
+      padding: 18px 20px;
+      overflow-x: auto;
+      color: #dfe8ee;
+      background: #1d2730;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre;
+    }
+
+    code {
+      padding: 2px 5px;
+      background: #edf1f3;
+      border-radius: 3px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+    }
+
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 1000px) {
+      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-result, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero-side {
+        padding: 20px 0 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 22px, 1180px); }
+      .masthead { padding-top: 30px; }
+      h1 { font-size: 34px; }
+      h2 { font-size: 23px; }
+      .kpis, .pipeline { grid-template-columns: 1fr; }
+      .fold-row { grid-template-columns: 58px repeat(5, minmax(34px, 1fr)); gap: 3px; }
+      .fold-cell { font-size: 9px; }
+      .coef-chart { padding-left: 110px; }
+      .coef-label { width: 90px; font-size: 10px; }
+      .coverage-row { grid-template-columns: 72px 1fr 58px; }
+    }
+
+    @media print {
+      body { background: white; font-size: 10.5pt; }
+      .page { width: 100%; }
+      .nav { display: none; }
+      .masthead { padding-top: 0; }
+      section { break-inside: avoid; }
+      .hero-result, .panel, .kpi, .pipe-step, .formula-card, .table-wrap,
+      .fold-visual, .coef-chart, .coverage-bars { box-shadow: none; }
+      a { color: var(--ink); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page">
+      <p class="eyebrow">Báo cáo phương pháp nghiên cứu và kết quả thực nghiệm</p>
+      <h1>Cấu trúc vốn và hiệu quả hoạt động doanh nghiệp</h1>
+      <p class="lead">
+        Pipeline dữ liệu lịch sử HOSE-HNX, phương trình Panel Double Machine Learning,
+        công thức biến và kết quả ước lượng từ VCI giai đoạn 2018-Q1 đến 2025-Q4.
+      </p>
+      <div class="meta">
+        <span>Nguồn chính: VCI</span>
+        <span>Đối tượng: doanh nghiệp phi tài chính HOSE-HNX</span>
+        <span>Mô hình: DoubleMLPLPR, Random Forest</span>
+        <span>Ngày lập: 16/07/2026</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Mục lục báo cáo">
+    <div class="page nav-inner">
+      <a href="#tong-quan">Tổng quan</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#bien-so">Công thức biến</a>
+      <a href="#mo-hinh">Phương trình DML</a>
+      <a href="#ket-qua">Kết quả</a>
+      <a href="#robustness">Robustness</a>
+      <a href="#placebo">Placebo</a>
+      <a href="#ba-san">Ba sàn</a>
+      <a href="#ket-luan">Kết luận</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section id="tong-quan">
+      <div class="hero-result">
+        <div>
+          <p class="eyebrow">Câu hỏi nghiên cứu</p>
+          <h2>Leverage cao hơn có gắn với ROA thấp hơn trong kỳ sau không?</h2>
+          <p>
+            Đặc tả chính sử dụng tổng nợ phải trả trên tổng tài sản trễ một quý để giải thích
+            ROA hiện tại. Controls cũng được lấy trễ, đặc điểm bất biến của doanh nghiệp được
+            xử lý bằng panel transformation và sai số chuẩn được cluster theo doanh nghiệp.
+          </p>
+        </div>
+        <div class="hero-side">
+          <span class="small-label">Hệ số chính</span>
+          <span class="big-number">θ = -0,02571</span>
+          <p class="note">Cluster SE = 0,00889; p = 0,00382; CI 95% = [-0,04313; -0,00829].</p>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <strong>16.808</strong>
+          <span>Quan sát trong mô hình chính</span>
+        </div>
+        <div class="kpi">
+          <strong>622</strong>
+          <span>Doanh nghiệp trong mô hình chính</span>
+        </div>
+        <div class="kpi">
+          <strong>29</strong>
+          <span>Quý được sử dụng sau kiểm tra coverage</span>
+        </div>
+        <div class="kpi">
+          <strong>-0,257 pp</strong>
+          <span>ROA tương ứng khi leverage tăng 10 điểm phần trăm</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Pipeline nghiên cứu từ dữ liệu đến kết quả</h2>
+      <div class="pipeline">
+        <article class="pipe-step">
+          <h3>Xác định universe</h3>
+          <p>Lấy snapshot VCI, giữ cổ phiếu HOSE/HNX và các mã delisted có thể xác minh lịch sử.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Tải dữ liệu nguồn</h3>
+          <p>Tải details, listing events, financial ratios TTM và balance sheet cho từng mã.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Dựng listing windows</h3>
+          <p>Dùng ngày niêm yết, chuyển sàn và hủy niêm yết để xác định sàn thực tế ở từng quý.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Lọc phi tài chính</h3>
+          <p>Loại ngân hàng, bảo hiểm, chứng khoán và các doanh nghiệp tài chính có cấu trúc nợ đặc thù.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Ghép panel</h3>
+          <p>Ghép tỷ số tài chính, BCTC, hồ sơ doanh nghiệp và cửa sổ niêm yết theo ticker-quarter.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Kiểm tra kế toán</h3>
+          <p>Kiểm tra tài sản dương, nợ không âm và phương trình Assets = Liabilities + Equity.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Tạo biến nghiên cứu</h3>
+          <p>Tạo leverage, interest-bearing debt, operating ROA, biến trễ, lead placebo và ROA t+4.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Kiểm tra coverage</h3>
+          <p>Tính số doanh nghiệp đủ biến trên số doanh nghiệp đủ điều kiện niêm yết trong từng quý.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Panel DML</h3>
+          <p>Winsor 1%-99%, tối thiểu 12 quý, 5 group folds, 2 repetitions và Random Forest.</p>
+        </article>
+        <article class="pipe-step">
+          <h3>Diagnostics</h3>
+          <p>Chạy cluster inference, OOF R², robustness, placebo, sensitivity và kiểm định hai sàn.</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="panel">
+          <h3>Quy mô dữ liệu qua các tầng</h3>
+          <table style="min-width: 0;">
+            <tbody>
+              <tr><td>Security master</td><td class="num">924 mã</td></tr>
+              <tr><td>Xác minh được cửa sổ HOSE/HNX</td><td class="num">750 mã</td></tr>
+              <tr><td>Số listing windows</td><td class="num">785</td></tr>
+              <tr><td>Master panel</td><td class="num">18.618 dòng / 677 DN</td></tr>
+              <tr><td>Analysis panel</td><td class="num">17.362 dòng / 673 DN</td></tr>
+              <tr><td>Mô hình chính</td><td class="num">16.808 dòng / 622 DN</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="coverage-bars">
+          <h3>Ví dụ coverage quanh quý thiếu dữ liệu</h3>
+          <div class="coverage-row">
+            <span>2021-Q1</span>
+            <div class="coverage-track"><div class="coverage-fill cov-q1"></div></div>
+            <span class="num">92,6%</span>
+          </div>
+          <div class="coverage-row">
+            <span>2021-Q2</span>
+            <div class="coverage-track"><div class="coverage-fill cov-q2"></div></div>
+            <span class="num">14,3%</span>
+          </div>
+          <div class="coverage-row">
+            <span>2021-Q3</span>
+            <div class="coverage-track"><div class="coverage-fill cov-q3"></div></div>
+            <span class="num">14,1%</span>
+          </div>
+          <div class="coverage-row">
+            <span>2021-Q4</span>
+            <div class="coverage-track"><div class="coverage-fill cov-q4"></div></div>
+            <span class="num">91,3%</span>
+          </div>
+          <p class="note">
+            2021-Q2 là source outage; 2021-Q3 thiếu do các biến trễ lấy từ Q2.
+            Hai quý này bị loại theo ngưỡng coverage 50%.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bien-so">
+      <h2>Công thức xây dựng biến</h2>
+      <div class="grid-3">
+        <article class="formula-card">
+          <h3>Kiểm tra phương trình kế toán</h3>
+          <div class="equation">
+            Error<sub>it</sub> =
+            |A<sub>it</sub> - L<sub>it</sub> - E<sub>it</sub>| / A<sub>it</sub>
+          </div>
+          <p>Chấp nhận khi tổng tài sản dương và sai lệch không vượt quá 5% tổng tài sản.</p>
+        </article>
+
+        <article class="formula-card">
+          <h3>Tổng nợ trên tài sản</h3>
+          <div class="equation">
+            Lev<sub>it</sub> = L<sub>it</sub> / A<sub>it</sub>
+          </div>
+          <p>Đây là treatment chính, bao gồm cả nợ vay và công nợ hoạt động.</p>
+        </article>
+
+        <article class="formula-card">
+          <h3>Nợ vay chịu lãi trên tài sản</h3>
+          <div class="equation">
+            IBD<sub>it</sub> =
+            (STB<sub>it</sub> + LTB<sub>it</sub>) / A<sub>it</sub>
+          </div>
+          <p>STB là vay ngắn hạn; LTB là vay dài hạn. Biến này gần khái niệm cấu trúc vốn hơn.</p>
+        </article>
+
+        <article class="formula-card">
+          <h3>Operating ROA</h3>
+          <div class="equation">
+            OpROA<sub>it</sub> =
+            EBIT<sub>it</sub> /
+            [(A<sub>it</sub> + A<sub>i,t-4</sub>)/2]
+          </div>
+          <p>Dùng EBIT TTM chia cho tài sản bình quân hiện tại và cùng quý năm trước.</p>
+        </article>
+
+        <article class="formula-card">
+          <h3>ROA năm tiếp theo</h3>
+          <div class="equation">
+            FutureROA<sub>it</sub> = ROA<sub>i,t+4</sub>
+          </div>
+          <p>Dùng để kiểm tra liệu leverage hiện tại có liên hệ với hiệu quả sau bốn quý hay không.</p>
+        </article>
+
+        <article class="formula-card">
+          <h3>Biến trễ chính xác</h3>
+          <div class="equation">
+            LevLag<sub>it</sub> = Lev<sub>i,t-1</sub>
+          </div>
+          <p>Chỉ tạo lag khi hai quý thực sự liên tiếp; không nối 2021-Q1 trực tiếp sang 2021-Q4.</p>
+        </article>
+      </div>
+
+      <div class="callout warning">
+        <p>
+          <strong>Thứ tự xử lý:</strong> các dòng sai phương trình kế toán bị loại trước
+          winsorization. Winsorization chỉ giới hạn ảnh hưởng của ngoại lai, không được dùng
+          để che lỗi BCTC.
+        </p>
+      </div>
+    </section>
+
+    <section id="mo-hinh">
+      <h2>Phương trình Panel Double Machine Learning</h2>
+
+      <h3>1. Mô hình cấu trúc</h3>
+      <div class="equation-block">
+        <div class="equation">
+          ROA<sub>it</sub> =
+          θ Lev<sub>i,t-1</sub> +
+          g<sub>0</sub>(X<sub>i,t-1</sub>, Quarter<sub>t</sub>) +
+          α<sub>i</sub> + U<sub>it</sub>
+        </div>
+        <div class="equation">
+          Lev<sub>i,t-1</sub> =
+          m<sub>0</sub>(X<sub>i,t-1</sub>, Quarter<sub>t</sub>) +
+          γ<sub>i</sub> + V<sub>it</sub>
+        </div>
+        <p class="equation-caption">
+          α<sub>i</sub> và γ<sub>i</sub> biểu diễn dị biệt bất biến của doanh nghiệp;
+          g<sub>0</sub> và m<sub>0</sub> được học bằng Random Forest.
+        </p>
+      </div>
+
+      <p>
+        Vector controls trễ là:
+        <code>X(i,t-1) = [current ratio, quick ratio, asset turnover, gross margin, log market cap]</code>.
+        Quarter dummies kiểm soát cú sốc chung theo thời gian.
+      </p>
+
+      <h3>2. Partialling-out trong DML</h3>
+      <div class="equation-block">
+        <div class="equation">
+          Ỹ<sub>it</sub> =
+          Y<sub>it</sub> - <span class="hat">l</span>(X<sub>it</sub>),
+          &nbsp;&nbsp;
+          D̃<sub>it</sub> =
+          D<sub>it</sub> - <span class="hat">m</span>(X<sub>it</sub>)
+        </div>
+        <div class="equation">
+          θ̂ =
+          Σ D̃<sub>it</sub>Ỹ<sub>it</sub> /
+          Σ D̃<sub>it</sub><sup>2</sup>
+        </div>
+        <p class="equation-caption">
+          Biểu thức thứ hai là trực giác của partialling-out sau khi panel transformation;
+          phần mềm dùng orthogonal score và cross-fitting để ước lượng.
+        </p>
+      </div>
+
+      <h3>3. Within-group panel transformation</h3>
+      <div class="equation-block">
+        <div class="equation">
+          Z̈<sub>it</sub> = Z<sub>it</sub> - Z̄<sub>i</sub>
+        </div>
+        <p class="equation-caption">
+          Đặc tả chính dùng <code>DoubleMLPLPR(approach="wg_approx")</code> để loại phần bất biến
+          theo doanh nghiệp mà không nối sai các quý nằm hai phía của khoảng trống dữ liệu.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="fold-visual">
+          <h3>Group cross-fitting theo doanh nghiệp</h3>
+          <div class="fold-row">
+            <span>Fold 1</span>
+            <span class="fold-cell test">Test</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span>
+          </div>
+          <div class="fold-row">
+            <span>Fold 2</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell test">Test</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span>
+          </div>
+          <div class="fold-row">
+            <span>Fold 3</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell test">Test</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span>
+          </div>
+          <div class="fold-row">
+            <span>Fold 4</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell test">Test</span>
+            <span class="fold-cell train">Train</span>
+          </div>
+          <div class="fold-row">
+            <span>Fold 5</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell train">Train</span><span class="fold-cell train">Train</span>
+            <span class="fold-cell test">Test</span>
+          </div>
+          <p class="note">
+            Mỗi khối biểu diễn một nhóm doanh nghiệp. Toàn bộ quý của cùng ticker luôn ở cùng phía
+            train hoặc test, tránh rò rỉ dữ liệu.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Cấu hình mô hình</h3>
+          <table style="min-width: 0;">
+            <tbody>
+              <tr><td>Panel estimator</td><td><code>DoubleMLPLPR</code></td></tr>
+              <tr><td>Approach</td><td><code>wg_approx</code></td></tr>
+              <tr><td>Learner</td><td>Random Forest Regressor</td></tr>
+              <tr><td>Số cây</td><td class="num">120</td></tr>
+              <tr><td>Độ sâu tối đa</td><td class="num">7</td></tr>
+              <tr><td>Min samples/leaf</td><td class="num">6</td></tr>
+              <tr><td>Cross-fitting</td><td>5 folds × 2 repetitions</td></tr>
+              <tr><td>Cluster inference</td><td>Ticker / doanh nghiệp</td></tr>
+              <tr><td>Winsor chính</td><td>1%-99%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 24px;">4. Sai số chuẩn cluster</h3>
+      <div class="equation-block">
+        <div class="equation">
+          SE<sub>cluster</sub>(θ̂) =
+          √[ Var̂<sub>firm-cluster</sub>(θ̂) ]
+        </div>
+        <div class="equation">
+          CI<sub>95%</sub> = θ̂ ± 1,96 × SE<sub>cluster</sub>
+        </div>
+        <p class="equation-caption">
+          Cluster SE cho phép sai số của các quý trong cùng doanh nghiệp có tương quan.
+          Nếu dùng i.i.d. SE, độ bất định thường bị đánh giá thấp.
+        </p>
+      </div>
+    </section>
+
+    <section id="ket-qua">
+      <h2>Thay hệ số ước lượng vào phương trình</h2>
+
+      <h3>Mô hình chính: tổng nợ trễ → ROA</h3>
+      <div class="equation-block">
+        <div class="equation">
+          ROA<sub>it</sub> =
+          <strong>-0,02571</strong> Lev<sub>i,t-1</sub> +
+          ĝ(X<sub>i,t-1</sub>, Quarter<sub>t</sub>) +
+          α̂<sub>i</sub> + ε̂<sub>it</sub>
+        </div>
+        <p class="equation-caption">
+          SE cluster = 0,00889; p = 0,00382; CI 95% = [-0,04313; -0,00829].
+        </p>
+      </div>
+
+      <div class="equation-block">
+        <div class="equation">
+          ΔLev = 0,10
+          &nbsp;⇒&nbsp;
+          ΔROA = -0,02571 × 0,10 = -0,002571
+        </div>
+        <div class="equation">
+          -0,002571 × 100 = <strong>-0,2571 điểm phần trăm ROA</strong>
+        </div>
+        <p class="equation-caption">
+          Đây là thay đổi liên hệ có điều kiện theo thang đo của mô hình, không phải dự báo chắc chắn
+          cho từng doanh nghiệp.
+        </p>
+      </div>
+
+      <h3>Treatment thay thế: nợ vay chịu lãi trễ → ROA</h3>
+      <div class="equation-block">
+        <div class="equation">
+          ROA<sub>it</sub> =
+          <strong>-0,06128</strong> IBD<sub>i,t-1</sub> +
+          ĝ(X<sub>i,t-1</sub>, Quarter<sub>t</sub>) +
+          α̂<sub>i</sub> + ε̂<sub>it</sub>
+        </div>
+        <p class="equation-caption">
+          SE cluster = 0,00768; p &lt; 0,001; tăng IBD/assets 10 điểm phần trăm
+          gắn với ROA thấp hơn khoảng 0,613 điểm phần trăm.
+        </p>
+      </div>
+
+      <div class="coef-chart" role="img" aria-label="Khoảng tin cậy các mô hình chính và outcome thay thế">
+        <div class="zero-axis" aria-hidden="true"></div>
+        <div class="coef-row">
+          <span class="coef-label">Tổng nợ trễ → ROA</span>
+          <span class="ci ci-main"></span><span class="dot dot-main"></span>
+        </div>
+        <div class="coef-row">
+          <span class="coef-label">Nợ vay trễ → ROA</span>
+          <span class="ci ci-ibd"></span><span class="dot dot-ibd"></span>
+        </div>
+        <div class="coef-row">
+          <span class="coef-label">Tổng nợ trễ → OpROA</span>
+          <span class="ci ci-op"></span><span class="dot dot-op"></span>
+        </div>
+        <div class="coef-row">
+          <span class="coef-label">Tổng nợ → ROA t+4</span>
+          <span class="ci ci-next"></span><span class="dot dot-next"></span>
+        </div>
+        <div class="ticks">
+          <span>-0,08</span><span>-0,06</span><span>-0,04</span><span>-0,02</span><span>0</span><span>0,02</span><span>0,04</span>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Đặc tả</th>
+              <th class="num">Theta</th>
+              <th class="num">Cluster SE</th>
+              <th class="num">p-value</th>
+              <th class="num">CI 95%</th>
+              <th class="num">N / DN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tổng nợ trễ → ROA</td>
+              <td class="num negative">-0,02571</td>
+              <td class="num">0,00889</td>
+              <td class="num">0,00382</td>
+              <td class="num">[-0,04313; -0,00829]</td>
+              <td class="num">16.808 / 622</td>
+            </tr>
+            <tr>
+              <td>Nợ vay chịu lãi trễ → ROA</td>
+              <td class="num negative">-0,06128</td>
+              <td class="num">0,00768</td>
+              <td class="num">&lt;0,001</td>
+              <td class="num">[-0,07634; -0,04622]</td>
+              <td class="num">16.808 / 622</td>
+            </tr>
+            <tr>
+              <td>Tổng nợ trễ → Operating ROA</td>
+              <td class="num positive">0,01306</td>
+              <td class="num">0,00946</td>
+              <td class="num">0,16711</td>
+              <td class="num">[-0,00547; 0,03160]</td>
+              <td class="num">13.200 / 603</td>
+            </tr>
+            <tr>
+              <td>Nợ vay chịu lãi trễ → Operating ROA</td>
+              <td class="num">-0,00809</td>
+              <td class="num">0,00778</td>
+              <td class="num">0,29843</td>
+              <td class="num">[-0,02335; 0,00716]</td>
+              <td class="num">13.200 / 603</td>
+            </tr>
+            <tr>
+              <td>Tổng nợ hiện tại → ROA năm tiếp theo</td>
+              <td class="num">-0,01476</td>
+              <td class="num">0,01020</td>
+              <td class="num">0,14787</td>
+              <td class="num">[-0,03475; 0,00523]</td>
+              <td class="num">12.189 / 601</td>
+            </tr>
+            <tr>
+              <td>Benchmark cùng kỳ, đã sửa cluster SE</td>
+              <td class="num negative">-0,03911</td>
+              <td class="num">0,00875</td>
+              <td class="num">&lt;0,001</td>
+              <td class="num">[-0,05626; -0,02196]</td>
+              <td class="num">17.100 / 627</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p>
+          <strong>Diễn giải cân bằng:</strong> tổng nợ và nợ vay chịu lãi trễ đều có hệ số âm đối với ROA.
+          Tuy nhiên, Operating ROA và ROA năm tiếp theo chưa có ý nghĩa thống kê, nên chưa xác nhận rõ
+          kênh suy giảm hiệu quả vận hành hoặc tác động kéo dài.
+        </p>
+      </div>
+    </section>
+
+    <section id="robustness">
+      <h2>Robustness và tính ổn định của kết quả</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kiểm định</th>
+              <th class="num">Theta</th>
+              <th class="num">Cluster SE</th>
+              <th class="num">p-value</th>
+              <th class="num">N / DN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Loại COVID 2020-2021</td><td class="num">-0,02628</td><td class="num">0,00944</td><td class="num">0,00539</td><td class="num">13.324 / 614</td></tr>
+            <tr><td>Chỉ doanh nghiệp niêm yết liên tục</td><td class="num">-0,02646</td><td class="num">0,00930</td><td class="num">0,00444</td><td class="num">14.515 / 511</td></tr>
+            <tr><td>Tối thiểu 16 quý</td><td class="num">-0,02622</td><td class="num">0,00890</td><td class="num">0,00322</td><td class="num">16.535 / 602</td></tr>
+            <tr><td>Tối thiểu 20 quý</td><td class="num">-0,02685</td><td class="num">0,00922</td><td class="num">0,00358</td><td class="num">15.932 / 567</td></tr>
+            <tr><td>Không winsorization</td><td class="num">-0,02712</td><td class="num">0,01171</td><td class="num">0,02058</td><td class="num">16.808 / 622</td></tr>
+            <tr><td>Winsor 0,5%-99,5%</td><td class="num">-0,02798</td><td class="num">0,00944</td><td class="num">0,00305</td><td class="num">16.808 / 622</td></tr>
+            <tr><td>Winsor 2,5%-97,5%</td><td class="num">-0,02459</td><td class="num">0,00814</td><td class="num">0,00252</td><td class="num">16.808 / 622</td></tr>
+            <tr><td>Winsor 5%-95%</td><td class="num">-0,02280</td><td class="num">0,00761</td><td class="num">0,00274</td><td class="num">16.808 / 622</td></tr>
+            <tr><td>First-difference exact, 2022-2025</td><td class="num">-0,00464</td><td class="num">0,00790</td><td class="num">0,55691</td><td class="num">9.630 / 618</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top: 22px;">
+        <div class="panel">
+          <h3>Nuisance OOF R² của mô hình chính</h3>
+          <table style="min-width: 0;">
+            <tbody>
+              <tr><td>E[ROA | X], learner <code>ml_l</code></td><td class="num">0,286</td></tr>
+              <tr><td>E[Leverage | X], learner <code>ml_m</code></td><td class="num">0,333</td></tr>
+            </tbody>
+          </table>
+          <p class="note">
+            R² dương cho thấy nuisance learners có tín hiệu dự báo ngoài fold.
+            Đây không phải bằng chứng tự động về nhân quả.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Kiểm định khác biệt HOSE và HNX</h3>
+          <div class="equation">
+            Z =
+            (θ̂<sub>HOSE</sub> - θ̂<sub>HNX</sub>) /
+            √(SE<sub>HOSE</sub><sup>2</sup> + SE<sub>HNX</sub><sup>2</sup>)
+          </div>
+          <table style="min-width: 0;">
+            <tbody>
+              <tr><td>θ HOSE</td><td class="num">-0,03200</td></tr>
+              <tr><td>θ HNX</td><td class="num">-0,01484</td></tr>
+              <tr><td>Chênh lệch</td><td class="num">-0,01716</td></tr>
+              <tr><td>Z / p-value</td><td class="num">-1,003 / 0,31582</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Chưa có bằng chứng thống kê rằng hệ số của hai sàn khác nhau.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="placebo">
+      <h2>Placebo, sensitivity và giới hạn nhận dạng</h2>
+
+      <h3>Placebo lead</h3>
+      <div class="equation-block">
+        <div class="equation">
+          ROA<sub>it</sub> =
+          θ<sub>placebo</sub> Lev<sub>i,t+1</sub> +
+          ĝ(X<sub>i,t-1</sub>) + α̂<sub>i</sub> + ε̂<sub>it</sub>
+        </div>
+        <div class="equation">
+          θ̂<sub>placebo</sub> = <strong>-0,04013</strong>,
+          &nbsp; SE = 0,00746,
+          &nbsp; p &lt; 0,001
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <p>
+          <strong>Placebo không vượt qua kiểm định.</strong> Leverage tương lai vẫn giải thích ROA hiện tại
+          với hệ số âm mạnh. Điều này cảnh báo reverse causality, anticipation hoặc các động lực thời gian
+          chưa được kiểm soát đầy đủ. Vì vậy theta chính chưa nên được gọi là tác động nhân quả chắc chắn.
+        </p>
+      </div>
+
+      <h3 style="margin-top: 24px;">Sensitivity với confounder không quan sát</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tỷ lệ residual variation bị confounder giải thích</th>
+              <th class="num">Khoảng theta</th>
+              <th class="num">Khoảng tin cậy bất lợi 95%</th>
+              <th>Kết luận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1%</td><td class="num">[-0,03055; -0,02087]</td><td class="num">[-0,04517; -0,00625]</td><td class="positive">Vẫn nằm dưới 0</td></tr>
+            <tr><td>3%</td><td class="num">[-0,04038; -0,01105]</td><td class="num">[-0,05503; 0,00360]</td><td class="negative">Đã chứa 0</td></tr>
+            <tr><td>5%</td><td class="num">[-0,05041; -0,00101]</td><td class="num">[-0,06512; 0,01369]</td><td class="negative">Đã chứa 0</td></tr>
+            <tr><td>10%</td><td class="num">[-0,07646; 0,02504]</td><td class="num">[-0,09146; 0,04003]</td><td class="negative">Theta cũng có thể đổi dấu</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Sensitivity cho thấy kết luận thống kê khá nhạy: một confounder ẩn cùng giải thích khoảng 3%
+        residual variation của outcome và treatment đã đủ để khoảng tin cậy bất lợi chứa 0.
+      </p>
+    </section>
+
+    <section id="ba-san">
+      <h2>Đối chiếu với kết quả ba sàn trên branch main</h2>
+      <p>
+        Pipeline trên <code>main</code> đã chạy HOSE-HNX-UPCOM bằng đặc tả cũ:
+        treatment cùng kỳ, entity demeaning thủ công, time dummies và <code>DoubleMLPLR</code>.
+        Phép so sánh dưới đây dùng cùng pipeline main nên phản ánh trực tiếp hơn vai trò của UPCOM.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mẫu main</th>
+              <th class="num">Quan sát</th>
+              <th class="num">Doanh nghiệp</th>
+              <th class="num">Theta</th>
+              <th class="num">Cluster SE</th>
+              <th class="num">p-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>HOSE + HNX + UPCOM</td><td class="num">32.029</td><td class="num">1.310</td><td class="num negative">-0,03768</td><td class="num">0,00594</td><td class="num">&lt;0,001</td></tr>
+            <tr><td>Chỉ HOSE + HNX</td><td class="num">18.829</td><td class="num">618</td><td class="num negative">-0,04552</td><td class="num">0,00805</td><td class="num">&lt;0,001</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warning">
+        <p>
+          Loại UPCOM không làm đổi dấu và làm hệ số âm hơn khoảng 20,8% về độ lớn.
+          Tuy nhiên, không so trực tiếp theta main với theta panel v2 để quy phần chênh lệch cho UPCOM,
+          vì panel v2 đã thay treatment, controls, cửa sổ thời gian và estimator.
+        </p>
+      </div>
+    </section>
+
+    <section id="ket-luan">
+      <h2>Kết luận có thể trình bày trực tiếp</h2>
+      <div class="panel">
+        <p>
+          Nghiên cứu mở rộng mẫu từ 50 doanh nghiệp sang historical universe doanh nghiệp phi tài chính
+          trên HOSE và HNX. Pipeline theo dõi đúng cửa sổ niêm yết, bao gồm các mã chuyển hoặc hủy niêm yết,
+          loại dữ liệu trước IPO và sau ngày giao dịch cuối cùng, đồng thời kiểm tra phương trình kế toán
+          trước khi tạo các biến nghiên cứu.
+        </p>
+        <p>
+          Mô hình chính dùng tổng nợ trên tổng tài sản trễ một quý, controls trễ, quarter effects,
+          within-group panel DML, group cross-fitting và firm-clustered standard errors. Kết quả theta
+          bằng -0,02571, có ý nghĩa thống kê ở mức 1%. Theo thang đo mô hình, leverage tăng 10 điểm
+          phần trăm gắn với ROA thấp hơn khoảng 0,257 điểm phần trăm.
+        </p>
+        <p>
+          Dấu âm khá ổn định khi loại COVID, thay đổi winsorization, dùng mẫu continuously listed và
+          tăng yêu cầu số quý tối thiểu. Nợ vay chịu lãi cũng cho hệ số âm mạnh hơn. Tuy nhiên,
+          Operating ROA, ROA năm tiếp theo và first-difference exact giai đoạn 2022-2025 chưa xác nhận
+          một tác động bền vững trong mọi đặc tả.
+        </p>
+        <p style="margin-bottom: 0;">
+          Đặc biệt, placebo lead có ý nghĩa mạnh và sensitivity từ mức confounding 3% đã cho khoảng
+          tin cậy chứa 0. Vì vậy kết luận khoa học phù hợp là: leverage cao hơn có mối liên hệ âm với
+          ROA kỳ sau trong mẫu HOSE-HNX, nhưng bằng chứng hiện tại chưa đủ để khẳng định một tác động
+          nhân quả chắc chắn.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tái lập pipeline</h2>
+      <div class="script">python scripts/vci_panel_dml_v2.py --stage all \
+  --start 2018-Q1 \
+  --end 2025-Q4 \
+  --min-coverage 0.50 \
+  --min-quarters 12 \
+  --n-folds 5 \
+  --n-rep 2 \
+  --seed 2026</div>
+
+      <div class="grid-2" style="margin-top: 22px;">
+        <div class="panel">
+          <h3>Artifact chính</h3>
+          <ul class="clean-list">
+            <li><code>scripts/vci_panel_dml_v2.py</code></li>
+            <li><code>data/raw/vci_v2_historical_security_master.csv</code></li>
+            <li><code>data/raw/vci_v2_listing_windows.csv</code></li>
+            <li><code>data/processed/analysis_panel_vci_dynamic.csv</code></li>
+            <li><code>results/vci_panel_dml_v2/main_models.csv</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Diagnostics và báo cáo</h3>
+          <ul class="clean-list">
+            <li><code>results/vci_panel_dml_v2/robustness_checks.csv</code></li>
+            <li><code>results/vci_panel_dml_v2/nuisance_oof_metrics.csv</code></li>
+            <li><code>results/vci_panel_dml_v2/sensitivity_analysis.csv</code></li>
+            <li><code>results/vci_panel_dml_v2/exchange_coefficient_test.csv</code></li>
+            <li><code>reports/vci_panel_dml_v2_report.md</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">
+      Báo cáo HTML tự chứa, có thể mở trực tiếp hoặc in thành PDF.
+      File: <code>reports/bao_cao_pipeline_phuong_phap_ket_qua_dml.html</code>.
+    </div>
+  </footer>
+</body>
+</html>

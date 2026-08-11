@@ -1,0 +1,786 @@
+﻿ticker,exchange,listing_start,listing_end,start_source,end_source,left_censored,window_source
+AAA,HOSE,2018-01-01,2025-12-31,AAA-Officially lists on HOSE AAA-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+AAM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AAT,HOSE,2021-03-24,2025-12-31,AAT- Officially lists shares on HOSE AAT - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ABR,HOSE,2022-03-03,2025-12-31,ABR - Officially lists shares on HOSE ABR - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ABS,HOSE,2020-03-18,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ABT,HNX,2018-01-01,2021-03-26,vci_profile,ABT - Shifts listing to HNX ABT - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+ABT,HOSE,2021-09-06,2025-12-31,ABT - Returns listing to HOSE ABT - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ACB,HNX,2018-01-01,2020-12-02,vci_profile,ACB - Delists shares from HNX ACB - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+ACB,HOSE,2020-12-09,2025-12-31,ACB- Officially lists shares on HOSE ACB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ACC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ACG,HOSE,2022-10-10,2025-12-31,ACG - Shifts listing from Upcom Stock Exchange to HOSE Stock Exchange ACG - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ACL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ADC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ADG,HOSE,2021-02-22,2025-12-31,ADG- Officially lists shares on HOSE ADG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ADP,HOSE,2023-07-27,2025-12-31,ADP - Shifts listing from UPCoM to HOSE ADP - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ADS,HOSE,2018-01-01,2025-12-31,ADS-Officially lists shares on HOSE ADS-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+AFX,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AGG,HOSE,2020-01-09,2025-12-31,AGG - Officially lists shares on HOSE AGG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+AGR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ALT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AMC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AMD,HOSE,2018-01-01,2023-07-07,vci_profile,AMD - Delists shares on HOSE Stock Exchange AMD - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+AME,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AMV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ANV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+APG,HOSE,2018-01-01,2025-12-31,APG-Officially lists shares on HOSE APG-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+APH,HOSE,2020-07-28,2025-12-31,APH- Officially lists shares on HOSE APH- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+API,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+APS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ARM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ASA,HNX,2018-01-01,2019-06-13,vci_profile,ASA - Delists shares on HNX ASA - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+ASG,HNX,2020-09-24,2021-04-29,vci_profile,ASG - Temporarily shifts listing to HNX ASG - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+ASG,HOSE,2020-09-24,2025-12-31,ASG- Officially lists shares on HOSE ASG- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ASG,HNX,2021-05-07,2021-09-21,ASG- Temporarily shifts listing to HNX ASG - Chuyển giao dịch cổ phiếu sang sàn HNX,ASG - Last trading date on HNX to return listing on HOSE ASG - Ngày GDCC trên HNX để chuyển giao dịch cổ phiếu niêm yết trở lại HOSE,False,VCI details/events/listing snapshot
+ASG,HOSE,2021-09-27,2025-12-31,ASG - Returns listing to HOSE ASG - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ASM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ASP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+AST,HOSE,2018-01-04,2025-12-31,AST-Lists shares on HOSE AST-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+ATS,HNX,2018-01-01,2025-12-31,ATS-Officially lists shares on HNX ATS-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+B82,HNX,2018-01-01,2018-08-20,vci_profile,B82-Delists shares from HNX B82-Hủy niêm yết trên HNX,False,VCI details/events/listing snapshot
+BAB,HNX,2021-03-03,2025-12-31,BAB - Officially lists shares on HNX BAB - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+BAF,HOSE,2021-12-03,2025-12-31,BAF - Officially lists shares on HOSE BAF - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BAX,HNX,2018-01-01,2025-12-31,BAX-Officially lists shares on HNX BAX-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+BBC,HNX,2018-01-01,2021-03-23,vci_profile,BBC - Temporarily shifts listing to HNX BBC - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+BBC,HOSE,2021-09-07,2025-12-31,BBC - Returns listing to HOSE BBC - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,BBC - Delists shares on HOSE Stock Exchange BBC - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+BBS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BCC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BCE,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BCF,HNX,2020-03-16,2025-12-31,BCF - Officially lists shares on HNX BCF - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+BCG,HOSE,2018-01-01,2025-12-31,vci_profile,BCG - Delists shares on HOSE Stock Exchange BCG - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+BCM,HOSE,2020-08-31,2025-12-31,BCM- Officially lists shares on HOSE BCM- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BDB,HNX,2018-01-01,2025-08-15,vci_profile,BDB - Delists shares on HNX Stock Exchange BDB - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+BED,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BFC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BHN,HOSE,2018-01-01,2025-12-31,BHN-Officially lists on HOSE BHN-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BHT,HNX,2018-01-01,2018-06-01,vci_profile,BHT- Delists shares on HNX BHT- Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+BIC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BID,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BII,HNX,2018-01-01,2023-05-18,vci_profile,BII - Delists shares on HNX Stock Exchange BII - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+BKC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BKG,HOSE,2020-12-31,2025-12-31,BKG- Officially lists shares on HOSE BKG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BMC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BMI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BMP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BNA,HNX,2020-10-12,2025-12-31,BNA- Officially lists shares on HNX BNA- Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+BPC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BSC,HNX,2018-01-01,2025-12-31,vci_profile,BSC - Delists shares on HNX Stock Exchange BSC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+BSI,HNX,2018-01-01,2021-04-28,vci_profile,BSI - Temporarily shifts listing to HNX BSI - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+BSI,HOSE,2021-09-06,2025-12-31,BSI - Returns listing to HOSE BSI - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BSR,HOSE,2025-01-17,2025-12-31,BSR - Shifts listing from UPCoM to HOSE BSR - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BST,HNX,2018-01-01,2025-08-29,vci_profile,BST - Delists shares on HNX Stock Exchange BST - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+BTP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BTS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BTT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BTW,HNX,2018-01-01,2025-12-31,BTW-Lists shares on HNX BTW-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+BVH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BVS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+BWE,HOSE,2018-01-01,2025-12-31,BWE-Official lists shares on HOSE BWE-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+BXH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+C32,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+C47,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+C69,HNX,2018-01-01,2025-12-31,C69-Officially lists shares on HNX C69-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CAG,HNX,2018-01-01,2025-12-31,CAG-Lists shares on HNX CAG-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CAN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CAP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CAR,HNX,2024-10-23,2025-12-31,CAR - Shifts listing from UPCoM to HNX CAR - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CAV,HOSE,2018-01-01,2021-05-14,CAV-Officially lists shares on HOSE CAV-Chính thức niêm yết cổ phiếu trên HOSE,CAV - Last trading date on HOSE to temporarily shift listing to HNX CAV - Ngày GDCC trên HOSE để chuyển giao dịch cổ phiếu niêm yết sang sàn HNX,False,VCI details/events/listing snapshot
+CAV,HOSE,2021-09-06,2024-07-18,CAV - Returns listing to HOSE CAV - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,CAV - Delists shares on HOSE Stock Exchange CAV - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+CCC,HOSE,2025-04-21,2025-12-31,CCC - Shifts listing from UPCoM to HOSE CCC - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CCI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CCL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CCR,HNX,2021-11-19,2025-12-31,CCR - Officially lists shares on HNX CCR - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CDC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CDN,HNX,2018-01-01,2025-12-31,CDN-Officially lists shares on HNX CDN-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CEE,HOSE,2018-01-01,2022-07-22,CEE-Officially lists shares on HOSE CEE-Chính thức niêm yết cổ phiếu trên HOSE,CEE - Delists shares on HOSE Stock Exchange CEE - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+CEO,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CET,HNX,2018-01-01,2025-12-31,CET-Offically lists on HNX CET-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CHP,HOSE,2018-01-01,2025-12-31,CHP-Officially lists on HOSE CHP-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CIA,HNX,2018-01-01,2025-12-31,CIA-Offcially lists shares on HNX CIA-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CIG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CII,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CJC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CKG,HOSE,2020-03-25,2025-12-31,CKG - Officially lists shares on HOSE CKG - Chính thức niêm yêt trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CKV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CLC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CLG,HOSE,2018-01-01,2021-04-22,vci_profile,CLG - Delists shares from HOSE CLG - Hủy niêm yết trên sàn HOSE,False,VCI details/events/listing snapshot
+CLH,HNX,2018-01-01,2025-12-31,CLH-Officially lists shares on HNX CLH-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CLL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CLM,HNX,2018-01-01,2025-12-31,CLM-Officially lists shares on HNX CLM- Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CLW,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CMC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CMG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CMS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CMV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CMX,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CNG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+COM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CPC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CRC,HOSE,2018-08-20,2025-12-31,CRC - Officially lists shares on HOSE CRC - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CRE,HOSE,2018-09-05,2025-12-31,CRE - Officially lists shares on HOSE CRE - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CRV,HOSE,2025-10-10,2025-12-31,CRV - Officially lists on HOSE Stock Exchange CRV - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CSC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CSM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CST,HNX,2025-02-10,2025-12-31,CST - Shifts listing from UPCoM to HNX CST - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CSV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTA,HNX,2018-01-01,2019-12-13,vci_profile,CTA - Delists shares on HNX CTA - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+CTB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTC,HNX,2018-01-01,2025-01-14,vci_profile,CTC - Delists shares on HNX Stock Exchange CTC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+CTD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTF,HOSE,2018-01-01,2025-12-31,CTF-Officially lists on HOSE CTF-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTP,HNX,2018-01-01,2025-12-31,CTP-Officially lists shares on HNX CTP-Chính thức giao dịch trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTR,HOSE,2022-02-23,2025-12-31,CTR - Officially lists shares on HOSE CTR - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTS,HOSE,2018-01-01,2025-12-31,CTS-Officially lists shares on HOSE CTS-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CTT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+CVT,HOSE,2018-01-01,2025-12-31,CVT-Offically lists shares on HOSE CVT-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+CX8,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+D11,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+D2D,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DAD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DAE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DAH,HOSE,2018-01-01,2025-12-31,DAH-Officially lists shares on HOSE DAH-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DAT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DBC,HNX,2018-01-01,2019-07-18,vci_profile,DBC - Delists shares on HNX DBC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+DBC,HOSE,2019-07-26,2025-12-31,DBC - Officially registers shares on HOSE DBC - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DBD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DBT,HNX,2018-01-01,2020-10-20,vci_profile,DBT- Delists from HNX DBT- Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+DBT,HOSE,2020-10-28,2025-12-31,DBT- Officially lists shares on HOSE DBT- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DC2,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DC4,HNX,2018-01-01,2020-10-12,vci_profile,DC4- Delists shares from HNX DC4- Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+DC4,HOSE,2020-10-20,2025-12-31,DC4- Officially lists shares on HOSE DC4- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DCL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DCM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DGC,HNX,2018-01-01,2020-07-20,vci_profile,DGC- Delisting shares on HNX DGC- Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+DGC,HOSE,2020-07-28,2025-12-31,DGC- Officially lists shares on HOSE DGC- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DGW,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DHT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DIG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DIH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DL1,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DLG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DMC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DNC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DNP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DP3,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DPG,HOSE,2018-05-22,2025-12-31,DPG-Lists shares on HOSE DPG-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DPM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DPR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DPS,HNX,2018-01-01,2021-06-24,vci_profile,DPS - Delists shares from HNX DPS - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+DQC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DRH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DRL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DS3,HNX,2018-01-01,2025-12-31,DS3-Officially lists on HNX DS3-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+DSC,HOSE,2024-10-24,2025-12-31,DSC - Shifts listing from UPCoM to HOSE DSC - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DSE,HOSE,2024-07-01,2025-12-31,DSE - Officially lists on HOSE Stock Exchange DSE - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DSN,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DST,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTD,HNX,2018-01-01,2025-12-31,DTD-Officially lists shares on HNX DTD-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTG,HNX,2023-07-12,2025-12-31,DTG - Shifts listing from UPCoM to HNX DTG - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTK,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DTT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DVM,HNX,2022-07-19,2025-12-31,DVM - Officially lists on HNX Stock Exchange DVM - Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+DVP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DXG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DXP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DXS,HOSE,2021-09-06,2025-12-31,DXS - Returns listing to HOSE DXS - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+DXV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+DZM,HNX,2018-01-01,2024-01-31,vci_profile,DZM - Delists shares on HNX Stock Exchange DZM - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+EBS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ECI,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+EIB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+EID,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ELC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+EMC,HOSE,2018-01-01,2023-07-14,vci_profile,EMC - Delists shares on HOSE Stock Exchange EMC - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+EVE,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+EVF,HOSE,2021-01-12,2025-12-31,EVF - Officially lists shares on HOSE EVF - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+EVG,HOSE,2018-01-01,2025-12-31,EVG-Officially lists shares on HOSE EVG-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+EVS,HNX,2019-06-26,2025-12-31,EVS - Officially lists shares on HNX EVS - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+FCM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FCN,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FDC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FID,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FIR,HOSE,2018-10-18,2025-12-31,FIR - Officially lists shares on HOSE FIR - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+FIT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FLC,HOSE,2018-01-01,2023-02-20,vci_profile,FLC - Delists shares on HOSE Stock Exchange FLC - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+FMC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FPT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+FRT,HOSE,2018-04-26,2025-12-31,FRT - Officially registers shares on HOSE FRT - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+FTS,HOSE,2018-01-01,2025-12-31,FTS-Officially lists on HOSE FTS-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+GAB,HOSE,2019-07-11,2023-07-07,GAB - Officially lists  shares on HOSE GAB - Chính thức niêm yết trên sàn HOSE,GAB - Delists shares on HOSE Stock Exchange GAB - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+GAS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GDT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GDW,HNX,2018-12-18,2025-12-31,GDW - Officially lists shares on HNX GDW - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+GEE,HOSE,2024-08-14,2025-12-31,GEE - Shifts listing from UPCoM to HOSE GEE - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+GEG,HOSE,2019-09-19,2025-12-31,GEG - Officially registers shares on HOSE GEG - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+GEX,HOSE,2018-01-18,2025-12-31,GEX-Lists shares on HOSE GEX-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+GIC,HNX,2020-11-06,2025-12-31,GIC- Officially lists shares on HNX GIC - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+GIL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GKM,HNX,2018-01-01,2025-12-31,GKM-Officially lists shares on HNX GKM-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+GLT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GMA,HNX,2020-12-01,2025-12-31,GMA- Officially lists shares on HNX GMA - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+GMD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GMH,HOSE,2022-01-12,2025-12-31,GMH - Officially lists shares on HOSE GMH - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+GMX,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GSP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GTA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+GVR,HOSE,2020-03-17,2025-12-31,GVR - Officially lists shares on HOSE GVR - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAI,HOSE,2018-01-01,2023-04-18,vci_profile,HAI - Delists shares on HOSE Stock Exchange HAI - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+HAP,HOSE,2018-01-01,2021-06-11,vci_profile,HAP - Last trading date on HOSE to temporarily shift listing to HNX HAP - Ngày GDCC trên HOSE để chuyển giao dịch cổ phiếu niêm yết sang sàn HNX,False,VCI details/events/listing snapshot
+HAP,HOSE,2021-09-06,2025-12-31,HAP - Returns listing to HOSE HAP - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HAX,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HBS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HCC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HCD,HOSE,2018-01-01,2025-12-31,HCD-Officially lists shares on HOSE HCD-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HCM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HCT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HDA,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HDB,HOSE,2018-01-05,2025-12-31,HDB-Lists shares on HOSE HDB-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HDC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HDG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HEV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HGM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HHC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HHP,HNX,2018-08-08,2021-02-19,HHP -  Officially lists shares on HNX HHP - Chính thức niêm yết trên sàn HNX,HHP - Delists shares from HNX HHP - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+HHP,HOSE,2021-03-03,2025-12-31,HHP - Officially lists shares on HOSE HHP - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HHS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HHV,HOSE,2022-01-20,2025-12-31,HHV - Officially lists shares on HOSE HHV - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HID,HOSE,2018-01-01,2025-12-31,HID-Officially lists shares on HOSE HID-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HII,HOSE,2018-01-01,2025-12-31,HII-Officially lists shares on HOSE HII-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HJS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HKT,HNX,2018-01-01,2025-12-31,HKT-Official lists on HNX HKT-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+HLC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HLD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HLG,HOSE,2018-01-01,2019-09-09,vci_profile,HLG - Delists shares on HOSE HLG - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+HMC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HMH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HMR,HNX,2022-01-13,2025-12-31,HMR - Officially lists shares on HNX HMR - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+HNA,HOSE,2024-01-12,2025-12-31,HNA - Shifts listing from UPCoM to HOSE HNA - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HOM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HPG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HPM,HNX,2018-01-01,2022-07-18,HPM-Officially lists shares on HNX HPM-Chính thức niêm yết cổ phiếu trên HNX,HPM - Delists shares on HNX Stock Exchange HPM - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+HPX,HOSE,2018-07-24,2025-12-31,HPX - Officially lists  shares on HOSE HPX - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HQC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HSG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HSL,HOSE,2018-05-10,2025-12-31,HSL - Officially registers shares on HOSE HSL - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HT1,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTG,HOSE,2023-11-09,2025-12-31,HTG - Shifts listing from UPCoM to HOSE HTG - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTN,HOSE,2018-11-12,2025-12-31,HTN - Officially lists shares on HOSE HTN - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HTV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HU1,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HUB,HOSE,2019-02-26,2025-12-31,HUB - Officially lists shares on HOSE HUB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HUT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+HVG,HOSE,2018-01-01,2020-08-05,vci_profile,HVG- Delists shares on HOSE HVG- Hủy niêm yết trên sàn HOSE,False,VCI details/events/listing snapshot
+HVH,HOSE,2018-11-30,2025-12-31,HVH - Officially lists shares on HOSE HVH - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HVN,HOSE,2019-05-07,2025-12-31,HVN - Officially registers shares on HOSE HVN - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+HVT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IBC,HOSE,2018-01-01,2023-12-06,IBC-Lists shares on HOSE IBC-Niêm yết cổ phiếu trên HOSE,IBC - Delists shares on HOSE Stock Exchange IBC - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+ICG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ICT,HOSE,2020-01-15,2025-12-31,ICT - Officially lists on HOSE ICT - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+IDC,HNX,2018-01-01,2019-12-02,vci_profile,IDC - Delists shares on HNX IDC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+IDC,HNX,2019-12-10,2025-12-31,IDC - Officially registers shares on HNX IDC - Chính thức giao dịch trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+IDI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IDJ,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IDV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IJC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ILB,HOSE,2019-05-15,2025-12-31,ILB - Officially registers shares on HOSE ILB - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+IMP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+INC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+INN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IPA,HNX,2021-11-01,2025-12-31,IPA - Officially lists shares on HNX IPA - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+ITC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ITD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ITQ,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+IVS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+JVC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KAC,HOSE,2018-01-01,2019-09-05,vci_profile,KAC - Delists shares on HOSE KAC - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+KBC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KDC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KDH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KDM,HNX,2018-01-01,2025-12-31,KDM-Officially lists shares on HNX KDM-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+KHA,HOSE,2018-01-01,2018-05-03,vci_profile,KHA-Delists from HOSE KHA-Hủy niêm yết trên HOSE,False,VCI details/events/listing snapshot
+KHB,HNX,2018-01-01,2019-06-18,vci_profile,KHB - Delists shares on HNX KHB - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+KHG,HOSE,2021-09-06,2025-12-31,KHG - Returns listing to HOSE KHG - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+KHL,HNX,2018-01-01,2018-06-01,vci_profile,KHL -  Delists shares on HNX. KHL -  Hủy niêm yết cổ phiếu trên HNX.,False,VCI details/events/listing snapshot
+KHP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KHS,HNX,2018-01-01,2025-12-31,KHS-Lists shares on HNX KHS-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+KKC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KLF,HNX,2018-01-01,2024-01-31,vci_profile,KLF - Delists shares on HNX Stock Exchange KLF - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+KMR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KMT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KOS,HOSE,2019-07-22,2025-12-31,KOS - Officially lists shares onHOSE KOS - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+KSB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KSD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KSF,HNX,2021-10-06,2025-12-31,KSF - Officially lists shares on HNX KSF - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+KSH,HOSE,2018-01-01,2019-09-05,vci_profile,KSH - Delists shares on HOSE KSH - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+KST,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+KSV,HNX,2023-02-02,2025-12-31,KSV - Shifts listing from Upcom Stock Exchange to HNX Stock Exchange KSV - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+KTS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+L10,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+L14,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+L18,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+L40,HNX,2021-01-27,2025-12-31,L40 - Officially lists shares on HNX L40 - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+L44,HNX,2018-01-01,2018-06-01,vci_profile,L44 - Delists shares on HNX L44 - Hủy niêm yết cổ phiếu trên HNX,False,VCI details/events/listing snapshot
+LAF,HNX,2018-01-01,2021-04-08,vci_profile,LAF - Temporarily shifts listing to HNX LAF - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+LAF,HOSE,2021-09-06,2025-12-31,LAF - Returns listing to HOSE LAF - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+LAS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LBE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LBM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LCD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LCG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LCS,HNX,2018-01-01,2023-04-28,vci_profile,LCS - Delists shares on HNX Stock Exchange LCS - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+LDG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LDP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LGC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LGL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LHC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LHG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LIG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LIX,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LM8,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+LPB,HOSE,2020-11-09,2025-12-31,LPB- Officially lists shares on HOSE LPB- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+LSS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MAC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MAS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MBB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MBG,HNX,2018-01-01,2025-12-31,MBG-Officially lists shares on HNX MBG-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MBS,HNX,2018-01-01,2025-12-31,MBS-Offficially lists shares on HNX MBS-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCF,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCH,HOSE,2025-12-25,2025-12-31,MCH - Shifts listing from UPCoM to HOSE MCH - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCM,HOSE,2024-06-25,2025-12-31,MCM - Shifts listing from UPCoM to HOSE MCM - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCO,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MCP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MDC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MDG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MED,HNX,2020-03-18,2025-12-31,MED - Officially lists shares on HNX MED - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MEL,HNX,2018-01-01,2025-12-31,MEL-Offcially lists shares on HNX MEL-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MHC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MIC,HNX,2025-03-19,2025-12-31,MIC - Shifts listing from UPCoM to HNX MIC - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MIG,HOSE,2021-01-21,2025-12-31,MIG - Officially lists shares on HOSE MIG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+MIM,HNX,2018-01-01,2024-01-31,vci_profile,MIM - Delists shares on HNX Stock Exchange MIM - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+MKV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MSB,HOSE,2020-12-23,2025-12-31,MSB- Officially lists shares on HOSE MSB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+MSH,HOSE,2018-11-28,2025-12-31,MSH - Officially lists shares on HOSE MSH - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+MSN,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+MST,HNX,2018-01-01,2025-12-31,MST-Officially lists shares on HNX MST-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MVB,HNX,2020-10-28,2025-12-31,MVB- Officially lists shares on HNX MVB- Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+MWG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NAB,HOSE,2024-03-08,2025-12-31,NAB - Shifts listing from UPCoM to HOSE NAB - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NAF,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NAG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NAP,HNX,2018-03-27,2025-12-31,NAP-Lists shares on HNX NAP-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+NAV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NBB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NBC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NBP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NBW,HNX,2018-01-01,2025-12-31,NBW-Lists shares on HNX NBW-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+NCT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NDN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NDX,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NET,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NFC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NHA,HNX,2018-01-01,2021-01-13,vci_profile,NHA - Delists shares from HNX NHA - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+NHA,HOSE,2021-01-21,2025-12-31,NHA - Officially lists shares on HOSE NHA - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NHC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NHH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NHP,HNX,2018-01-01,2021-06-24,vci_profile,NHP - Delists shares from HNX NHP - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+NHT,HOSE,2021-11-10,2025-12-31,NHT - Officially lists shares on HOSE NHT - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NKG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NLG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NNC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NO1,HOSE,2022-11-28,2025-12-31,NO1 - Officially lists on HOSE Stock Exchange NO1 - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NRC,HNX,2018-04-05,2025-12-31,NRC-Lists shares on HNX NRC-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+NSC,HNX,2018-01-01,2021-03-29,vci_profile,NSC - Temporarily shifts listing to HNX NSC - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+NSC,HOSE,2021-09-06,2025-12-31,NSC - Returns listing to HOSE NSC - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NSH,HNX,2018-01-01,2025-12-31,NSH-Officially lists on HNX NSH-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+NST,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NT2,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NTC,HOSE,2025-10-28,2025-12-31,NTC - Shifts listing from UPCoM to HOSE NTC - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NTH,HNX,2019-06-19,2025-12-31,NTH -Officially lists shares on HNX NTH - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+NTL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NTP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NVB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+NVL,HOSE,2018-01-01,2025-12-31,NVL-Officially lists shares on HOSE NVL-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+NVT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+OCB,HOSE,2021-01-28,2025-12-31,OCB- Officially lists shares on HOSE OCB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+OCH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+OGC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ONE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+OPC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ORS,HNX,2018-01-01,2019-04-10,vci_profile,ORS - Delists shares on HNX ORS - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+ORS,HOSE,2021-11-04,2025-12-31,ORS - Officially lists shares on HOSE ORS - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PAC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PAN,HNX,2018-01-01,2021-04-12,vci_profile,PAN - Temporarily shifts listing to HNX PAN - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+PAN,HOSE,2021-09-07,2025-12-31,PAN - Returns listing to HOSE PAN - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PBP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PC1,HOSE,2018-01-01,2025-12-31,PC1-Officially lists shares on HOSE PC1-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PCE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PCH,HNX,2022-07-28,2025-12-31,PCH - Officially lists on HNX Stock Exchange PCH - Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PCN,HNX,2018-01-01,2019-05-23,PCN-Officially lists shares on HNX PCN-Chính thức niêm yết cổ phiếu trên HNX,PCN - Delists shares on HNX PCN - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+PCT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PDB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PDN,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PDR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PDV,HOSE,2025-11-19,2025-12-31,PDV - Shifts listing from UPCoM to HOSE PDV - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PEN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PET,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGN,HNX,2019-07-04,2025-12-31,PGN - Officially lists shares on HNX PGN - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PGV,HOSE,2022-02-10,2025-12-31,PGV - Officially lists shares on HOSE PGV - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PHC,HNX,2018-01-01,2018-09-25,vci_profile,PHC - Delists shares on HNX PHC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+PHC,HOSE,2018-10-03,2025-12-31,PHC - Officially lists shares on HOSE PHC - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PHN,HNX,2019-03-13,2025-12-31,PHN - Officially registers shares on HNX PHN - Chính thức giao dịch trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PHR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PIA,HNX,2019-09-06,2025-12-31,PIA - Officially lists shares on HNX PIA - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PIC,HNX,2018-01-01,2025-12-31,PIC-Officially lists on HNX PIC-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PIT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PJC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PJT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PLC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PLP,HOSE,2018-01-01,2025-12-31,PLP-Officially lists on HOSE PLP-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PLX,HOSE,2018-01-01,2025-12-31,PLX- Officially lists shares on HOSE PLX- Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PMB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PMC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PMG,HOSE,2018-01-25,2025-12-31,PMG-Lists shares on HOSE PMG-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PMP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PMS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PNC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PNJ,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+POT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+POW,HOSE,2019-01-14,2025-12-31,POW - Officially lists shares on HOSE POW - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPT,HNX,2023-06-26,2025-12-31,PPT - Shifts listing from UPCoM to HNX PPT - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PPY,HNX,2018-01-01,2025-12-31,PPY-Officially lists shares on HNX PPY-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PRC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PRE,HNX,2020-12-24,2025-12-31,PRE- Officially lists shares on HNX PRE - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PSC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PSD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PSE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PSI,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PSW,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTD,HNX,2018-01-01,2025-12-31,PTD-Officially lists shares on HNX PTD-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTI,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PTX,HNX,2024-10-08,2025-12-31,PTX - Shifts listing from UPCoM to HNX PTX - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+PV2,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVI,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVP,HOSE,2023-01-17,2025-12-31,PVP - Shifts listing from Upcom Stock Exchange to HOSE Stock Exchange PVP - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+PVT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+QCG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+QHD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+QNP,HOSE,2024-01-18,2025-12-31,QNP - Officially lists on HOSE Stock Exchange QNP - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+QST,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+QTC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+RAL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+RCL,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+REE,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ROS,HOSE,2018-01-01,2022-09-05,ROS-Officially lists shares on HOSE ROS-Chính thức niêm yết trên HOSE,ROS - Delists shares on HOSE Stock Exchange ROS - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+RYG,HOSE,2024-12-12,2025-12-31,RYG - Officially lists on HOSE Stock Exchange RYG - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+S4A,HOSE,2018-01-01,2025-12-31,S4A-Officially lists shares on HOSE S4A-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+S55,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+S99,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SAB,HOSE,2018-01-01,2025-12-31,SAB-Officially lists shares on HOSE SAB-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SAF,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SAM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SAP,HNX,2018-01-01,2018-04-26,vci_profile,SAP-Delists shares on HNX SAP-Hủy niêm yết cổ phiếu trên HNX,False,VCI details/events/listing snapshot
+SAV,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SBA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SBG,HOSE,2023-12-01,2025-12-31,SBG - Officially lists on HOSE Stock Exchange SBG - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SBT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SBV,HOSE,2018-01-01,2025-12-31,SBV-Officially lists shares on HOSE SBV-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SC5,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SCG,HNX,2021-10-25,2025-12-31,SCG - Officially lists shares on HNX SCG - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+SCI,HNX,2018-01-01,2025-12-31,SCI-Officially lists shares on HNX SCI-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+SCR,HOSE,2018-01-01,2025-12-31,SCR-Officially lists shares on HOSE SCR-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SCS,HOSE,2018-08-03,2025-12-31,SCS - Officially lists shares on HOSE SCS - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SD5,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SD9,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SDC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SDG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SDN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SDU,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SEB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SED,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SFC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SFG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SFI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SFN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGN,HOSE,2018-08-01,2025-12-31,SGN - Lists shares on HOSE SGN - Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGO,HNX,2018-01-01,2019-12-20,SGO-Officially lists shares on HNX SGO-Chính thức niêm yết trên HNX,SGO - Delists shares on HNX SGO - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+SGR,HOSE,2018-01-15,2025-12-31,SGR-Lists shares on HOSE SGR-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SGT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHA,HOSE,2018-01-01,2025-12-31,SHA-Officially lists on HOSE SHA-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHB,HNX,2018-01-01,2021-10-05,vci_profile,SHB - Last trading date on HNX to shift listing to HOSE SHB - Ngày GDCC trên HNX để chuyển giao dịch cổ phiếu niêm yết sang HOSE,False,VCI details/events/listing snapshot
+SHB,HOSE,2021-10-11,2025-12-31,SHB - Shifts listing to HOSE SHB - Chuyển giao dịch cổ phiếu niêm yết sang sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHE,HNX,2019-01-25,2025-12-31,SHE - Officially lists shares on HNX SHE - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SHS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SIC,HNX,2018-01-01,2023-07-21,vci_profile,SIC - Delists shares on HNX Stock Exchange SIC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+SIP,HOSE,2023-08-08,2025-12-31,SIP - Shifts listing from UPCoM to HOSE SIP - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SJ1,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SJC,HNX,2018-01-01,2021-06-24,vci_profile,SJC - Delists shares from HNX SJC - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+SJD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SJE,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SJS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SKG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SLS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SMA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SMB,HOSE,2018-08-03,2025-12-31,SMB - Officially lists shares on HOSE SMB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SMC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SMN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SMT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SPC,HNX,2022-01-27,2025-12-31,SPC - Officially lists shares on HNX SPC - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+SPM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SPP,HNX,2018-01-01,2020-05-22,vci_profile,SPP - Delists shares on HNX SPP - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+SRA,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SRF,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SSB,HOSE,2021-03-24,2025-12-31,SSB- Officially lists shares on HOSE SSB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SSC,HNX,2018-01-01,2021-03-23,vci_profile,SSC - Temporarily shifts listing to HNX SSC - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+SSC,HOSE,2021-09-06,2025-12-31,SSC - Returns listing to HOSE SSC - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SSI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SSM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+ST8,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+STB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+STC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+STG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+STK,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+STP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SVC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SVD,HOSE,2021-02-02,2025-12-31,SVD- Officially lists shares on HOSE SVD - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SVI,HOSE,2018-01-01,2025-12-31,vci_profile,SVI - Delists shares on HOSE Stock Exchange SVI - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+SVN,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SVT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+SZB,HNX,2019-12-20,2025-12-31,SZB - Officially lists shares on HNX SZB - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+SZC,HOSE,2019-01-15,2025-12-31,SZC - Officially lists shares on HOSE SZC - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+SZL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TA9,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TAG,HNX,2018-01-01,2018-09-17,vci_profile,TAG - Delists shares on HNX TAG - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TAL,HOSE,2025-08-01,2025-12-31,TAL - Shifts listing from UPCoM to HOSE TAL - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TBC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TBX,HNX,2018-01-01,2025-12-26,vci_profile,TBX - Delists shares on HNX Stock Exchange TBX - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TC6,HNX,2018-01-01,2024-06-25,vci_profile,TC6 - Delists shares on HNX Stock Exchange TC6 - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TCB,HOSE,2018-06-04,2025-12-31,TCB - - Officially lists shares on HOSE TCB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCD,HOSE,2018-01-01,2025-12-31,TCD-Officially lists shares on HOSE TCD-Chính thức niêm yết trên HOSE,TCD - Delists shares on HOSE Stock Exchange TCD - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+TCH,HOSE,2018-01-01,2025-12-31,TCH-Officially lists shares on HOSE TCH-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCI,HOSE,2024-01-26,2025-12-31,TCI - Shifts listing from UPCoM to HOSE TCI - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCO,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCR,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCT,HOSE,2018-01-01,2025-12-31,TCT-Officially lists shares on HOSE TCT-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TCX,HOSE,2025-10-21,2025-12-31,TCX - Officially lists on HOSE Stock Exchange TCX - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TD6,HNX,2025-06-16,2025-12-31,TD6 - Officially lists on HNX Stock Exchange TD6 - Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDG,HOSE,2018-01-01,2025-12-31,TDG-Officially lists shares on HOSE TDG-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDM,HOSE,2018-10-24,2025-12-31,TDM - Officially lists shares on HOSE TDM - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDN,HNX,2018-01-01,2024-06-25,vci_profile,TDN - Delists shares on HNX Stock Exchange TDN - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TDP,HOSE,2020-10-12,2025-12-31,TDP- Offcially lists shares on HOSE TDP- Chính thức niêm yết trên sàn HOSE:,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDT,HNX,2018-07-18,2025-12-31,TDT - Officially registers shares on HNX TDT - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TDW,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TEG,HNX,2018-01-01,2018-02-28,TEG-Officially lists shares on HNX TEG-Chính thức niêm yết cổ phiếu trên HNX,TEG-Delists shares on HNX TEG-Hủy niêm yết cổ phiếu trên HNX,False,VCI details/events/listing snapshot
+TEG,HOSE,2018-03-09,2025-12-31,TEG-Lists shares on HOSE TEG-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TET,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TFC,HNX,2018-01-01,2025-12-31,TFC-Lists shares on HNX TFC-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+THB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+THD,HNX,2020-06-19,2025-12-31,THD- Officially lists shares on HNX THD- Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+THG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+THI,HNX,2018-01-01,2021-05-19,vci_profile,THI - Temporarily shifts listing to HNX THI - Chuyển giao dịch cổ phiếu niêm yết sang sàn HNX,False,VCI details/events/listing snapshot
+THI,HOSE,2018-01-01,2023-06-29,THI-Officially lists shares on HOSE THI-Chính thức niêm yết cổ phiếu trên sàn HOSE,THI - Delists shares on HOSE Stock Exchange THI - Hủy niêm yết cổ phiếu trên sàn HOSE,False,VCI details/events/listing snapshot
+THS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+THT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TIG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TIP,HOSE,2018-01-01,2025-12-31,TIP-Officially lists shares on HOSE TIP-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TIX,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TJC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TKC,HNX,2018-01-01,2023-12-22,vci_profile,TKC - Delists shares on HNX Stock Exchange TKC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TKG,HNX,2022-08-29,2024-12-27,TKG - Shifts listing from Upcom Stock Exchange to HNX Stock Exchange TKG - Chuyển sàn từ UPCoM sang HNX,TKG - Delists shares on HNX Stock Exchange TKG - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TKU,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TLD,HOSE,2018-01-01,2025-12-31,TLD-Officially lists shares on HOSE TLD-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TLG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TLH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMB,HNX,2018-01-01,2025-12-31,TMB-Officially lists on HNX TMB-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TMX,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TN1,HOSE,2019-05-30,2025-12-31,TN1 - Officially registers shares on HOSE TN1 - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TNC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TNG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TNH,HOSE,2021-01-06,2025-12-31,TNH- Officially lists shares on HOSE TNH - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TNI,HOSE,2018-01-01,2025-12-31,TNI-Officially lists on HOSE TNI-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TNT,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TOT,HNX,2022-01-20,2025-12-31,TOT - Officially lists shares on HNX TOT - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TPB,HOSE,2018-04-19,2025-12-31,TPB - Officially lists shares on HOSE TPB - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TPC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TPH,HNX,2018-01-01,2025-07-15,vci_profile,TPH - Delists shares on HNX Stock Exchange TPH - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TPP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TRA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TS4,HOSE,2018-01-01,2021-09-13,vci_profile,TS4 - Delists shares from HOSE TS4 - Hủy niêm yết trên sàn HOSE,False,VCI details/events/listing snapshot
+TSB,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TSC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTA,HOSE,2020-09-18,2025-12-31,TTA- Officially lists shares on HOSE TTA- Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTE,HOSE,2018-12-10,2025-12-31,TTE - Officially lists shares on HOSE TTE - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTF,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTH,HNX,2018-01-01,2025-12-31,TTH-Officially lists shares on HNX TTH-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTL,HNX,2018-01-18,2025-12-31,TTL-Lists shares on HNX TTL-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TTT,HNX,2018-01-01,2025-12-31,TTT-Officially lists on HNX TTT-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+TV2,HNX,2018-01-01,2019-05-28,vci_profile,TV2 - Delists shares on HNX TV2 - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+TV2,HOSE,2019-06-06,2025-12-31,TV2 - Officially lists shares on HOSE TV2 - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TV3,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TV4,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVB,HNX,2018-01-01,2021-04-12,vci_profile,TVB - Temporarily shifts listing to HNX TVB - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+TVB,HOSE,2018-06-29,2025-12-31,TVB - Lists shares on HOSE TVB - Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVB,HOSE,2021-09-06,2025-12-31,TVB - Returns listing to HOSE TVB - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVD,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TVT,HOSE,2018-01-01,2025-12-31,TVT-Officially lists share on HOSE TVT-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+TXM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+TYA,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+UIC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+UNI,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+V12,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+V21,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VAB,HOSE,2025-07-22,2025-12-31,VAB - Shifts listing from UPCoM to HOSE VAB - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VAT,HNX,2018-01-01,2021-12-24,vci_profile,VAT - Delists shares from HNX VAT - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+VBC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC1,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC2,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC3,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC6,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC7,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VC9,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCA,HOSE,2021-03-10,2025-12-31,VCA- Officially lists shares on HOSE VCA - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCF,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCG,HNX,2018-01-01,2020-12-22,vci_profile,VCG - Delists shares from HNX VCG - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+VCG,HOSE,2020-12-29,2025-12-31,VCG- Officially lists shares on HOSE VCG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCI,HOSE,2018-01-01,2025-12-31,VCI-Officially lists shares on HOSE VCI-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCK,HOSE,2025-12-16,2025-12-31,VCK - Officially lists on HOSE Stock Exchange VCK - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCM,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VCS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VDL,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VDP,HOSE,2018-01-01,2025-12-31,VDP-Officially lists on HOSE VDP-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VDS,HOSE,2018-01-01,2025-12-31,VDS-Officially lists shares on HOSE VDS-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VE1,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VE2,HNX,2018-01-01,2023-09-27,vci_profile,VE2 - Delists shares on HNX Stock Exchange VE2 - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+VE3,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VE4,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VFG,HNX,2018-01-01,2021-03-26,vci_profile,VFG - Temporarily shifts listing to HNX VFG - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+VFG,HOSE,2021-09-06,2025-12-31,VFG - Returns listing to HOSE VFG - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VFS,HNX,2023-07-24,2025-12-31,VFS - Shifts listing from UPCoM to HNX VFS - Chuyển sàn từ UPCoM sang HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VGC,HNX,2018-01-01,2019-05-20,VGC-Officially lists shares on HNX VGC-Chính thức niêm yết trên HNX,VGC - Delists shares on HNX VGC - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+VGC,HOSE,2019-05-29,2025-12-31,VGC - Officially registers shares on HOSE VGC - Chính thức giao dịch trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VGP,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VGS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VHC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VHE,HNX,2019-01-14,2025-12-31,VHE - Officially lists shares on HNX VHE - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VHL,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VHM,HOSE,2018-05-17,2025-12-31,VHM - Officially registers shares on HOSE VHM - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIB,HOSE,2020-11-10,2025-12-31,VIB- Officially lists shares on HOSE VIB - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VID,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIF,HNX,2020-02-03,2025-12-31,VIF - Officially registers shares on HNX VIF - Chính thức giao dịch trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIG,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIP,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIS,HOSE,2018-01-01,2022-04-22,vci_profile,VIS - Delists shares from HOSE VIS - Hủy niêm yết trên sàn HOSE,False,VCI details/events/listing snapshot
+VIT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VIX,HNX,2018-01-01,2020-12-29,vci_profile,VIX - Delists shares from HNX VIX - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+VIX,HOSE,2021-01-08,2025-12-31,VIX- Officially lists shares on HOSE VIX - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VJC,HOSE,2018-01-01,2025-12-31,VJC-Officially lists on HOSE VJC-Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VLA,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VMC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VMD,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VMI,HNX,2018-01-01,2021-06-24,vci_profile,VMI - Delists shares from HNX VMI - Hủy niêm yết trên sàn HNX,False,VCI details/events/listing snapshot
+VMS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VND,HNX,2018-01-01,2021-03-30,vci_profile,VND - Temporarily shifts listing to HNX VND - Chuyển giao dịch cổ phiếu niêm yết sang HNX,False,VCI details/events/listing snapshot
+VND,HOSE,2018-01-01,2025-12-31,VND-Officially lists shares on HOSE (Transfering from HNX to HOSE) VND-Chính thức niêm yết cổ phiếu trên HOSE (Chuyển sàn niêm yết từ HNX sang HOSE),current_listing_snapshot,False,VCI details/events/listing snapshot
+VND,HOSE,2021-09-06,2025-12-31,VND - Returns listing to HOSE VND - Chuyển giao dịch cổ phiếu niêm yết trở lại sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNF,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNG,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNL,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNM,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNR,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VNT,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VOS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPB,HOSE,2018-01-01,2025-12-31,VPB-Officially lists shares on HOSE VPB-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPD,HOSE,2018-01-22,2025-12-31,VPD-Lists shares on HOSE VPD-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPG,HOSE,2018-01-18,2025-12-31,VPG-Lists shares on HOSE VPG-Niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPI,HNX,2018-01-01,2018-06-20,VPI-Officially lists shares on HNX VPI-Chính thức niêm yết trên HNX,VPI - Delists shares on HNX VPI - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+VPI,HOSE,2018-06-29,2025-12-31,VPI - Lists shares on HOSE VPI - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPL,HOSE,2025-05-13,2025-12-31,VPL - Officially lists on HOSE Stock Exchange VPL - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPS,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VPX,HOSE,2025-12-11,2025-12-31,VPX - Officially lists on HOSE Stock Exchange VPX - Chính thức niêm yết trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VRC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VRE,HOSE,2018-01-01,2025-12-31,VRE-Officially lists shares on HOSE VRE-Chính thức niêm yết cổ phiếu trên HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VSA,HNX,2018-01-01,2025-12-31,VSA-Officially lists shares on HNX VSA-Chính thức niêm yết trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VSC,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VSH,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VSI,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VSM,HNX,2018-01-01,2025-12-31,VSM-Officially lists shares on HNX VSM-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTB,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTC,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTH,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTJ,HNX,2018-01-01,2025-12-31,VTJ-Officially lists shares on HNX VTJ-Chính thức niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTL,HNX,2018-01-01,2023-05-19,vci_profile,VTL - Delists shares on HNX Stock Exchange VTL - Hủy niêm yết cổ phiếu trên sàn HNX,False,VCI details/events/listing snapshot
+VTO,HOSE,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTP,HOSE,2024-03-12,2025-12-31,VTP - Shifts listing from UPCoM to HOSE VTP - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTV,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+VTZ,HNX,2021-11-25,2025-12-31,VTZ - Officially lists shares on HNX VTZ - Chính thức niêm yết trên sàn HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+VVS,HOSE,2025-12-10,2025-12-31,VVS - Shifts listing from UPCoM to HOSE VVS - Chuyển sàn từ UPCoM sang HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+WCS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+WSS,HNX,2018-01-01,2025-12-31,vci_profile,current_listing_snapshot,False,VCI details/events/listing snapshot
+X20,HNX,2018-02-05,2025-12-31,X20-Lists shares on HNX X20-Niêm yết cổ phiếu trên HNX,current_listing_snapshot,False,VCI details/events/listing snapshot
+YBM,HOSE,2018-08-21,2025-12-31,YBM - Officially lists shares on HOSE YBM - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
+YEG,HOSE,2018-06-26,2025-12-31,YEG - Officially lists  shares on HOSE YEG - Chính thức niêm yết trên sàn HOSE,current_listing_snapshot,False,VCI details/events/listing snapshot
