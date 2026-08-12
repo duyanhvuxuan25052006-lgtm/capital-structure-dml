@@ -1,9 +1,8 @@
-"""VCI historical-universe panel DML pipeline (research specification v2).
+"""VCI HOSE-HNX historical-universe panel DML pipeline (specification v2).
 
-The legacy expanded pipeline is intentionally left unchanged. This module builds
-an auditable historical exchange universe, downloads compact VCI financial
-components, estimates dynamic panel DML models with firm-clustered inference,
-and writes robustness and diagnostic artifacts.
+This module builds an auditable historical HOSE-HNX universe, downloads compact
+VCI financial components, estimates dynamic panel DML models with firm-clustered
+inference, and writes robustness and diagnostic artifacts.
 """
 
 from __future__ import annotations
@@ -34,10 +33,6 @@ RESULTS_DIR = ROOT / "results" / "vci_panel_dml_v2"
 REPORTS_DIR = ROOT / "reports"
 CACHE_DIR = RAW_DIR / "vci_v2_cache"
 
-LEGACY_RATIOS_FILE = RAW_DIR / "hose_hnx_financial_ratios.csv"
-LEGACY_PROFILES_FILE = RAW_DIR / "hose_hnx_company_profiles_all.csv"
-LEGACY_RESULTS_FILE = ROOT / "results" / "expanded_hose_hnx" / "dml_hose_hnx_final_report.csv"
-
 SECURITY_MASTER_FILE = RAW_DIR / "vci_v2_historical_security_master.csv"
 LISTING_WINDOWS_FILE = RAW_DIR / "vci_v2_listing_windows.csv"
 RATIO_FILE = RAW_DIR / "vci_v2_financial_ratios.csv"
@@ -56,7 +51,6 @@ EXCHANGE_TEST_FILE = RESULTS_DIR / "exchange_coefficient_test.csv"
 WINSOR_FILE = RESULTS_DIR / "winsorization_thresholds.csv"
 REPORT_FILE = REPORTS_DIR / "vci_panel_dml_v2_report.md"
 INCLUDED_EXCHANGES = ("HOSE", "HNX")
-UNIVERSE_NAME = "hose-hnx"
 
 DEFAULT_START = "2018-Q1"
 DEFAULT_END = "2025-Q4"
@@ -103,51 +97,6 @@ class FitOutput:
     clean: pd.DataFrame
     nuisance_rows: list[dict[str, Any]]
     winsor_rows: list[dict[str, Any]]
-
-
-def configure_universe(universe: str) -> None:
-    """Select exchange scope and isolate all generated artifacts."""
-    global INCLUDED_EXCHANGES, UNIVERSE_NAME
-    global RESULTS_DIR, SECURITY_MASTER_FILE, LISTING_WINDOWS_FILE
-    global RATIO_FILE, BALANCE_FILE, REQUEST_MANIFEST_FILE
-    global MASTER_FILE, ANALYSIS_FILE, QUALITY_FILE, COVERAGE_FILE
-    global MAIN_RESULTS_FILE, ROBUSTNESS_FILE, NUISANCE_FILE
-    global SENSITIVITY_FILE, EXCHANGE_TEST_FILE, WINSOR_FILE, REPORT_FILE
-
-    UNIVERSE_NAME = universe
-    if universe == "hose-hnx":
-        INCLUDED_EXCHANGES = ("HOSE", "HNX")
-        RESULTS_DIR = ROOT / "results" / "vci_panel_dml_v2"
-        SECURITY_MASTER_FILE = RAW_DIR / "vci_v2_historical_security_master.csv"
-        LISTING_WINDOWS_FILE = RAW_DIR / "vci_v2_listing_windows.csv"
-        RATIO_FILE = RAW_DIR / "vci_v2_financial_ratios.csv"
-        BALANCE_FILE = RAW_DIR / "vci_v2_balance_components.csv"
-        REQUEST_MANIFEST_FILE = RAW_DIR / "vci_v2_request_manifest.csv"
-        MASTER_FILE = PROCESSED_DIR / "master_panel_vci_historical_hose_hnx.csv"
-        ANALYSIS_FILE = PROCESSED_DIR / "analysis_panel_vci_dynamic.csv"
-        REPORT_FILE = REPORTS_DIR / "vci_panel_dml_v2_report.md"
-    elif universe == "three-exchanges":
-        INCLUDED_EXCHANGES = ("HOSE", "HNX", "UPCOM")
-        RESULTS_DIR = ROOT / "results" / "vci_panel_dml_v2_three_exchanges"
-        SECURITY_MASTER_FILE = RAW_DIR / "vci_v2_three_exchanges_historical_security_master.csv"
-        LISTING_WINDOWS_FILE = RAW_DIR / "vci_v2_three_exchanges_listing_windows.csv"
-        RATIO_FILE = RAW_DIR / "vci_v2_three_exchanges_financial_ratios.csv"
-        BALANCE_FILE = RAW_DIR / "vci_v2_three_exchanges_balance_components.csv"
-        REQUEST_MANIFEST_FILE = RAW_DIR / "vci_v2_three_exchanges_request_manifest.csv"
-        MASTER_FILE = PROCESSED_DIR / "master_panel_vci_historical_three_exchanges.csv"
-        ANALYSIS_FILE = PROCESSED_DIR / "analysis_panel_vci_dynamic_three_exchanges.csv"
-        REPORT_FILE = REPORTS_DIR / "vci_panel_dml_v2_three_exchanges_report.md"
-    else:
-        raise ValueError(f"Unsupported universe: {universe}")
-
-    QUALITY_FILE = RESULTS_DIR / "data_quality_summary.csv"
-    COVERAGE_FILE = RESULTS_DIR / "period_coverage.csv"
-    MAIN_RESULTS_FILE = RESULTS_DIR / "main_models.csv"
-    ROBUSTNESS_FILE = RESULTS_DIR / "robustness_checks.csv"
-    NUISANCE_FILE = RESULTS_DIR / "nuisance_oof_metrics.csv"
-    SENSITIVITY_FILE = RESULTS_DIR / "sensitivity_analysis.csv"
-    EXCHANGE_TEST_FILE = RESULTS_DIR / "exchange_coefficient_test.csv"
-    WINSOR_FILE = RESULTS_DIR / "winsorization_thresholds.csv"
 
 
 def ensure_dirs() -> None:
@@ -371,15 +320,10 @@ def live_symbol_snapshot() -> pd.DataFrame:
     except Exception as exc:  # noqa: BLE001
         print(f"Live listing snapshot failed: {exc!r}; using local snapshots.", flush=True)
 
-    if LEGACY_PROFILES_FILE.exists():
-        legacy = pd.read_csv(LEGACY_PROFILES_FILE)
-        legacy = legacy.rename(columns={"symbol": "symbol"})
-        legacy["_snapshot_priority"] = 1
-        frames.append(legacy)
     if SECURITY_MASTER_FILE.exists():
         previous = pd.read_csv(SECURITY_MASTER_FILE)
-        previous = previous.rename(columns={"current_exchange": "exchange"})
-        previous["_snapshot_priority"] = 2
+        previous = previous.rename(columns={"ticker": "symbol", "current_exchange": "exchange"})
+        previous["_snapshot_priority"] = 1
         frames.append(previous)
     if not frames:
         raise FileNotFoundError("No live or local symbol snapshot is available.")
@@ -390,8 +334,13 @@ def live_symbol_snapshot() -> pd.DataFrame:
         if "symbol" not in item.columns:
             continue
         item["symbol"] = item["symbol"].astype(str).str.upper().str.strip()
-        item["exchange"] = item.get("exchange", "").map(normalize_exchange)
-        item["type"] = item.get("type", "stock").astype(str).str.upper()
+        if "exchange" not in item.columns:
+            item["exchange"] = ""
+        item["exchange"] = item["exchange"].map(normalize_exchange)
+        if "type" not in item.columns:
+            item["type"] = "STOCK"
+        else:
+            item["type"] = item["type"].astype(str).str.upper()
         if "product_grp_id" not in item.columns:
             item["product_grp_id"] = ""
         normalized.append(item)
@@ -1240,25 +1189,6 @@ def run_models(
     nuisance_rows.extend(placebo.nuisance_rows)
     winsor_rows.extend(placebo.winsor_rows)
 
-    if "UPCOM" in INCLUDED_EXCHANGES:
-        harmonized_hose_hnx = panel[panel["exchange"].isin(["HOSE", "HNX"])].copy()
-        fit = fit_panel_dml(
-            harmonized_hose_hnx,
-            "harmonized_hose_hnx_from_three_exchange_universe",
-            "roa",
-            "liabilities_to_assets_l1",
-            LAG_CONTROLS,
-            min_quarters=min_quarters,
-            n_folds=n_folds,
-            n_rep=n_rep,
-            random_state=random_state,
-            n_estimators=120,
-        )
-        fit.row["sample_note"] = (
-            "HOSE/HNX observations selected from the same three-exchange historical master"
-        )
-        robustness_rows.append(fit.row)
-
     exchange_rows: list[dict[str, Any]] = []
     exchange_count_by_firm = panel.groupby("ticker")["exchange"].nunique()
     exclusive_exchange_firms = set(exchange_count_by_firm[exchange_count_by_firm.eq(1)].index)
@@ -1462,15 +1392,6 @@ def write_report() -> None:
 
     primary = main[main["specification"].eq("primary_lagged_liabilities_roa")].iloc[0]
     placebo = robustness[robustness["specification"].eq("placebo_future_leverage_on_current_roa")].iloc[0]
-    old_text = "Không tìm thấy artifact kết quả cũ."
-    if LEGACY_RESULTS_FILE.exists():
-        old = pd.read_csv(LEGACY_RESULTS_FILE)
-        rf = old[old["Model"].str.contains("RandomForest", na=False)].iloc[0]
-        old_text = (
-            f"Mô hình cũ cùng kỳ: theta = {float(rf['Coef']):.5f}, SE i.i.d. = {float(rf['SE']):.5f}, "
-            f"N = {int(rf['N'])}, firms = {int(rf['Firms'])}."
-        )
-
     main_table = markdown_table(
         main,
         ["specification", "coef", "se_cluster_firm", "p_value", "ci_lower", "ci_upper", "n_input", "firms"],
@@ -1541,11 +1462,9 @@ def write_report() -> None:
 
 Ngày tạo: {datetime.now().strftime('%Y-%m-%d %H:%M')}
 
-## 1. Mục tiêu và thay đổi so với phiên bản cũ
+## 1. Mục tiêu và thiết kế chính
 
-Phiên bản này giữ kết quả VCI cũ làm mốc đối chiếu nhưng thay đổi mô hình chính từ quan hệ cùng kỳ sang mô hình động: `leverage_(t-1) -> ROA_t`, dùng controls trễ, historical listing universe và `DoubleMLPLPR` dành cho panel. Sai số chuẩn được cluster theo doanh nghiệp tự động qua `DoubleMLPanelData(static_panel=True)`.
-
-{old_text}
+Pipeline dùng mô hình động `leverage_(t-1) -> ROA_t`, controls trễ, historical listing universe và `DoubleMLPLPR` dành cho panel. Sai số chuẩn được cluster theo doanh nghiệp tự động qua `DoubleMLPanelData(static_panel=True)`. Đặc tả cùng kỳ được ước lượng lại ngay trong pipeline như một benchmark, không phụ thuộc artefact từ pipeline khác.
 
 Kết quả chính mới: **theta = {fmt(primary['coef'], 5)}**, cluster SE = **{fmt(primary['se_cluster_firm'], 5)}**, p = **{fmt(primary['p_value'], 5)}**, CI 95% = **[{fmt(primary['ci_lower'], 5)}, {fmt(primary['ci_upper'], 5)}]**. Đây là hệ số của biến tổng nợ phải trả/tổng tài sản trễ một quý trong đặc tả within-group panel DML. Tăng leverage 10 điểm phần trăm tương ứng với ROA thấp hơn khoảng **{fmt(primary['coef'] * 10, 3)} điểm phần trăm**, giữ các điều kiện của mô hình không đổi.
 
@@ -1660,12 +1579,6 @@ Có thể chạy riêng các stage `download`, `panel`, `models`, `report`. Cach
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=["download", "panel", "models", "report", "all"], default="all")
-    parser.add_argument(
-        "--universe",
-        choices=["hose-hnx", "three-exchanges"],
-        default="hose-hnx",
-        help="Exchange scope. Three-exchanges adds UPCOM and writes isolated artifacts.",
-    )
     parser.add_argument("--start", default=DEFAULT_START)
     parser.add_argument("--end", default=DEFAULT_END)
     parser.add_argument("--workers", type=int, default=8)
@@ -1681,7 +1594,6 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    configure_universe(args.universe)
     ensure_dirs()
     if args.stage in {"download", "all"}:
         download_sources(args.start, args.end, args.workers, args.refresh, args.timeout)
@@ -1690,12 +1602,7 @@ def main() -> None:
     if args.stage in {"models", "all"}:
         run_models(args.min_quarters, args.n_folds, args.n_rep, args.seed)
     if args.stage in {"report", "all"}:
-        if args.universe == "three-exchanges":
-            from build_vci_v2_three_exchange_comparison import main as build_comparison
-
-            build_comparison()
-        else:
-            write_report()
+        write_report()
 
 
 if __name__ == "__main__":

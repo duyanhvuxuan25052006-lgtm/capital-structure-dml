@@ -1,12 +1,10 @@
 # Báo cáo VCI HOSE-HNX Panel DML v2
 
-Ngày tạo: 2026-07-16 13:06
+Ngày tạo: 2026-08-12 21:22
 
-## 1. Mục tiêu và thay đổi so với phiên bản cũ
+## 1. Mục tiêu và thiết kế chính
 
-Phiên bản này giữ kết quả VCI cũ làm mốc đối chiếu nhưng thay đổi mô hình chính từ quan hệ cùng kỳ sang mô hình động: `leverage_(t-1) -> ROA_t`, dùng controls trễ, historical listing universe và `DoubleMLPLPR` dành cho panel. Sai số chuẩn được cluster theo doanh nghiệp tự động qua `DoubleMLPanelData(static_panel=True)`.
-
-Mô hình cũ cùng kỳ: theta = -0.04085, SE i.i.d. = 0.00411, N = 18873, firms = 619.
+Pipeline dùng mô hình động `leverage_(t-1) -> ROA_t`, controls trễ, historical listing universe và `DoubleMLPLPR` dành cho panel. Sai số chuẩn được cluster theo doanh nghiệp tự động qua `DoubleMLPanelData(static_panel=True)`. Đặc tả cùng kỳ được ước lượng lại ngay trong pipeline như một benchmark, không phụ thuộc artefact từ pipeline khác.
 
 Kết quả chính mới: **theta = -0.02571**, cluster SE = **0.00889**, p = **0.00382**, CI 95% = **[-0.04313, -0.00829]**. Đây là hệ số của biến tổng nợ phải trả/tổng tài sản trễ một quý trong đặc tả within-group panel DML. Tăng leverage 10 điểm phần trăm tương ứng với ROA thấp hơn khoảng **-0.257 điểm phần trăm**, giữ các điều kiện của mô hình không đổi.
 

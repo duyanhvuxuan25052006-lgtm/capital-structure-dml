@@ -1,142 +1,92 @@
-# Tác động của Cấu trúc Vốn lên Hiệu quả Hoạt động Doanh nghiệp Niêm yết tại Việt Nam: Tiếp cận Double Machine Learning
+# VCI Panel DML v2: Cấu trúc vốn và hiệu quả doanh nghiệp HOSE-HNX
 
-**Capital Structure and Firm Performance in Vietnam: A Double Machine Learning Approach**
+Repository này chứa duy nhất pipeline nghiên cứu **VCI Panel DML v2** cho doanh nghiệp phi tài chính có cửa sổ niêm yết được xác minh trên HOSE hoặc HNX. Pipeline dựng universe lịch sử, xử lý dữ liệu bảng theo quý và ước lượng mối liên hệ giữa đòn bẩy tài chính trễ một quý với ROA TTM bằng panel-specific Double Machine Learning.
 
----
+## Câu hỏi nghiên cứu
 
-## Tổng quan
+> Đòn bẩy tài chính tại quý trước liên hệ như thế nào với ROA TTM hiện tại, sau khi kiểm soát đặc điểm tài chính quan sát được, hiệu ứng quý và đặc điểm bất biến của doanh nghiệp?
 
-Nghiên cứu này ước lượng tác động của cấu trúc vốn (đòn bẩy tài chính) lên hiệu quả hoạt động (ROA) của các doanh nghiệp phi tài chính niêm yết trên sàn HOSE/HNX, giai đoạn 2018–2026.
+Đặc tả chính:
 
-Pipeline chính hiện sử dụng toàn bộ doanh nghiệp phi tài chính HOSE/HNX có dữ liệu phù hợp, thay cho danh sách hard-code 50 doanh nghiệp lớn. Phương pháp **Double Machine Learning (DML-PLR)** được kết hợp với Entity Fixed Effects, biến giả thời gian và cross-fitting theo doanh nghiệp.
+\[
+ROA^{TTM}_{i,t}
+=\theta Leverage_{i,t-1}
++g(X_{i,t-1},Quarter_t)
++\alpha_i+\varepsilon_{i,t}
+\]
 
-### Kết quả chính
+- Outcome: ROA TTM tại quý \(t\).
+- Treatment: tổng nợ phải trả/tổng tài sản tại \(t-1\).
+- Treatment thay thế: nợ vay có lãi/tổng tài sản tại \(t-1\).
+- Controls trễ: current ratio, quick ratio, asset turnover, gross margin và log market cap.
+- Phạm vi: HOSE-HNX, 2018-Q1 đến 2025-Q4.
+
+## Pipeline
+
+1. Tải company details, listing events, ratios TTM và balance sheet từ VCI.
+2. Lưu cache request và manifest có status, timestamp, SHA-256.
+3. Dựng historical security master và cửa sổ niêm yết thực tế.
+4. Chỉ giữ doanh nghiệp phi tài chính trong cửa sổ HOSE-HNX hợp lệ.
+5. Ghép dữ liệu, kiểm tra phương trình kế toán và tạo biến trễ chính xác theo quý.
+6. Loại toàn bộ quý có coverage dưới 50%; yêu cầu tối thiểu 12 quý/doanh nghiệp.
+7. Winsorize 1%-99% và ước lượng `DoubleMLPLPR` với Random Forest.
+8. Chạy robustness, placebo, OOF diagnostics, sensitivity và kiểm định hai sàn.
+
+Mô hình dùng `DoubleMLPanelData(static_panel=True)`, biến đổi `wg_approx`, 5 folds theo doanh nghiệp, 2 lần repeated cross-fitting và sai số chuẩn cluster theo doanh nghiệp.
+
+## Dữ liệu và kết quả hiện tại
 
 | Chỉ số | Giá trị |
-|---|---|
-| Mẫu nghiên cứu | 619 doanh nghiệp phi tài chính đang niêm yết, 18.873 quan sát quý |
-| Sàn | 343 HOSE, 276 HNX |
-| Giai đoạn mô hình | 2018-Q1 – 2026-Q1, loại 2021-Q2 do coverage thấp |
-| Hệ số θ (DML-Random Forest) | −0,04085; SE = 0,00411; p < 0,001 |
-| Khoảng tin cậy 95% | [−0,04891; −0,03279] |
-| Robustness tối thiểu 16 quý | θ = −0,04084 trên 609 doanh nghiệp |
+|---|---:|
+| Historical security master | 924 mã |
+| Mã có cửa sổ HOSE-HNX xác minh | 750 |
+| Master panel | 18.618 quan sát, 677 doanh nghiệp |
+| Analysis panel | 17.362 quan sát, 673 doanh nghiệp |
+| Mẫu mô hình chính | 16.808 quan sát, 622 doanh nghiệp |
+| Quý bị loại | 2018-Q1, 2021-Q2, 2021-Q3 |
 
-> **Kết luận cập nhật:** Trên mẫu HOSE/HNX mở rộng, tất cả đặc tả OLS, FE và DML đều cho hệ số âm có ý nghĩa thống kê. Với RandomForest DML, D/A tăng 0,10 gắn với ROA giảm khoảng 0,408 điểm phần trăm. Kết quả này không nên được mô tả là bằng chứng nhân quả tuyệt đối vì DML-PLR chưa xử lý nội sinh từ biến không quan sát nếu không có biến công cụ.
+Kết quả chính hiện tại: \(\theta=-0.02571\), firm-clustered SE = 0.00889, p = 0.00382, CI 95% = [-0.04313; -0.00829]. Tăng leverage 10 điểm phần trăm gắn với ROA thấp hơn khoảng 0,257 điểm phần trăm, giữ các điều kiện của mô hình không đổi.
 
-> Pipeline và báo cáo 50 doanh nghiệp cũ được giữ lại để đối chiếu lịch sử, nhưng không còn là kết quả chính của repo.
+Placebo dùng leverage tương lai vẫn có ý nghĩa và sensitivity cho thấy kết quả nhạy với omitted confounding. Vì vậy, kết quả chỉ được diễn giải là **mối liên hệ có điều kiện**, không phải bằng chứng nhân quả tuyệt đối.
 
----
+## Cấu trúc repository
 
-## Cấu trúc thư mục
-
-```
-├── README.md                         # File này
-├── requirements.txt                  # Các thư viện Python cần thiết
-├── .gitignore                        # Các file/thư mục bị loại trừ khỏi Git
-│
-├── data/                             # Dữ liệu nghiên cứu
-│   ├── raw/                          # Dữ liệu thô từ API
-│   │   ├── step1_tickers_list.csv    # Danh sách mã cổ phiếu HOSE/HNX
-│   │   ├── step2_company_profiles.csv# Thông tin doanh nghiệp (ngành, sở hữu, niêm yết)
-│   │   └── step3_financial_ratios.csv# Chỉ số tài chính quý từ VCI API
-│   ├── processed/                    # Dữ liệu đã xử lý
-│   │   ├── master_panel_dataset.csv  # Bộ dữ liệu legacy 50 doanh nghiệp
-│   │   ├── master_panel_hose_hnx_dataset.csv
-│   │   └── analysis_panel_hose_hnx_dataset.csv
-│   └── Data_Documentation.md         # Tài liệu mô tả chi tiết các biến số
-│
-├── scripts/                          # Mã nguồn Python
-│   ├── download_step1.py             # Thu thập danh sách mã cổ phiếu
-│   ├── download_step2.py             # Thu thập thông tin doanh nghiệp
-│   ├── download_step3.py             # Thu thập chỉ số tài chính quý
-│   ├── merge_master.py               # Ghép nối và làm sạch dữ liệu bảng
-│   ├── test_nonlinearity.py          # Kiểm định Ramsey RESET (phi tuyến)
-│   ├── run_dml_analysis.py           # DML-PLR legacy 50 doanh nghiệp
-│   ├── final_research_pipeline.py    # Pipeline legacy 50 doanh nghiệp
-│   └── expanded_hose_hnx_pipeline.py # Pipeline chính HOSE+HNX mở rộng
-│
-├── results/                          # Kết quả phân tích
-│   ├── dml_final_report.csv          # Kết quả legacy 50 doanh nghiệp
-│   ├── expanded_hose_hnx/            # Kết quả chính mẫu mở rộng
-│   └── figures/                      # Biểu đồ
-│       ├── dml_coefficient_plot.png   # Biểu đồ hệ số DML
-│       └── dml_final_forest_plot.png  # Forest plot so sánh các mô hình
-│
-├── paper/                            # Bài nghiên cứu
-│   ├── Capital_Structure_DML_Report.md   # Bản Markdown đầy đủ
-│   └── Capital_Structure_DML_Report.tex  # Bản LaTeX (để biên dịch PDF)
+```text
+├── data/
+│   ├── raw/                         # Security master, listing windows, ratios, balance sheet, manifest
+│   └── processed/                   # Master panel và analysis panel HOSE-HNX
 ├── reports/
-│   └── hose_hnx_expanded_dml_report.md   # Báo cáo kỹ thuật kết quả mới
-│
-└── references/                       # Tài liệu tham khảo
-    └── paper_summary_vietnamese.md    # Tóm tắt bài Nguyen et al. (2023)
+│   ├── methodology.md               # Câu hỏi, nguồn dữ liệu, sơ đồ và phương pháp
+│   ├── vci_panel_dml_v2_report.md    # Báo cáo kỹ thuật tự sinh
+│   └── vci_panel_dml_v2_ket_qua_nghien_cuu.md
+├── results/vci_panel_dml_v2/        # Kết quả, coverage, robustness và diagnostics
+├── scripts/vci_panel_dml_v2.py      # Pipeline duy nhất
+├── tests/test_vci_panel_dml_v2.py   # Unit tests
+└── requirements.txt
 ```
 
----
+## Cài đặt và chạy lại
 
-## Hướng dẫn sử dụng
-
-### 1. Cài đặt môi trường
-
-```bash
-pip install -r requirements.txt
+```powershell
+python -m venv .venv
+& ".\.venv\Scripts\Activate.ps1"
+python -m pip install -r requirements.txt
 ```
 
-### 2. Chạy pipeline HOSE/HNX mở rộng
+Chạy toàn bộ pipeline:
 
-```bash
-python scripts/expanded_hose_hnx_pipeline.py --steps profiles
-python scripts/expanded_hose_hnx_pipeline.py --steps ratios --sleep 4.5 --retry-sleep 65
-python scripts/expanded_hose_hnx_pipeline.py --steps merge
-python scripts/expanded_hose_hnx_pipeline.py --steps analysis
-python scripts/expanded_hose_hnx_pipeline.py --steps report
+```powershell
+python scripts/vci_panel_dml_v2.py --stage all --start 2018-Q1 --end 2025-Q4 --min-coverage 0.50 --min-quarters 12 --n-folds 5 --n-rep 2 --seed 2026
 ```
 
-> **Lưu ý:** API guest có giới hạn 20 requests/phút. Dùng `--sleep 4.5` khi tải toàn bộ ratios để tránh bị terminate do rate limit. Script hỗ trợ checkpoint và resume.
+Có thể chạy riêng các stage `download`, `panel`, `models` hoặc `report`. Stage `download` cần truy cập VCI và có thể dùng cache trong `data/raw/vci_v2_cache/`; cache không được commit, còn các CSV tổng hợp và request manifest được lưu để kiểm toán.
 
-Hoặc chạy toàn bộ pipeline:
+Chạy unit tests:
 
-```bash
-python scripts/expanded_hose_hnx_pipeline.py --steps all --sleep 4.5 --retry-sleep 65
+```powershell
+python -m unittest discover -s tests -v
 ```
 
----
+## Tài liệu
 
-## Nguồn dữ liệu
-
-| Nguồn | Mô tả | Truy cập |
-|---|---|---|
-| **VCI API** (via `vnstock`) | Báo cáo tài chính quý đã kiểm toán từ HOSE/HNX | [vnstocks.com/docs](https://vnstocks.com/docs) |
-| **Vietcap Securities** | Nguồn gốc dữ liệu tài chính | Thông qua vnstock v4 |
-
----
-
-## Phương pháp nghiên cứu
-
-**Double Machine Learning — Partially Linear Regression (DML-PLR):**
-
-```
-Y = θ·D + g(X) + ε
-```
-
-- **Y** = ROA (Tỷ suất sinh lời trên tổng tài sản)
-- **D** = Financial Leverage (Đòn bẩy tài chính)
-- **X** = Controls: Gross Margin, Asset Turnover, Current Ratio, Quick Ratio, Log Market Cap và Time FE
-- **g(·)** = Hàm phi tuyến (ước lượng bằng Random Forest / LassoCV / ElasticNet)
-- **θ** = Hệ số mục tiêu của D/A trong đặc tả DML-PLR
-
-**Tham khảo lý thuyết:** Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). *Double/debiased machine learning for treatment and structural parameters.* The Econometrics Journal, 21(1), C1–C68.
-
----
-
-## Tác giả
-
-**Vũ Xuân Duy Anh**
-
-Lĩnh vực: Tài chính doanh nghiệp / Kinh tế lượng ứng dụng
-
----
-
-## Giấy phép
-
-Dự án này được phát triển phục vụ mục đích nghiên cứu học thuật.
+Đọc [phương pháp nghiên cứu](reports/methodology.md) trước để xem sơ đồ pipeline, định nghĩa biến, quy tắc coverage và giới hạn nhận dạng. Báo cáo kết quả đầy đủ nằm tại [vci_panel_dml_v2_ket_qua_nghien_cuu.md](reports/vci_panel_dml_v2_ket_qua_nghien_cuu.md).

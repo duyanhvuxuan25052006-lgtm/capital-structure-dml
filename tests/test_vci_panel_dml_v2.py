@@ -1,7 +1,10 @@
 import importlib.util
 import sys
+import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -73,39 +76,62 @@ class ListingWindowTest(unittest.TestCase):
         self.assertEqual(by_exchange["HNX"]["listing_end"], "2021-10-05")
         self.assertEqual(by_exchange["HOSE"]["listing_start"], "2021-10-11")
 
-    def test_three_exchange_universe_builds_upcom_transfer_window(self):
-        original = V2.UNIVERSE_NAME
-        try:
-            V2.configure_universe("three-exchanges")
-            profile = {
-                "ticker": "BSR",
-                "listing_date_profile": "2018-03-01",
-                "current_exchange": "HOSE",
-            }
-            events = [
+    def test_external_upcom_window_is_not_added_to_hose_hnx_universe(self):
+        profile = {
+            "ticker": "BSR",
+            "listing_date_profile": "2018-03-01",
+            "current_exchange": "HOSE",
+        }
+        events = [
+            {
+                "eventCode": "NLIS",
+                "eventTitleEn": "Officially starts trading on UPCoM",
+                "issueDate": "2018-03-01",
+            },
+            {
+                "eventCode": "SUSP",
+                "eventTitleEn": "Cancels shares registration on UPCoM",
+                "issueDate": "2025-01-07",
+            },
+            {
+                "eventCode": "MOVE",
+                "eventTitleEn": "Shifts listing from UPCoM to HOSE",
+                "issueDate": "2025-01-17",
+            },
+        ]
+        windows = V2.build_ticker_windows(profile, events, "2018-Q1", "2025-Q4")
+        by_exchange = {row["exchange"]: row for row in windows}
+        self.assertEqual(set(by_exchange), {"HOSE"})
+        self.assertEqual(by_exchange["HOSE"]["listing_start"], "2025-01-17")
+
+
+class SnapshotFallbackTest(unittest.TestCase):
+    def test_local_security_master_is_a_valid_listing_fallback(self):
+        broken_vnstock = types.ModuleType("vnstock")
+
+        class BrokenListing:
+            def __init__(self, *args, **kwargs):
+                raise RuntimeError("offline")
+
+        broken_vnstock.Listing = BrokenListing
+        with tempfile.TemporaryDirectory() as temp_dir:
+            security_master = Path(temp_dir) / "security_master.csv"
+            pd.DataFrame(
                 {
-                    "eventCode": "NLIS",
-                    "eventTitleEn": "Officially starts trading on UPCoM",
-                    "issueDate": "2018-03-01",
-                },
-                {
-                    "eventCode": "SUSP",
-                    "eventTitleEn": "Cancels shares registration on UPCoM",
-                    "issueDate": "2025-01-07",
-                },
-                {
-                    "eventCode": "MOVE",
-                    "eventTitleEn": "Shifts listing from UPCoM to HOSE",
-                    "issueDate": "2025-01-17",
-                },
-            ]
-            windows = V2.build_ticker_windows(profile, events, "2018-Q1", "2025-Q4")
-            by_exchange = {row["exchange"]: row for row in windows}
-            self.assertEqual(set(by_exchange), {"UPCOM", "HOSE"})
-            self.assertEqual(by_exchange["UPCOM"]["listing_end"], "2025-01-07")
-            self.assertEqual(by_exchange["HOSE"]["listing_start"], "2025-01-17")
-        finally:
-            V2.configure_universe(original)
+                    "ticker": ["AAA"],
+                    "current_exchange": ["HOSE"],
+                    "product_grp_id": ["STO"],
+                }
+            ).to_csv(security_master, index=False)
+            with (
+                patch.object(V2, "SECURITY_MASTER_FILE", security_master),
+                patch.dict(sys.modules, {"vnstock": broken_vnstock}),
+            ):
+                snapshot = V2.live_symbol_snapshot()
+
+        self.assertEqual(snapshot.loc[0, "symbol"], "AAA")
+        self.assertEqual(snapshot.loc[0, "exchange"], "HOSE")
+        self.assertEqual(snapshot.loc[0, "type"], "STOCK")
 
 
 class GroupSplitTest(unittest.TestCase):
