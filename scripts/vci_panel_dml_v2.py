@@ -809,7 +809,7 @@ def build_panel(study_start: str, study_end: str, min_coverage: float) -> pd.Dat
 
     quality_rows = [
         {"metric": "historical_security_master", "value": profiles["ticker"].nunique()},
-        {"metric": "verified_exchange_securities", "value": profiles["verified_exchange_window"].sum()},
+        {"metric": "verified_exchange_securities", "value": profiles.get("verified_exchange_window", profiles["verified_hose_hnx_window"]).sum()},
         {"metric": "verified_hose_hnx_securities", "value": profiles["verified_hose_hnx_window"].sum()},
         {"metric": "listing_windows", "value": len(windows)},
         {"metric": "delisted_or_transferred_windows", "value": (windows["end_source"] != "current_listing_snapshot").sum()},

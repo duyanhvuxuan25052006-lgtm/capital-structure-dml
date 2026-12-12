@@ -1,38 +1,10 @@
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.egg-info/
 .pytest_cache/
-.coverage
-dist/
-build/
-.eggs/
-
-# Virtual environments
+.mypy_cache/
+.ruff_cache/
+.venv/
 venv/
-env/
-.env/
-.env
-.enb
-
-# IDE and editors
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Metadata files (auto-generated)
-*.metadata.json
-
-# Resumable VCI v2 API cache (aggregate CSV snapshots are versionable)
 data/raw/vci_v2_cache/
+tmp/
+*.log

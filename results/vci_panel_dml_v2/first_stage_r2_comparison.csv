@@ -1,0 +1,3 @@
+method,r2,r2_type,n
+OLS,0.12983237356759458,grouped_oof,16808
+RandomForest,0.13651342915199616,grouped_oof,16808
