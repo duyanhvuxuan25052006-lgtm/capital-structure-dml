@@ -24,6 +24,14 @@ The following authoritative pages and legal access routes were located:
 - HNX provides [current listed-security](https://www.hnx.vn/vi-vn/cophieu-etfs/chung-khoan-ny.html), [delisted-security](https://www.hnx.vn/vi-vn/co-phieu-etfs/chung-khoan-ny-huy.html), and disclosure pages that can serve as official cross-check sources for historical windows.
 - HOSE annual-report materials contain delisted-company lists for specific years, but they are not by themselves a complete 2018–2025 event ledger.
 
+## References added on 2026-12-12
+
+Checked against Crossref metadata; the publisher and NBER pages block automated access, so the full texts were not read.
+
+- Kraus and Litzenberger (1973), DOI `10.1111/j.1540-6261.1973.tb01415.x`: Crossref confirms title, authors, *Journal of Finance* 28(4), 911–922.
+- Myers (1984), DOI `10.1111/j.1540-6261.1984.tb03646.x`: Crossref confirms title, author, *Journal of Finance* 39(3); Crossref lists pages 574–592, while the paper cites the conventional 575–592. Check the PDF before submission.
+- Chernozhukov, Cinelli, Newey, Sharma and Syrgkanis (2022), DOI `10.3386/w30302`: Crossref confirms title, authors and NBER Working Paper 30302 (July 2022).
+
 ## What is not completed
 
 This is not a row-level validation of all 785 VCI listing windows. A full validation still requires downloading official HOSE/HNX notices for every transfer, suspension, first-trading date, and delisting event, then matching them to `data/raw/vci_v2_listing_windows.csv`. The current package therefore keeps the VCI-derived windows as the analysis universe and reports official-source cross-validation as an open release item.

@@ -19,6 +19,12 @@ This dictionary covers the variables used by the supplied pipeline. VCI field de
 | `period` | Time identifier | Calendar quarter label | Quarter effects and exact shifts |
 | `period_index` | Time index | Integer mapping of year-quarter | Prevents shifts across missing quarters |
 | `listing_start`, `listing_end` | Sample eligibility | VCI details/events/snapshot windows | Requires official-exchange cross-check |
+| `liabilities_to_assets_lead1` | Placebo treatment | Exact one-quarter lead of total liabilities / total assets | Diagnostic A; used with and without `liabilities_to_assets_l1` as a control |
+| `liabilities_l1_over_assets_l4` | Diagnostic treatment | Total liabilities at `t-1` / total assets at `t-4` | Diagnostic B; denominator predates the TTM ROA window; equals `liabilities_to_assets_l1 × (1 + asset_growth_l4_to_l1)` |
+| `asset_growth_l4_to_l1` | Diagnostic control | Total assets at `t-1` / total assets at `t-4` − 1 | Diagnostic B; may also be a mediator of borrowing |
+| `asset_growth_l1` | Predetermined control | Total assets at `t-1` / total assets at `t-5` − 1 | Diagnostic D and additional robustness |
+| `firm_age_years_l1` | Predetermined control | Years since listing start, lagged | Nearly collinear with firm and quarter effects under the within transformation |
+| `roa_l4` | Predetermined control | Exact four-quarter lag of ROA | Diagnostic D parsimonious set |
 | `valid_accounting_row` | Quality flag | Positive assets, non-negative debt fields, identity error <= 5% | Applied before winsorization |
 
 ## Unit conventions

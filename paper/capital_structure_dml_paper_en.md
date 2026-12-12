@@ -1,179 +1,262 @@
-# Total Liabilities, Interest-Bearing Debt, and ROA: A Conditional Panel-DML Study of Non-Financial Firms Listed on HOSE and HNX
-
-**English revision of the supplied Vietnamese draft.**  This version follows the attached economics-writing guide and deliberately separates conditional association from causal interpretation.
+# Total Liabilities and ROA in Vietnamese Listed Firms: Where Does the Negative Association Come From? A Panel Double Machine Learning Diagnosis
 
 ## Abstract
 
-This paper studies the relationship between corporate liabilities and return on assets (ROA) among non-financial firms listed on the Ho Chi Minh Stock Exchange (HOSE) or Hanoi Stock Exchange (HNX). The verified panel covers quarterly observations from 2018Q1 to 2025Q4. The primary treatment is the lagged ratio of total liabilities to total assets; the outcome is current trailing-twelve-month (TTM) ROA. The main specification applies panel Double Machine Learning (DML) with an approximate within-firm transformation, quarter effects, firm-clustered inference, five-fold cross-fitting by firm, and two repetitions. The analysis sample contains 16,808 firm-quarter observations from 622 firms over 29 usable quarters.
+Higher leverage is widely reported to coincide with lower profitability, but the same negative correlation can arise because debt lowers profitability, because low-profit firms borrow more, or because retained earnings mechanically shrink the liabilities-to-assets ratio. This paper separates these explanations for 622 non-financial firms listed on HOSE and HNX, using 16,808 firm-quarter observations from 2018Q2 to 2025Q4 and panel Double Machine Learning (DML) with firm fixed effects, quarter effects and firm-clustered inference. A 0.10 higher lagged total-liabilities ratio is associated with 0.257 percentage points lower trailing-twelve-month ROA (coefficient −0.0257, p = 0.004), about 4% of mean ROA per within-firm standard deviation. The sign holds under exact first differences over the full window (−0.017, p = 0.010), three machine-learning learners, and four control sets, with within-firm estimates between −0.023 and −0.061. Two same-sample diagnostics locate its source. Rescaling liabilities by assets dated before the ROA window, holding asset growth fixed, leaves a negative coefficient (−0.049), so the retained-earnings denominator channel explains little. However, next-quarter leverage predicts current ROA even conditional on lagged leverage (−0.038, p < 0.001), which shows feedback from profitability to the leverage ratio. A confounder would need to explain 5.2% of residual variation in both ROA and leverage to remove the estimate, more than any observed control does on both sides. The association is therefore robust as a description but cannot be read as a causal effect of debt.
 
-The primary coefficient is -0.02571 (clustered SE 0.00889, p = 0.00382, 95% CI [-0.04313, -0.00829]). A 0.10 increase in the total-liabilities ratio is associated with approximately 0.257 percentage points lower ROA, conditional on the model. The interest-bearing-debt specification is also negative (-0.06128), but operating ROA and next-year ROA do not produce equally clear evidence. A future-leverage placebo is negative and highly significant, the exact first-difference estimate is not significant, and a sensitivity analysis includes zero from a 3% confounding scenario. These diagnostics rule out a strong causal interpretation. The paper therefore presents the result as a conditional within-firm association, not as evidence that leverage causes profitability to fall.
+**Keywords:** capital structure; total liabilities; ROA; reverse causality; panel data; double machine learning; sensitivity analysis; Vietnam.
 
-An exploratory binary-treatment extension based on residualized leverage gives negative estimates, but it is not directly comparable to the main specification because it does not use the panel-native within transformation. The revised extension now includes quarter indicators and uses identical firm-grouped out-of-fold splits for its OLS and Random Forest first stages. It is still reported as a diagnostic extension rather than confirmatory evidence, and one DoubleML fit emitted a non-positive-nu2 warning that must be retained in the audit trail.
-
-**Keywords:** total liabilities; interest-bearing debt; ROA; Vietnam; HOSE; HNX; panel data; double machine learning; sensitivity analysis.
+**JEL:** G32, C23, C14.
 
 ## 1. Introduction
 
-Capital structure and firm performance are central questions in corporate finance. Debt can provide tax benefits, discipline managers, and finance investment, but it can also increase refinancing pressure, default risk, and agency costs. In observational firm data, however, a negative relationship between debt and profitability can arise because low-profit firms borrow more, because both variables respond to a common shock, or because accounting measures overlap in time. A negative coefficient alone does not establish that debt caused profitability to fall.
+Whether borrowing helps or hurts firm performance is one of the oldest questions in corporate finance. Debt can lower the cost of capital through tax shields and discipline managers, but it also raises interest burdens, refinancing risk and the cost of financial distress. Empirical studies of Vietnamese listed firms mostly report a negative relation between leverage and profitability (Le & Phan, 2017; Nguyen et al., 2023; Nguyen, Tran & Do, 2025), and a meta-analysis of the wider literature concludes that differences across studies stem largely from research design rather than from the underlying economics (Dao & Ta, 2020).
 
-This paper asks:
+A negative coefficient alone does not establish that debt reduces profitability. Three mechanisms produce the same sign:
 
-> Conditional on observed lagged firm characteristics, quarter effects, and time-invariant firm heterogeneity, how is the previous quarter's total-liabilities-to-assets ratio associated with current TTM ROA among non-financial HOSE and HNX firms?
+1. **Debt lowers profitability** through interest costs, distress costs or agency conflicts.
+2. **Profitability lowers debt (reverse causality).** Under the pecking-order view, profitable firms finance themselves internally and borrow less, while weak firms borrow to cover shortfalls.
+3. **Accounting mechanics.** Retained earnings raise equity and total assets. Because the leverage ratio divides liabilities by assets, a profitable period lowers measured leverage even if no debt is repaid.
 
-The study makes three limited contributions. First, it constructs a historically verified HOSE/HNX listing universe rather than relying only on a current stock list. Second, it applies a panel-DML workflow with firm-level sample splitting, explicit data-quality checks, alternative outcomes, placebo timing, and sensitivity analysis. Third, it treats the familiar negative leverage-performance relation as a diagnostic problem: how stable is the sign, and how quickly does the interpretation become fragile when timing and unobserved confounding are examined?
+Most studies report one preferred coefficient and treat these mechanisms in a limitations paragraph. This paper instead asks:
 
-The contribution is therefore methodological and diagnostic. The paper does not claim to discover that leverage and profitability are related; that question is well established in the broader literature. Nor does it identify a causal effect. The evidence is most useful for showing which conclusions survive the supplied data and which do not.
+> Is the negative within-firm association between total liabilities and ROA among HOSE/HNX non-financial firms robust, and how much of it can be attributed to accounting mechanics and to feedback from profitability to leverage?
 
-## 2. Related literature and research gap
+The paper makes three contributions. First, it estimates the association with panel DML on a historically constructed HOSE/HNX listing universe, using firm-level cross-fitting and clustered inference. Second, it introduces same-sample diagnostics that target each alternative mechanism directly: a placebo conditional on lagged leverage, a leverage ratio whose denominator predates the profitability window, and window-matched first differences. Third, it calibrates sensitivity to omitted confounding against the observed controls, replacing an arbitrary "small confounder" threshold with an empirical benchmark.
 
-Modigliani and Miller (1958) provide the frictionless benchmark in which financing mix does not change firm value. Taxes, bankruptcy costs, information asymmetry, and agency conflicts make financing relevant in later theories. Jensen and Meckling (1976) and Jensen (1986) emphasize agency costs and the disciplining role of debt, while Myers and Majluf (1984) describe financing choices under information asymmetry. These theories imply that the relationship between liabilities and performance can be positive, negative, or heterogeneous depending on the margin being measured.
+The main finding is that the negative association is robust in sign, largely not an artefact of retained earnings, and partly driven by feedback from profitability to leverage. The contribution is diagnostic: it shows where a familiar coefficient comes from rather than claiming a new causal effect.
 
-Empirical studies commonly estimate leverage-performance relations using pooled OLS, fixed effects, dynamic panels, or instrumental variables. Evidence for Vietnam is mixed across samples, outcomes, leverage definitions, and estimators. The relevant gap is not the absence of another leverage coefficient. Rather, many studies report one preferred coefficient without showing how it changes under future-treatment placebos, alternative timing, overlap diagnostics, and explicit sensitivity to omitted confounding.
+## 2. Theory and hypotheses
 
-This paper positions itself in that narrower gap. It asks whether a conventional negative estimate remains interpretable after a transparent sequence of diagnostics. The design is deliberately modest: a stable sign across specifications is treated as descriptive robustness, not as proof of a structural causal effect.
+Modigliani and Miller (1958) show that in frictionless markets financing choices do not affect firm value. Relaxing their assumptions yields the main theories used in this literature.
 
-## 3. Data and sample construction
+**Trade-off theory** holds that firms balance the tax benefit of debt against expected bankruptcy and distress costs (Kraus & Litzenberger, 1973; Myers, 1984). It predicts an interior optimal leverage and allows performance to fall when firms borrow beyond it.
 
-### 3.1. Data sources and universe
+**Pecking-order theory** (Myers & Majluf, 1984) holds that information asymmetry makes internal funds cheapest, then debt, then equity. Profitable firms therefore use less debt. The theory implies causation running from profitability to leverage, not the reverse.
 
-The pipeline downloads four VCI endpoint families for each ticker: company details, listing events, TTM financial ratios, and balance-sheet components. Raw responses are cached; the request manifest records endpoint status, retrieval time, byte count, and SHA-256 hash. Historical listing windows are built from VCI details, `MOVE`, `NLIS`, and `SUSP` events plus the listing snapshot. A firm-quarter is retained only when the firm is observed within a verified HOSE or HNX listing window at quarter-end.
+**Agency theory** (Jensen & Meckling, 1976; Jensen, 1986) predicts that debt can discipline managers holding free cash flow, which would raise performance, but can also create shareholder–creditor conflicts that lower it.
 
-The supplied master panel contains 18,618 rows for 677 firms over 32 calendar quarters. The analysis panel contains 17,362 rows for 673 firms over 29 quarters after removing low-coverage quarters and invalid accounting rows. There are no duplicate `(ticker, period)` keys in either panel. 2018Q1 is excluded as lag burn-in; 2021Q2 is excluded because source coverage collapses; 2021Q3 is excluded because the missing source quarter propagates into lagged variables. These exclusions are transparent, but missingness may still be informative and should be examined in future work.
+These theories disagree on the sign and on the direction of causation, which motivates three testable hypotheses:
 
-### 3.2. Accounting and coverage checks
+- **H1.** Within firms, a higher lagged total-liabilities ratio is associated with lower current ROA.
+- **H2.** The association in H1 persists when leverage is measured with a denominator that predates the profitability window, i.e. it is not solely a retained-earnings artefact.
+- **H3.** Profitability feeds back into leverage: leverage measured after the profitability window predicts current ROA even conditional on lagged leverage.
 
-An accounting row is considered valid when total assets are positive, total liabilities and reported short- and long-term borrowings are non-negative, and the absolute balance-sheet identity error is no more than 5% of total assets. Invalid rows are removed before winsorization. The master quality file reports 19 invalid accounting rows and two rows with identity error above 5%.
+H1 is consistent with trade-off and agency-cost explanations, H3 with the pecking order and accounting mechanics. Support for both H1 and H3 means the association is real but not identifiable as a causal effect of debt with these data.
 
-The main analysis requires complete outcome, treatment, and control variables. Firms with fewer than 12 usable quarters are excluded from each fitted specification. These rules are applied before estimation and are not chosen using the sign or p-value of the main result. A baseline missingness check shows that firms complete during the 2021-Q2/Q3 outage window were, on average, smaller and had lower baseline liabilities/assets than incomplete firms; the exclusion may therefore induce selection. The full comparison is in `reports/missingness_analysis_en.md`.
+## 3. Literature and research gap
 
-## 4. Variables
+Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. For Vietnam, Le and Phan (2017) report a negative relation between debt ratios and performance over 2007–2012; Nguyen et al. (2023) find long-term debt negatively related to ROA over 2012–2018 using pooled, fixed- and random-effects models; Nguyen, Tran and Do (2025) use dynamic GMM and report negative two-way effects; Bui, Nguyen and Pham (2023) and Nguyen (2024) show that conclusions depend on the outcome and specification. Dao and Ta (2020) synthesise 340 estimates from 50 studies and attribute most heterogeneity to design choices.
 
-### 4.1. Outcome
+Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, and Clarke and Polselli (2026) extend it to static panels with fixed effects. Chernozhukov et al. (2022) provide the omitted-variable sensitivity framework used here. Xie and Wang (2026) apply DML to firm performance in a different setting.
 
-The primary outcome is VCI's TTM ROA at quarter `t`. Two alternatives are used for diagnostics: an operating ROA constructed as TTM EBIT divided by average total assets at `t` and `t-4`, and ROA four quarters ahead.
+The gap this paper addresses is therefore not the absence of a leverage–ROA coefficient for Vietnam. It is that existing Vietnamese evidence rarely tests the alternative mechanisms directly or calibrates how much unobserved confounding would overturn the estimate.
 
-### 4.2. Treatment
+## 4. Data and sample
 
-The primary treatment is:
+### 4.1. Sources and listing universe
 
-\[
-L_{i,t-1}=\frac{\text{Total liabilities}_{i,t-1}}{\text{Total assets}_{i,t-1}}.
-\]
+Quarterly financial ratios and balance-sheet components are retrieved from the VCI data service for every security with a HOSE or HNX listing history. Historical listing windows are reconstructed from company details, listing-transfer (`MOVE`), new-listing (`NLIS`) and suspension/delisting (`SUSP`) events, so firms that delisted during the period remain in the sample while listed. A firm-quarter is retained only if the firm was listed on HOSE or HNX at quarter-end. Banks, insurers and securities firms are excluded. Every request is logged with its retrieval time and SHA-256 hash.
 
-This is a **total-liabilities ratio**, not a pure interest-bearing leverage ratio. It includes operating liabilities. The alternative financing-oriented treatment is short- plus long-term borrowings divided by total assets. The distinction is economically important and is maintained throughout the interpretation.
+### 4.2. Cleaning and coverage
 
-### 4.3. Controls
+An accounting row is valid when total assets are positive, liabilities and borrowings are non-negative, and the balance-sheet identity holds within 5% of total assets; 19 invalid rows are removed before winsorization. The master panel has 18,618 firm-quarters for 677 firms over 32 quarters. Three quarters are dropped: 2018Q1 as lag burn-in, 2021Q2 because source coverage collapses, and 2021Q3 because that gap propagates into its lags. Lags and leads are exact: a lag is missing when the adjacent quarter is missing, never bridged. Firms with fewer than 12 usable quarters are excluded. Firms with complete data across the 2021 gap are smaller and less levered at baseline than firms without, so the exclusion may introduce mild selection (Appendix B).
 
-The main model uses one-quarter-lagged current ratio, quick ratio, asset turnover, gross margin, and log market capitalization, together with quarter indicators. These variables are predictive controls, not a guaranteed causal adjustment set. In particular, current and quick ratios share balance-sheet components with total liabilities, and some controls may be affected by financing decisions. An exploratory extension adds lagged asset growth, firm age, and EBIT margin; tangibility, cash flow, ownership, and financing-shock controls remain unavailable or unverified in the current release.
+The primary estimation sample contains 16,808 firm-quarters, 622 firms and 29 quarters.
 
-### 4.4. Outlier treatment
+### 4.3. Descriptive statistics
 
-The primary analysis winsorizes the outcome, treatment, and controls at the 1st and 99th percentiles. Results for no winsorization and alternative thresholds are reported as robustness checks. Winsorization is not used to repair invalid accounting identities; those rows are removed first.
+**Table 1. Descriptive statistics, primary estimation sample (winsorized at 1%/99%)**
 
-## 5. Empirical strategy
+| Variable | Mean | SD | Within-firm SD | P25 | Median | P75 |
+|---|---:|---:|---:|---:|---:|---:|
+| ROA (TTM) | 0.055 | 0.067 | 0.039 | 0.013 | 0.040 | 0.082 |
+| Total liabilities / assets (t−1) | 0.462 | 0.219 | 0.084 | 0.293 | 0.472 | 0.635 |
+| Interest-bearing debt / assets (t−1) | 0.206 | 0.179 | 0.076 | 0.039 | 0.175 | 0.340 |
+| Current ratio (t−1) | 2.653 | 3.263 | 1.915 | 1.183 | 1.592 | 2.637 |
+| Quick ratio (t−1) | 2.022 | 2.948 | 1.677 | 0.709 | 1.099 | 1.929 |
+| Asset turnover (t−1) | 1.155 | 1.197 | 0.336 | 0.397 | 0.863 | 1.452 |
+| Gross margin (t−1) | 0.207 | 0.165 | 0.070 | 0.086 | 0.159 | 0.286 |
+| Log market capitalization (t−1) | 27.01 | 1.81 | 0.43 | 25.73 | 26.80 | 28.11 |
 
-### 5.1. Panel Double Machine Learning
+N = 16,808 firm-quarters, 622 firms. The within-firm SD is the SD of deviations from each firm's mean, the variation the estimator uses.
 
-Let `Y_it` denote ROA, `D_it` the lagged treatment, and `X_it` the lagged controls and quarter indicators. The main estimator uses `DoubleMLPLPR` with `approach = "wg_approx"`. For each firm, the outcome, treatment, and controls are centered around the firm mean and re-centered around the grand mean. This targets a within-firm relationship while retaining an unbalanced panel and avoiding artificial adjacency across missing quarters.
+The median firm finances 47% of its assets with liabilities, 17% with interest-bearing debt, and earns 4.0% ROA. Leverage varies far more across firms (SD 0.219) than within a firm over time (0.084), which is why the within-firm estimate is less precise than cross-sectional correlations suggest. The raw correlation between lagged total liabilities and ROA is −0.37. Current and quick ratios are almost collinear (r = 0.97) and correlate −0.58 with leverage because they share balance-sheet components with it, which motivates the alternative control sets in Section 7.3.
 
-Random-forest learners estimate the nuisance functions for the outcome and treatment. Five-fold cross-fitting is performed at the firm level, so all observations from a firm remain on one side of a fold. The procedure is repeated twice. Inference is clustered by firm through `DoubleMLPanelData(static_panel=True)`.
+## 5. Variables
 
-The coefficient is identified by the orthogonal partialling-out score. It should be read as a conditional association after the specified transformation and controls. DML protects against regularization bias under suitable conditions; it does not solve time-varying omitted variables, reverse causality, measurement error, or a weakly chosen treatment definition.
+**Outcome.** ROA is VCI's trailing-twelve-month return on assets at quarter t. Alternatives are operating ROA (TTM EBIT over average assets at t and t−4) and ROA four quarters ahead.
 
-### 5.2. Timing and identification limits
+**Treatment.** The primary treatment is total liabilities over total assets at t−1. It includes operating liabilities such as trade payables, so it measures liability intensity rather than pure financial leverage. Interest-bearing debt (short- plus long-term borrowings) over assets at t−1 is reported as the financing-oriented alternative.
 
-Using lagged liabilities improves ordering, but current TTM ROA still overlaps the underlying accounting window. Firms may also choose liabilities in anticipation of future profitability. The future-leverage placebo and the sensitivity analysis are therefore central identification diagnostics rather than side analyses.
+**Controls.** The primary model includes current ratio, quick ratio, asset turnover, gross margin and log market capitalization at t−1, plus quarter indicators. These are predictive controls rather than a guaranteed causal adjustment set. Section 7.3 adds predetermined controls (asset growth from t−5 to t−1, years listed, lagged ROA at t−4) and drops ratios that share components with the treatment.
 
-### 5.3. Exploratory binary extension
+**Outliers.** Outcome, treatment and controls are winsorized at the 1st and 99th percentiles; alternative thresholds are reported in Section 7.4.
 
-The extension residualizes total-liabilities leverage using size, gross margin, sector, and quarter, then classifies observations above the median or in the extreme tercile/quartile groups. It estimates binary-treatment effects with `DoubleMLIRM` and trims observations with estimated propensity scores below 0.05 or above 0.95.
+## 6. Empirical strategy
 
-This extension has two limitations that prevent direct comparison with the main model. First, it does not apply the panel-native within transformation; clustered standard errors do not remove time-invariant firm confounding. Second, the binary cut-offs are descriptive residualized-leverage classifications, not structural target-leverage thresholds. The extension is therefore exploratory. The revised first-stage comparison uses identical firm-grouped out-of-fold folds: OLS R² = 0.1298 and Random Forest R² = 0.1365. These are predictive diagnostics, not evidence of identification.
+### 6.1. Panel double machine learning
 
-## 6. Results
+The partially linear panel model is
 
-### 6.1. Primary and alternative outcomes
+$$\text{ROA}_{it} = \theta L_{i,t-1} + g(X_{i,t-1}) + \alpha_i + \varepsilon_{it},$$
 
-| Specification | Estimate | Clustered SE | p-value | 95% CI | N | Firms |
+where $L_{i,t-1}$ is the treatment, $X_{i,t-1}$ the controls and quarter indicators, and $\alpha_i$ a firm fixed effect. The estimator (`DoubleMLPLPR`, approach `wg_approx`) removes $\alpha_i$ by centring every variable on its firm mean. Random forests then predict ROA and leverage from the controls out of sample; $\theta$ is estimated from the relation between the two prediction residuals, using the orthogonal score of Chernozhukov et al. (2018). Five folds are formed by firm, so a firm never appears in both training and evaluation data, and the procedure is repeated twice. Standard errors are clustered by firm.
+
+$\theta$ is a conditional within-firm association. It equals a causal effect only if, after removing firm fixed effects and observed controls, leverage is unrelated to the remaining determinants of ROA, including past and expected ROA.
+
+### 6.2. Identification threats and diagnostics
+
+Each alternative explanation from Section 1 implies a test. All paired estimates are computed on identical firm-quarter samples, so differences cannot reflect sample composition.
+
+| Threat | Diagnostic | Prediction if the threat matters |
+|---|---|---|
+| Feedback from ROA to leverage (H3) | Regress current ROA on next-quarter leverage, controlling for lagged leverage (A) | Non-zero coefficient |
+| Retained earnings shrink the ratio (H2) | Liabilities at t−1 over assets at t−4, before the TTM window, with and without asset growth t−4 to t−1 (B) | Coefficient shrinks or reverses |
+| Overlapping accounting windows | Leverage at t against TTM ROA at t+4, covering t+1 to t+4 (B) | Coefficient shrinks |
+| Estimator choice | Exact first differences on matched windows (C) | Different sign or size |
+| Control selection | Same sample, four control sets (D) | Large instability |
+| Learner choice | Random forest, gradient boosting, Lasso (E) | Sign or size change |
+| Unobserved confounding | Sensitivity bounds benchmarked to observed controls (F) | Small confounder removes the estimate |
+
+The primary specification (Section 6.1) was fixed before these diagnostics were run. All other estimates are diagnostics and are reported in full, including unfavourable ones.
+
+## 7. Results
+
+### 7.1. Main estimates
+
+**Table 2. Main estimates (panel DML, firm-clustered standard errors)**
+
+| Specification | Coefficient | SE | p | 95% CI | N | Firms |
 |---|---:|---:|---:|---|---:|---:|
-| Lagged total liabilities -> TTM ROA | -0.02571 | 0.00889 | 0.00382 | [-0.04313, -0.00829] | 16,808 | 622 |
-| Lagged interest-bearing debt -> TTM ROA | -0.06128 | 0.00768 | <0.00001 | [-0.07634, -0.04622] | 16,808 | 622 |
-| Lagged total liabilities -> operating ROA | 0.01306 | 0.00946 | 0.16711 | [-0.00547, 0.03160] | 13,200 | 603 |
-| Lagged interest-bearing debt -> operating ROA | -0.00809 | 0.00778 | 0.29843 | [-0.02335, 0.00716] | 13,200 | 603 |
-| Current total liabilities -> ROA four quarters ahead | -0.01476 | 0.01020 | 0.14787 | [-0.03475, 0.00523] | 12,189 | 601 |
+| **Total liabilities (t−1) → ROA (primary)** | **−0.0257** | 0.0089 | 0.004 | [−0.0431, −0.0083] | 16,808 | 622 |
+| Interest-bearing debt (t−1) → ROA | −0.0613 | 0.0077 | <0.001 | [−0.0763, −0.0462] | 16,808 | 622 |
+| Total liabilities (t−1) → operating ROA | 0.0131 | 0.0095 | 0.167 | [−0.0055, 0.0316] | 13,200 | 603 |
+| Interest-bearing debt (t−1) → operating ROA | −0.0081 | 0.0078 | 0.298 | [−0.0234, 0.0072] | 13,200 | 603 |
+| Total liabilities (t) → ROA (t+4) | −0.0148 | 0.0102 | 0.148 | [−0.0347, 0.0052] | 12,189 | 601 |
 
-The primary estimate implies that a 10 percentage-point increase in the total-liabilities ratio is associated with approximately 0.257 percentage points lower ROA. The interest-bearing-debt estimate is larger in magnitude, but the difference is not a causal decomposition of financing versus operating liabilities. The alternative outcomes do not establish a uniform operating or one-year-ahead effect.
+H1 is supported. A 0.10 increase in the total-liabilities ratio is associated with 0.257 percentage points lower ROA. A one within-firm standard deviation increase (0.084) corresponds to 0.22 percentage points, about 4% of mean ROA or 0.06 within-firm SD of ROA: a statistically clear but economically modest association. The interest-bearing-debt coefficient is larger, 0.47 percentage points per within-firm SD, consistent with a financing channel. Neither treatment is significantly associated with operating ROA, which excludes interest expense. This suggests that part of the association runs through financing costs or below-EBIT items rather than through operations, although the operating-ROA sample is smaller. Out-of-fold R² of the nuisance learners is 0.29 for ROA and 0.33 for leverage, so the controls carry substantial predictive information.
 
-### 6.2. Robustness and placebo evidence
+### 7.2. Identification diagnostics
 
-The negative sign survives alternative winsorization thresholds, exclusion of 2020–2021, continuously listed firms, and minimum-history rules. The exact first-difference estimate over 2022–2025 is -0.00464 (p = 0.557), so the sign is not robust to every transformation. The future-leverage placebo is -0.04013 (p < 0.001), more negative than the primary estimate. This is compatible with reverse causality, anticipation, or unmodeled dynamic structure and is inconsistent with a strong causal reading of the main coefficient.
+**Table 3. Same-sample identification diagnostics**
 
-Additional timing checks remain broadly negative but are less uniformly precise: the two-quarter and four-quarter lag estimates are -0.02006 (p = 0.036) and -0.01797 (p = 0.077), while the one-quarter-lag treatment predicting ROA four quarters ahead is -0.01997 (p = 0.058). Adding predetermined growth, age, and EBIT-margin controls gives -0.06078 (p < 0.001). These are specification checks, not instruments or policy-shock designs; they do not resolve reverse causality.
+| | Specification | Coefficient | SE | p | N | Firms |
+|---|---|---:|---:|---:|---:|---:|
+| **A** | Primary, placebo sample | −0.0303 | 0.0095 | 0.001 | 15,533 | 614 |
+| | Next-quarter leverage, unconditional | −0.0402 | 0.0074 | <0.001 | 15,533 | 614 |
+| | **Next-quarter leverage, controlling for L(t−1)** | **−0.0381** | 0.0071 | <0.001 | 15,533 | 614 |
+| **B** | Primary, rescaled-ratio sample | −0.0266 | 0.0092 | 0.004 | 13,127 | 603 |
+| | L(t−1)/A(t−4) | +0.0156 | 0.0041 | <0.001 | 13,127 | 603 |
+| | Primary + asset growth (t−4 to t−1) | −0.0599 | 0.0097 | <0.001 | 13,127 | 603 |
+| | **L(t−1)/A(t−4) + asset growth** | **−0.0491** | 0.0083 | <0.001 | 13,127 | 603 |
+| | Primary, non-overlap sample | −0.0286 | 0.0101 | 0.004 | 11,899 | 590 |
+| | L(t) → ROA(t+4), no window overlap | −0.0183 | 0.0102 | 0.075 | 11,899 | 590 |
+| **C** | Within, 2022–2025 | −0.0168 | 0.0117 | 0.150 | 9,630 | 618 |
+| | First difference, 2022–2025 | −0.0046 | 0.0079 | 0.557 | 8,997 | 618 |
+| | **First difference, full window** | **−0.0174** | 0.0068 | 0.010 | 16,072 | 622 |
+| **D** | Primary, predetermined-control sample | −0.0227 | 0.0095 | 0.017 | 10,602 | 588 |
+| | + asset growth, years listed, EBIT margin | −0.0605 | 0.0097 | <0.001 | 10,602 | 588 |
+| | Same, without EBIT margin | −0.0541 | 0.0104 | <0.001 | 10,602 | 588 |
+| | Size, asset growth, ROA(t−4) only | −0.0571 | 0.0096 | <0.001 | 10,602 | 588 |
+| **E** | Random forest | −0.0259 | 0.0089 | 0.004 | 16,808 | 622 |
+| | Lasso | −0.0467 | 0.0094 | <0.001 | 16,808 | 622 |
+| | Gradient boosting | −0.0295 | 0.0087 | 0.001 | 16,808 | 622 |
 
-The HOSE-HNX coefficient difference is not statistically significant (difference -0.01716, z = -1.003, p = 0.316). Industry estimates are exploratory heterogeneity estimates; a small p-value in one sector and a large p-value in another do not by themselves establish a statistically significant difference between sectors.
+Each block's first row is the primary specification re-estimated on that block's sample.
 
-### 6.3. Nuisance prediction
+**Feedback (A, H3).** A naive placebo regresses current ROA on next-quarter leverage. Because leverage is persistent, next-quarter leverage partly proxies for lagged leverage, so a significant placebo is expected even without feedback. Holding lagged leverage fixed barely changes the placebo coefficient (−0.040 to −0.038). Next-quarter leverage therefore carries information about current ROA beyond lagged leverage: H3 is supported. Two channels are consistent with this result and cannot be separated here. One is behavioural: low-profit firms borrow more. The other is accounting: earnings retained during quarter t raise assets and lower the ratio at t+1. Either way, the leverage ratio responds to profitability, which violates the strict exogeneity required for a causal reading of the within estimator.
 
-For the primary model, mean out-of-fold R² is approximately 0.286 for the outcome nuisance and 0.333 for the treatment nuisance. These metrics show predictive signal in the learners; they do not validate the identifying assumptions. The binary-extension first-stage R² comparison is not interpreted until both methods are evaluated with identical firm-grouped out-of-fold folds.
+**Accounting mechanics (B, H2).** Dividing lagged liabilities by assets at t−4, dated before every quarter of the TTM ROA window, removes the retained-earnings effect from the denominator. Without further controls the coefficient turns positive (+0.016). The rescaled ratio, however, equals the primary ratio multiplied by asset growth from t−4 to t−1, so it also rises for expanding firms, which tend to be more profitable. Holding asset growth fixed restores a negative coefficient of −0.049, about 82% of the comparable primary estimate (−0.060). H2 is supported: the retained-earnings denominator channel explains a small part of the association. Using a profitability window that does not overlap the leverage date (t+1 to t+4) reduces the coefficient from −0.029 to −0.018 (p = 0.075), consistent with some contemporaneous overlap but not with a purely mechanical relation.
 
-### 6.4. Sensitivity to unobserved confounding
+**Estimator and window (C).** On 2022–2025, the within and first-difference estimates are both insignificant, so the insignificant first difference reported in earlier drafts reflected a short window rather than the transformation. Over the full window, the exact first-difference estimate is −0.017 (p = 0.010), smaller than the within estimate, as expected if part of the within association reflects slower-moving firm dynamics.
 
-The main coefficient remains negative under a sensitivity scenario in which an unobserved confounder explains 1% of residual variation in both outcome and treatment. Under the 3% scenario, the adverse 95% interval includes zero. This means the statistical conclusion is sensitive to a modest amount of omitted confounding; it is not evidence of a robust causal effect.
+**Controls and learners (D, E).** On a common sample, adding predetermined controls raises the coefficient from −0.023 to between −0.054 and −0.061. Dropping EBIT margin, which is close to the outcome, changes little, and the parsimonious set that excludes ratios sharing components with the treatment gives −0.057. Asset growth drives the change: growing firms both borrow and earn more, so omitting growth biases the estimate toward zero. Growth may also lie on the path from borrowing to profitability, so −0.023 and −0.06 are best read as a range rather than a choice between right and wrong. The sign is the same under all three learners; Lasso gives a larger coefficient, consistent with a linear learner removing less of the non-linear confounding.
 
-### 6.5. Exploratory binary estimates
+### 7.3. Robustness
 
-The revised IRM results remain negative for the reported residualized-leverage classifications and for raw leverage above 50%, but the exact count of specifications must be reported carefully. The file contains median, tercile, and quartile residualized classifications for OLS/RF first stages, plus a raw-50% classification without a matched pair; it is not an “8/8” matched experiment. The untrimmed median estimates are -0.01621 (OLS) and -0.01416 (RF); the trimmed median estimates are -0.01458 and -0.01156. The raw-50% estimate is -0.01850 untrimmed and -0.01346 after trimming. Because the IRM still lacks the main model's within transformation, these estimates remain exploratory conditional contrasts. Propensity-score trimming is substantial: about 15–24% for the main median/raw classifications and 37–59% for tercile/quartile classifications. The quartile-OLS warning disappears only after severe trimming to 3,679 observations, with 32.3% still outside the overlap band in the refit; this is a diagnostic result, not confirmatory evidence.
+The primary coefficient lies between −0.0228 and −0.0280 across winsorization thresholds (none, 0.5/99.5, 2.5/97.5, 5/95). It is −0.0263 excluding 2020–2021, −0.0265 for continuously listed firms, and −0.0262 and −0.0269 when requiring 16 or 20 quarters. Using leverage lagged two or four quarters gives −0.0201 (p = 0.036) and −0.0180 (p = 0.077). The HOSE (−0.0320, p = 0.009) and HNX (−0.0148, p = 0.213) estimates are not significantly different (difference p = 0.316). Sector estimates are negative and significant for Construction & Materials, Food & Beverage and Utilities, and close to zero for Real Estate, Chemicals and Industrial Goods; with 38–124 firms per sector these are exploratory and are not tested against each other.
 
-The dose-response figure is also descriptive. Its bin-level error bars use within-bin standard errors that are not firm-cluster robust; the figure should not be used to claim statistically significant curvature at the extremes.
+### 7.4. Sensitivity to unobserved confounding
 
-## 7. Discussion
+Following Chernozhukov et al. (2022), a confounder is described by the share of residual variation it explains in ROA ($c_Y$) and in leverage ($c_D$) and by $\rho$, the alignment of its effects.
 
-The most defensible interpretation is that firms with higher lagged total liabilities relative to assets tend to have lower current TTM ROA after the specified within-firm adjustment and observed controls. The association is economically non-trivial but not large enough to justify a universal debt threshold. The stronger interest-bearing-debt coefficient is consistent with a financing channel, but it may also reflect selection into borrowing and omitted risk.
+**Table 4. Sensitivity bounds for the primary coefficient (−0.0259)**
 
-The evidence does not tell a regulator that a particular leverage limit will improve profitability. It does not tell an investor to treat the ratio as a causal signal. For managers, it is better viewed as a descriptive warning that high liability intensity and low profitability co-occur in this panel, with the direction of causation unresolved.
+| $c_Y = c_D$ | 95% bound, $\rho$ = 1 | $\rho$ = 0.5 | $\rho$ = 0.25 |
+|---:|---|---|---|
+| 1% | [−0.045, −0.006] | [−0.043, −0.009] | [−0.042, −0.010] |
+| 3% | [−0.055, +0.003] | [−0.048, −0.004] | [−0.044, −0.008] |
+| 5% | [−0.065, +0.014] | [−0.053, +0.001] | [−0.047, −0.005] |
 
-The study has four central limitations. First, the primary treatment is broader than conventional financial leverage. Second, the timing design does not eliminate reverse causality or accounting-window overlap. Third, important firm characteristics such as tangibility, growth, age, cash flow, and financing shocks are not all available in the current control set. Fourth, the binary extension is not panel-native and has poor overlap in the extreme classifications; the warning-producing quartile specification is not suitable for confirmatory claims.
+Under the worst-case alignment ($\rho$ = 1), a confounder explaining 5.2% of residual variation in both ROA and leverage would reduce the estimate to zero, and 2.3% would make it insignificant at 5%. Whether these values are small is judged against the observed controls. Asset turnover explains 21% of residual ROA variation but only 1.5% of leverage variation, and current ratio explains 10% of leverage variation but almost none of ROA. No observed control is strong on both sides. A confounder as strong as any single observed control would move the coefficient by at most 0.013 in absolute value, which leaves it negative whichever direction the bias runs. The estimate is therefore robust to confounding comparable to the observed controls, though not to a confounder stronger than any of them on both dimensions.
 
-## 8. Conclusion
+### 7.5. Exploratory binary-treatment estimates
 
-In the supplied HOSE/HNX panel, lagged total liabilities to assets are negatively associated with current TTM ROA in a panel-DML specification. The association survives several descriptive robustness checks, but the future-treatment placebo, the non-significant first-difference estimate, and the sensitivity interval crossing zero under modest confounding prevent a strong causal conclusion. The paper's contribution is therefore a transparent diagnostic of specification and identification fragility, not a claim that leverage has been shown to reduce ROA.
+As an exploratory extension, leverage is residualized on size, gross margin, sector and quarter, and firms above versus below the median residual are compared with `DoubleMLIRM`, trimming propensity scores outside [0.05, 0.95]. The trimmed median-split estimates are −0.0146 (OLS first stage) and −0.0116 (random-forest first stage), and liabilities above 50% of assets gives −0.0135; all are negative and significant. This estimator does not remove firm fixed effects, and overlap is poor for tercile and quartile splits (37–59% of observations trimmed), so these results only corroborate the sign.
 
-Before journal submission, the warning-producing IRM specification should be diagnosed or removed from confirmatory claims, the treatment definition should be aligned with the economic concept of leverage, and the missingness/listing history should be independently audited. A causal paper would additionally require a credible external source of treatment variation.
+## 8. Discussion
+
+The evidence supports H1, H2 and H3 together. Within Vietnamese listed firms, quarters with higher liability intensity are followed by lower profitability. This pattern survives the choice of estimator, learner, window and winsorization, and it is not mainly an accounting artefact of retained earnings. At the same time, the leverage ratio itself responds to profitability, so the estimated coefficient mixes any effect of debt on ROA with the effect of ROA on debt.
+
+Three implications follow. For researchers, the conventional reading of a negative leverage coefficient as evidence for trade-off or agency costs is not warranted without a design that breaks the feedback loop. A credible next step is exogenous variation in credit supply, such as the 2022–2023 tightening of the Vietnamese corporate bond market, with firms differing in pre-existing exposure. For investors and creditors, high liability intensity is a useful marker of weaker profitability but not evidence that reducing debt would raise it. For regulators, the data do not support a specific leverage ceiling: the association is continuous, modest in size, and of uncertain direction.
+
+The stronger association for interest-bearing debt and its absence for operating ROA point to financing costs as a plausible channel, consistent with the trade-off view. This interpretation is conditional on the same identification limits.
+
+## 9. Limitations
+
+First, the primary treatment is total liabilities, which includes operating payables; interest-bearing debt is closer to the theoretical concept but faces the same identification problem. Second, no source of exogenous variation in leverage is used, so the diagnostics can rule out specific alternative explanations but cannot establish causality. Third, the feedback test cannot distinguish behavioural reverse causality from the accounting effect of retained earnings within the same quarter. Fourth, asset growth may be a mediator as well as a confounder, so the coefficient is bounded between roughly −0.02 and −0.06 rather than point-identified. Fifth, tangibility, ownership structure and the cost of debt are unavailable in the current data. Sixth, dropping 2021Q2–Q3 may induce mild selection, and the historical listing universe has not been fully cross-checked against official exchange records for all delisted securities.
+
+## 10. Conclusion
+
+Lagged total liabilities are negatively associated with ROA among HOSE and HNX non-financial firms: 0.26 percentage points of ROA per 0.10 of the liabilities ratio, robust across estimators, learners, control sets and samples. Same-sample diagnostics show that this association is largely not produced by retained earnings mechanically shrinking the ratio, but that profitability feeds back into the leverage ratio. The coefficient is therefore a robust conditional association, not a causal effect of debt on profitability. By testing each competing mechanism directly, the paper shows where the familiar negative relation comes from and what a causal design would have to address.
+
+## Appendix A. Reproducibility
+
+All estimates are produced by open-source Python scripts with fixed random seeds (2026) and pinned package versions (`doubleml` 0.11.3, `scikit-learn` 1.8.0, `pandas` 2.3.3, `numpy` 2.2.6). Unit tests include a simulated panel on which the estimator recovers a known coefficient despite firm-level confounding. Raw data requests, cleaning rules and all result tables are released with the code.
+
+## Appendix B. Coverage and selection
+
+Coverage in 2021Q2 falls below the 50% threshold because of a source outage, and the missing quarter propagates into 2021Q3 lags. Comparing firms by completeness across this gap, complete firms are smaller and have lower baseline liabilities-to-assets than incomplete firms. Excluding 2020–2021 entirely leaves the primary estimate unchanged (−0.0263).
 
 ## References
 
-DOI links below point to the canonical journal record. Each entry also gives a free, legal working-paper, repository, or open-access route when one was verified. The publisher landing page for Le and Phan (2017) is marked as NEU/library-dependent; it should not be used as the sole reading route if the NEU proxy does not provide access. The 1958 and 1986 *American Economic Review* items predate Crossref DOI assignment, so stable AEA/JSTOR links are supplied instead of inventing a journal DOI.
+Bui, T. N., Nguyen, X. H., & Pham, K. T. (2023). The effect of capital structure on firm value: A study of companies listed on the Vietnamese stock market. *International Journal of Financial Studies*, 11(3), 100. https://doi.org/10.3390/ijfs11030100
 
-Bui, T. N., Nguyen, X. H., & Pham, K. T. (2023). The effect of capital structure on firm value: A study of companies listed on the Vietnamese stock market. *International Journal of Financial Studies*, 11(3), 100. DOI: [10.3390/ijfs11030100](https://doi.org/10.3390/ijfs11030100) (open access: [MDPI article/PDF](https://www.mdpi.com/2227-7072/11/3/100)).
+Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. https://doi.org/10.1007/s11142-011-9176-1
 
-Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. DOI: [10.1007/s11142-011-9176-1](https://doi.org/10.1007/s11142-011-9176-1) (free author version: [SSRN 1138082](https://ssrn.com/abstract=1138082)).
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097
 
-Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. DOI: [10.1111/ectj.12097](https://doi.org/10.1111/ectj.12097) (free working paper: [NBER Working Paper 23564](https://www.nber.org/papers/w23564)).
+Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A., & Syrgkanis, V. (2022). *Long story short: Omitted variable bias in causal machine learning* (NBER Working Paper No. 30302). National Bureau of Economic Research. https://doi.org/10.3386/w30302
 
-Clarke, P. S., & Polselli, A. (2026). Double machine learning for static panel models with fixed effects. *The Econometrics Journal*, 29(1), 69–86. DOI: [10.1093/ectj/utaf011](https://doi.org/10.1093/ectj/utaf011) (open access: [Oxford Academic article and replication package](https://doi.org/10.1093/ectj/utaf011)).
+Clarke, P. S., & Polselli, A. (2026). Double machine learning for static panel models with fixed effects. *The Econometrics Journal*, 29(1), 69–86. https://doi.org/10.1093/ectj/utaf011
 
-Dao, B. T. T., & Ta, T. D. N. (2020). A meta-analysis: Capital structure and firm performance. *Journal of Economics and Development*, 22(1), 111–129. DOI: [10.1108/JED-12-2019-0072](https://doi.org/10.1108/JED-12-2019-0072) (free journal-hosted PDF: [NEU/JED PDF](https://jed.neu.edu.vn/Uploads/JED%20Issue/2020/Vol%2022%20No1/10-1108_JED-12-2019-0072.pdf)).
+Dao, B. T. T., & Ta, T. D. N. (2020). A meta-analysis: Capital structure and firm performance. *Journal of Economics and Development*, 22(1), 111–129. https://doi.org/10.1108/JED-12-2019-0072
 
-Flannery, M. J., & Rangan, K. P. (2006). Partial adjustment toward target capital structures. *Journal of Financial Economics*, 79(3), 469–506. DOI: [10.1016/j.jfineco.2005.03.004](https://doi.org/10.1016/j.jfineco.2005.03.004) (free author version: [SSRN 467941](https://ssrn.com/abstract=467941); the published record may also be reachable through NEU/Elsevier access).
+Flannery, M. J., & Rangan, K. P. (2006). Partial adjustment toward target capital structures. *Journal of Financial Economics*, 79(3), 469–506. https://doi.org/10.1016/j.jfineco.2005.03.004
 
-Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. *American Economic Review*, 76(2), 323–329. Journal stable record: [JSTOR 1818789](https://www.jstor.org/stable/1818789); free author version and SSRN DOI: [10.2139/ssrn.99580](https://doi.org/10.2139/ssrn.99580).
+Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. *American Economic Review*, 76(2), 323–329. https://www.jstor.org/stable/1818789
 
-Jensen, M. C., & Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. *Journal of Financial Economics*, 3(4), 305–360. DOI: [10.1016/0304-405X(76)90026-X](https://doi.org/10.1016/0304-405X(76)90026-X) (free author version: [SSRN 94043](https://ssrn.com/abstract=94043); the publisher page currently indicates complimentary access).
+Jensen, M. C., & Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. *Journal of Financial Economics*, 3(4), 305–360. https://doi.org/10.1016/0304-405X(76)90026-X
 
-Le, T. P. V., & Phan, T. B. N. (2017). Capital structure and firm performance: Empirical evidence from a small transition country. *Research in International Business and Finance*, 42, 710–726. DOI: [10.1016/j.ribaf.2017.07.012](https://doi.org/10.1016/j.ribaf.2017.07.012) (free abstract: [ScienceDirect record](https://www.sciencedirect.com/science/article/pii/S0275531916303439); full text may require NEU/Elsevier institutional access).
+Kraus, A., & Litzenberger, R. H. (1973). A state-preference model of optimal financial leverage. *The Journal of Finance*, 28(4), 911–922. https://doi.org/10.1111/j.1540-6261.1973.tb01415.x
 
-Margaritis, D., & Psillaki, M. (2010). Capital structure, equity ownership and firm performance. *Journal of Banking & Finance*, 34(3), 621–632. DOI: [10.1016/j.jbankfin.2009.08.023](https://doi.org/10.1016/j.jbankfin.2009.08.023) (free author/conference version: [EFMA PDF](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2009-Milan/papers/693.pdf)).
+Le, T. P. V., & Phan, T. B. N. (2017). Capital structure and firm performance: Empirical evidence from a small transition country. *Research in International Business and Finance*, 42, 710–726. https://doi.org/10.1016/j.ribaf.2017.07.012
 
-Modigliani, F., & Miller, M. H. (1958). The cost of capital, corporation finance and the theory of investment. *American Economic Review*, 48(3), 261–297. Stable record: [JSTOR 1809766](https://www.jstor.org/stable/1809766); free official AEA PDF: [AEA top-20 archive](https://www.aeaweb.org/aer/top20/48.3.261-297.pdf). No Crossref journal DOI was located for this historical article.
+Margaritis, D., & Psillaki, M. (2010). Capital structure, equity ownership and firm performance. *Journal of Banking & Finance*, 34(3), 621–632. https://doi.org/10.1016/j.jbankfin.2009.08.023
 
-Myers, S. C., & Majluf, N. S. (1984). Corporate financing and investment decisions when firms have information that investors do not have. *Journal of Financial Economics*, 13(2), 187–221. DOI: [10.1016/0304-405X(84)90023-0](https://doi.org/10.1016/0304-405X(84)90023-0) (free NBER working-paper version: [NBER Working Paper 4907](https://www.nber.org/papers/w4907)).
+Modigliani, F., & Miller, M. H. (1958). The cost of capital, corporation finance and the theory of investment. *American Economic Review*, 48(3), 261–297. https://www.jstor.org/stable/1809766
 
-Nguyen, S. L., Pham, C. D., Truong, T. V., Phi, T. V., Le, L. T., & Vu, T. T. T. (2023). Relationship between capital structure and firm profitability: Evidence from Vietnamese listed companies. *International Journal of Financial Studies*, 11(1), 45. DOI: [10.3390/ijfs11010045](https://doi.org/10.3390/ijfs11010045) (open access: [MDPI article/PDF](https://www.mdpi.com/2227-7072/11/1/45)).
+Myers, S. C. (1984). The capital structure puzzle. *The Journal of Finance*, 39(3), 575–592. https://doi.org/10.1111/j.1540-6261.1984.tb03646.x
 
-Nguyen, T. H. (2024). The impact of capital structure on the performance of state-invested enterprises in Vietnam. *Cogent Economics & Finance*, 12(1), 2399955. DOI: [10.1080/23322039.2024.2399955](https://doi.org/10.1080/23322039.2024.2399955) (free full text: [Taylor & Francis PDF](https://www.tandfonline.com/doi/pdf/10.1080/23322039.2024.2399955) or [EconStor repository PDF](https://www.econstor.eu/bitstream/10419/321593/1/10.1080_23322039.2024.2399955.pdf)).
+Myers, S. C., & Majluf, N. S. (1984). Corporate financing and investment decisions when firms have information that investors do not have. *Journal of Financial Economics*, 13(2), 187–221. https://doi.org/10.1016/0304-405X(84)90023-0
 
-Nguyen, T. X., Tran, M. D., & Do, D. T. (2025). The relationship between capital structure and performance: The case of Vietnam. *SAGE Open*, 15(2), 1–14. DOI: [10.1177/21582440251343950](https://doi.org/10.1177/21582440251343950) (open access: [SAGE article/PDF](https://journals.sagepub.com/doi/pdf/10.1177/21582440251343950)).
+Nguyen, S. L., Pham, C. D., Truong, T. V., Phi, T. V., Le, L. T., & Vu, T. T. T. (2023). Relationship between capital structure and firm profitability: Evidence from Vietnamese listed companies. *International Journal of Financial Studies*, 11(1), 45. https://doi.org/10.3390/ijfs11010045
 
-Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. DOI: [10.1016/j.jfineco.2010.11.007](https://doi.org/10.1016/j.jfineco.2010.11.007) (free author version: [SSRN 1692328](https://ssrn.com/abstract=1692328)).
+Nguyen, T. H. (2024). The impact of capital structure on the performance of state-invested enterprises in Vietnam. *Cogent Economics & Finance*, 12(1), 2399955. https://doi.org/10.1080/23322039.2024.2399955
 
-Xie, F., & Wang, Y. (2026). The causal effect of intangible cultural heritage on corporate performance: Evidence from a double machine learning model. *Sustainability*, 18(4), 2074. DOI: [10.3390/su18042074](https://doi.org/10.3390/su18042074) (open access: [MDPI article](https://www.mdpi.com/2071-1050/18/4/2074)).
+Nguyen, T. X., Tran, M. D., & Do, D. T. (2025). The relationship between capital structure and performance: The case of Vietnam. *SAGE Open*, 15(2), 1–14. https://doi.org/10.1177/21582440251343950
+
+Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. https://doi.org/10.1016/j.jfineco.2010.11.007
+
+Xie, F., & Wang, Y. (2026). The causal effect of intangible cultural heritage on corporate performance: Evidence from a double machine learning model. *Sustainability*, 18(4), 2074. https://doi.org/10.3390/su18042074
