@@ -100,11 +100,10 @@ def main():
     ax.legend()
     plt.tight_layout()
 
-    for sub_dir in ["paper/figures", "reports/figures"]:
-        out_path = os.path.join(ROOT, sub_dir, "dose_response_plot.png")
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        plt.savefig(out_path, dpi=150)
-    print("SAVED dose_response_plot.png vao paper/figures/ va reports/figures/")
+    out_path = os.path.join(ROOT, "paper", "figures", "dose_response_plot.png")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    plt.savefig(out_path, dpi=150)
+    print(f"SAVED {out_path}")
 
 
 if __name__ == "__main__":
