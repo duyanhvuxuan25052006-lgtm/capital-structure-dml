@@ -10,7 +10,7 @@ Higher leverage is widely reported to coincide with lower profitability, but the
 
 ## 1. Introduction
 
-Whether borrowing helps or hurts firm performance is one of the oldest questions in corporate finance. Debt can lower the cost of capital through tax shields and discipline managers, but it also raises interest burdens, refinancing risk and the cost of financial distress. Empirical studies of Vietnamese firms mostly report a negative relation between leverage and profitability (Le & Phan, 2017; Tran, Afifa & Nguyen, 2023; Nguyen, Tran & Do, 2025), although the sign depends on debt maturity and sample (Bui, Nguyen & Pham, 2023; Dang & Do, 2021), and a meta-analysis of the wider literature concludes that differences across studies stem largely from research design rather than from the underlying economics (Dao & Ta, 2020).
+Whether borrowing helps or hurts firm performance is one of the oldest questions in corporate finance. Debt can lower the cost of capital through tax shields and discipline managers, but it also raises interest burdens, refinancing risk and the cost of financial distress. Empirical studies of Vietnamese firms mostly report a negative relation between leverage and profitability (Nguyen & Nguyen, 2020; Nguyen, Tran & Do, 2025), although the sign depends on debt maturity and sample (Bui, Nguyen & Pham, 2023; Dang & Do, 2021), and a meta-analysis of the wider literature concludes that differences across studies stem largely from research design rather than from the underlying economics (Dao & Ta, 2020).
 
 A negative coefficient alone does not establish that debt reduces profitability. Three mechanisms produce the same sign:
 
@@ -30,7 +30,7 @@ The main finding is that the negative association is robust in sign, largely not
 
 Modigliani and Miller (1958) show that in frictionless markets financing choices do not affect firm value. Relaxing their assumptions yields the main theories used in this literature.
 
-**Trade-off theory** holds that firms balance the tax benefit of debt against expected bankruptcy and distress costs (Kraus & Litzenberger, 1973; Myers, 1984). It predicts an interior optimal leverage and allows performance to fall when firms borrow beyond it. Myers (1977) adds a debt-overhang cost: when existing debt captures part of the payoff from new projects, shareholders forgo profitable investment, so high leverage can lower future profitability.
+**Trade-off theory** holds that firms balance the tax benefit of debt against expected bankruptcy and distress costs (Myers, 1984). It predicts an interior optimal leverage and allows performance to fall when firms borrow beyond it. Myers (1977) adds a debt-overhang cost: when existing debt captures part of the payoff from new projects, shareholders forgo profitable investment, so high leverage can lower future profitability.
 
 **Pecking-order theory** (Myers & Majluf, 1984) holds that information asymmetry makes internal funds cheapest, then debt, then equity. Profitable firms therefore use less debt. The theory implies causation running from profitability to leverage, not the reverse.
 
@@ -48,11 +48,11 @@ H1 is consistent with trade-off and agency-cost explanations, H3 with the peckin
 
 ### 3.1. Profitability as a determinant of leverage
 
-A large literature treats leverage as the outcome and profitability as an explanatory variable, and its central regularity bears directly on the reverse-causality concern in this paper. Titman and Wessels (1988) find that more profitable US firms carry less debt relative to their market value. Rajan and Zingales (1995) document the same negative correlation between profitability and leverage across the G-7 countries, and Booth et al. (2001) show that it also holds in ten developing countries, where more profitable firms have lower debt ratios. In a systematic comparison of candidate determinants, Frank and Goyal (2009) identify profitability as one of a small set of factors that reliably predict market leverage, with more profitable firms using less debt. Graham and Leary (2011) review this evidence and stress that observed leverage reflects both deliberate choices and the accumulation of past profits and losses. If profitability shapes leverage this strongly, any regression of profitability on leverage inherits a feedback component, which is the mechanism tested by H3.
+A large literature treats leverage as the outcome and profitability as an explanatory variable, and its central regularity bears directly on the reverse-causality concern in this paper. Titman and Wessels (1988) find that more profitable US firms carry less debt relative to their market value. Rajan and Zingales (1995) document the same negative correlation between profitability and leverage across the G-7 countries. In a systematic comparison of candidate determinants, Frank and Goyal (2009) identify profitability as one of a small set of factors that reliably predict market leverage, with more profitable firms using less debt. Graham and Leary (2011) review this evidence and the open problems it leaves. If profitability shapes leverage this strongly, any regression of profitability on leverage inherits a feedback component, which is the mechanism tested by H3.
 
 ### 3.2. Leverage as a determinant of performance
 
-Studies that reverse the direction report mixed signs. Abor (2005) finds that short-term and total debt are positively related to return on equity among listed Ghanaian firms, while long-term debt is negatively related. Berger and Bonaccorsi di Patti (2006) test agency theory on US banks and find that higher leverage is associated with higher profit efficiency, and they model the reverse effect of efficiency on capital structure explicitly. Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. The direction of causation is therefore a substantive part of the question, not a technicality.
+Studies that reverse the direction report mixed signs. Berger and Bonaccorsi di Patti (2006) test agency theory on US banks and find that higher leverage is associated with higher profit efficiency, and they model the reverse effect of efficiency on capital structure explicitly. Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. The direction of causation is therefore a substantive part of the question, not a technicality.
 
 ### 3.3. Evidence from Vietnam
 
@@ -60,20 +60,19 @@ Studies that reverse the direction report mixed signs. Abor (2005) finds that sh
 
 | Study | Sample | Method | Main finding |
 |---|---|---|---|
-| Le & Phan (2017) | Listed firms, 2007–2012 | — | Debt ratios negatively related to performance |
+| Nguyen & Nguyen (2020) | 488 non-financial listed firms, 2013–2018 | GLS | Short-term, long-term and total liabilities ratios negatively related to ROA, ROE and EPS; strength differs by sector |
 | Nguyen et al. (2023) | 300 firms, 2012–2018 | Regression | Long-term debt negatively and short-term debt positively related to ROA and ROE |
 | Bui, Nguyen & Pham (2023) | 769 listed firms, 2012–2022 | OLS, FE, RE, GLS | Total debt ratio positively related to ROA, ROE and Tobin's Q; short- and long-term debt ratios negatively related |
 | Dang & Do (2021) | 435 non-financial listed firms, 2012–2019 | GMM by industry | Positive effect on firm value in food and beverage; negative in wholesale, construction and real estate; insignificant when pooled |
-| Tran, Afifa & Nguyen (2023) | HOSE firms, 2018–2022 | — | Leverage negatively related to both discretionary and non-discretionary performance |
 | Nguyen, Tran & Do (2025) | 116 feed producers, 2010–2022 | Dynamic GMM | Capital structure lowers performance and performance lowers leverage |
 
-"—": method not stated in the abstract. Nguyen (2024) studies the same question for state-invested enterprises.
+Nguyen (2024) studies the same question for state-invested enterprises.
 
-Three features of this evidence motivate the present study. First, the sign is mostly negative but not uniform: it varies across industries (Dang & Do, 2021), across debt maturities (Nguyen et al., 2023; Bui et al., 2023), and even reverses for the total debt ratio in a broad recent sample (Bui et al., 2023), consistent with the meta-analytic conclusion of Dao and Ta (2020) that design choices drive much of the heterogeneity across 340 estimates. Second, studies that address endogeneity mostly rely on dynamic GMM with internal instruments; these estimators were developed because fixed effects are biased in dynamic panels with short time dimensions (Nickell, 1981; Arellano & Bond, 1991), but their validity rests on untested assumptions about which lags are exogenous. Third, none of the studies reviewed here separates the accounting link between retained earnings and the leverage ratio from behavioural feedback, or reports how strong an omitted confounder would have to be to overturn the estimate.
+Three features of this evidence motivate the present study. First, the sign is mostly negative but not uniform: it varies across industries (Dang & Do, 2021), across debt maturities (Nguyen et al., 2023; Bui et al., 2023), and even reverses for the total debt ratio in a broad recent sample (Bui et al., 2023), consistent with the meta-analytic conclusion of Dao and Ta (2020) that design choices drive much of the heterogeneity across 340 estimates. Second, studies that address endogeneity mostly rely on dynamic GMM with internal instruments; these estimators were developed because fixed effects are biased in dynamic panels with short time dimensions (Roodman, 2009), but their validity rests on untested assumptions about which lags are exogenous. Third, none of the studies reviewed here separates the accounting link between retained earnings and the leverage ratio from behavioural feedback, or reports how strong an omitted confounder would have to be to overturn the estimate.
 
 ### 3.4. Methods for flexible adjustment and sensitivity
 
-Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, using orthogonal scores and cross-fitting so that regularization errors in the nuisance functions do not bias the target parameter. Clarke and Polselli (2026) extend it to static panels with fixed effects, and Xie and Wang (2026) apply DML to firm performance in a different setting. The present design is static: it conditions on lagged covariates rather than the lagged outcome, which avoids the Nickell bias but makes the feedback from ROA to leverage an explicit threat to be tested rather than assumed away. For unobserved confounding, Cinelli and Hazlett (2020) express omitted-variable bias through the share of residual variation a confounder explains in treatment and outcome and benchmark it against observed covariates; Chernozhukov et al. (2022) extend this logic to DML estimators.
+Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, using orthogonal scores and cross-fitting so that regularization errors in the nuisance functions do not bias the target parameter. Clarke and Polselli (2026) extend it to static panels with fixed effects, and Xie and Wang (2026) apply DML to firm performance in a different setting. The present design is static: it conditions on lagged covariates rather than the lagged outcome, which avoids the bias that fixed effects suffer with a lagged dependent variable in short panels (Roodman, 2009) but makes the feedback from ROA to leverage an explicit threat to be tested rather than assumed away. For unobserved confounding, Cinelli and Hazlett (2020) express omitted-variable bias through the share of residual variation a confounder explains in treatment and outcome and benchmark it against observed covariates; Chernozhukov et al. (2022) extend this logic to DML estimators.
 
 ### 3.5. Research gap
 
@@ -248,68 +247,58 @@ Coverage in 2021Q2 falls below the 50% threshold because of a source outage, and
 
 ## References
 
-Abor, J. (2005). The effect of capital structure on profitability: An empirical analysis of listed firms in Ghana. *The Journal of Risk Finance*, 6(5), 438–445. https://doi.org/10.1108/15265940510633505
-
-Arellano, M., & Bond, S. (1991). Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations. *The Review of Economic Studies*, 58(2), 277–297. https://doi.org/10.2307/2297968
-
-Berger, A. N., & Bonaccorsi di Patti, E. (2006). Capital structure and firm performance: A new approach to testing agency theory and an application to the banking industry. *Journal of Banking & Finance*, 30(4), 1065–1102. https://doi.org/10.1016/j.jbankfin.2005.05.015
-
-Booth, L., Aivazian, V., Demirguc-Kunt, A., & Maksimovic, V. (2001). Capital structures in developing countries. *The Journal of Finance*, 56(1), 87–130. https://doi.org/10.1111/0022-1082.00320
+Berger, A. N., & Bonaccorsi di Patti, E. (2006). Capital structure and firm performance: A new approach to testing agency theory and an application to the banking industry. *Journal of Banking & Finance*, 30(4), 1065–1102. https://doi.org/10.1016/j.jbankfin.2005.05.015 Free working-paper version: https://www.federalreserve.gov/pubs/feds/2002/200254/200254pap.pdf
 
 Bui, T. N., Nguyen, X. H., & Pham, K. T. (2023). The effect of capital structure on firm value: A study of companies listed on the Vietnamese stock market. *International Journal of Financial Studies*, 11(3), 100. https://doi.org/10.3390/ijfs11030100
 
-Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. https://doi.org/10.1007/s11142-011-9176-1
+Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. https://doi.org/10.1007/s11142-011-9176-1 Free version: https://papers.ssrn.com/abstract=1138082
 
-Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097 Free version: https://arxiv.org/abs/1608.00060
 
-Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A., & Syrgkanis, V. (2022). *Long story short: Omitted variable bias in causal machine learning* (NBER Working Paper No. 30302). National Bureau of Economic Research. https://doi.org/10.3386/w30302
+Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A., & Syrgkanis, V. (2022). *Long story short: Omitted variable bias in causal machine learning* (NBER Working Paper No. 30302). National Bureau of Economic Research. https://doi.org/10.3386/w30302 Free version: https://arxiv.org/abs/2112.13398
 
-Cinelli, C., & Hazlett, C. (2020). Making sense of sensitivity: Extending omitted variable bias. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, 82(1), 39–67. https://doi.org/10.1111/rssb.12348
+Cinelli, C., & Hazlett, C. (2020). Making sense of sensitivity: Extending omitted variable bias. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, 82(1), 39–67. https://doi.org/10.1111/rssb.12348 Open access at the publisher.
 
-Clarke, P. S., & Polselli, A. (2026). Double machine learning for static panel models with fixed effects. *The Econometrics Journal*, 29(1), 69–86. https://doi.org/10.1093/ectj/utaf011
+Clarke, P. S., & Polselli, A. (2026). Double machine learning for static panel models with fixed effects. *The Econometrics Journal*, 29(1), 69–86. https://doi.org/10.1093/ectj/utaf011 Open access at the publisher; preprint: https://arxiv.org/abs/2312.08174
 
 Dang, T. D., & Do, T. V. T. (2021). Does capital structure affect firm value in Vietnam? *Investment Management and Financial Innovations*, 18(1), 33–41. https://doi.org/10.21511/imfi.18(1).2021.03
 
-Dao, B. T. T., & Ta, T. D. N. (2020). A meta-analysis: Capital structure and firm performance. *Journal of Economics and Development*, 22(1), 111–129. https://doi.org/10.1108/JED-12-2019-0072
+Dao, B. T. T., & Ta, T. D. N. (2020). A meta-analysis: Capital structure and firm performance. *Journal of Economics and Development*, 22(1), 111–129. https://doi.org/10.1108/JED-12-2019-0072 Open access at the publisher.
 
-Flannery, M. J., & Rangan, K. P. (2006). Partial adjustment toward target capital structures. *Journal of Financial Economics*, 79(3), 469–506. https://doi.org/10.1016/j.jfineco.2005.03.004
+Flannery, M. J., & Rangan, K. P. (2006). Partial adjustment toward target capital structures. *Journal of Financial Economics*, 79(3), 469–506. https://doi.org/10.1016/j.jfineco.2005.03.004 Free version: https://papers.ssrn.com/abstract=467941
 
-Frank, M. Z., & Goyal, V. K. (2009). Capital structure decisions: Which factors are reliably important? *Financial Management*, 38(1), 1–37. https://doi.org/10.1111/j.1755-053X.2009.01026.x
+Frank, M. Z., & Goyal, V. K. (2009). Capital structure decisions: Which factors are reliably important? *Financial Management*, 38(1), 1–37. https://doi.org/10.1111/j.1755-053X.2009.01026.x Free version: https://papers.ssrn.com/abstract=567650
 
-Graham, J. R., & Leary, M. T. (2011). A review of empirical capital structure research and directions for the future. *Annual Review of Financial Economics*, 3(1), 309–345. https://doi.org/10.1146/annurev-financial-102710-144821
+Graham, J. R., & Leary, M. T. (2011). A review of empirical capital structure research and directions for the future. *Annual Review of Financial Economics*, 3(1), 309–345. https://doi.org/10.1146/annurev-financial-102710-144821 Free version: https://papers.ssrn.com/abstract=1729388
 
-Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. *American Economic Review*, 76(2), 323–329. https://www.jstor.org/stable/1818789
+Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. *American Economic Review*, 76(2), 323–329. https://www.jstor.org/stable/1818789 Free version: https://papers.ssrn.com/abstract=99580
 
-Jensen, M. C., & Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. *Journal of Financial Economics*, 3(4), 305–360. https://doi.org/10.1016/0304-405X(76)90026-X
+Jensen, M. C., & Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. *Journal of Financial Economics*, 3(4), 305–360. https://doi.org/10.1016/0304-405X(76)90026-X Free version: https://papers.ssrn.com/abstract=94043
 
-Kraus, A., & Litzenberger, R. H. (1973). A state-preference model of optimal financial leverage. *The Journal of Finance*, 28(4), 911–922. https://doi.org/10.1111/j.1540-6261.1973.tb01415.x
+Margaritis, D., & Psillaki, M. (2010). Capital structure, equity ownership and firm performance. *Journal of Banking & Finance*, 34(3), 621–632. https://doi.org/10.1016/j.jbankfin.2009.08.023 Free working-paper version (2009 draft): https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2009-Milan/papers/693.pdf
 
-Le, T. P. V., & Phan, T. B. N. (2017). Capital structure and firm performance: Empirical evidence from a small transition country. *Research in International Business and Finance*, 42, 710–726. https://doi.org/10.1016/j.ribaf.2017.07.012
+Modigliani, F., & Miller, M. H. (1958). The cost of capital, corporation finance and the theory of investment. *American Economic Review*, 48(3), 261–297. https://www.jstor.org/stable/1809766 Free from the AEA: https://www.aeaweb.org/aer/top20/48.3.261-297.pdf
 
-Margaritis, D., & Psillaki, M. (2010). Capital structure, equity ownership and firm performance. *Journal of Banking & Finance*, 34(3), 621–632. https://doi.org/10.1016/j.jbankfin.2009.08.023
+Myers, S. C. (1977). Determinants of corporate borrowing. *Journal of Financial Economics*, 5(2), 147–175. https://doi.org/10.1016/0304-405X(77)90015-0 Free working-paper version: http://hdl.handle.net/1721.1/1915
 
-Modigliani, F., & Miller, M. H. (1958). The cost of capital, corporation finance and the theory of investment. *American Economic Review*, 48(3), 261–297. https://www.jstor.org/stable/1809766
+Myers, S. C. (1984). The capital structure puzzle. *The Journal of Finance*, 39(3), 575–592. https://doi.org/10.1111/j.1540-6261.1984.tb03646.x Free working-paper version: https://www.nber.org/papers/w1393
 
-Myers, S. C. (1977). Determinants of corporate borrowing. *Journal of Financial Economics*, 5(2), 147–175. https://doi.org/10.1016/0304-405X(77)90015-0
-
-Myers, S. C. (1984). The capital structure puzzle. *The Journal of Finance*, 39(3), 575–592. https://doi.org/10.1111/j.1540-6261.1984.tb03646.x
-
-Myers, S. C., & Majluf, N. S. (1984). Corporate financing and investment decisions when firms have information that investors do not have. *Journal of Financial Economics*, 13(2), 187–221. https://doi.org/10.1016/0304-405X(84)90023-0
+Myers, S. C., & Majluf, N. S. (1984). Corporate financing and investment decisions when firms have information that investors do not have. *Journal of Financial Economics*, 13(2), 187–221. https://doi.org/10.1016/0304-405X(84)90023-0 Free working-paper version: https://www.nber.org/papers/w1396
 
 Nguyen, S. L., Pham, C. D., Truong, T. V., Phi, T. V., Le, L. T., & Vu, T. T. T. (2023). Relationship between capital structure and firm profitability: Evidence from Vietnamese listed companies. *International Journal of Financial Studies*, 11(1), 45. https://doi.org/10.3390/ijfs11010045
 
-Nguyen, T. H. (2024). The impact of capital structure on the performance of state-invested enterprises in Vietnam. *Cogent Economics & Finance*, 12(1), 2399955. https://doi.org/10.1080/23322039.2024.2399955
+Nguyen, T. H., & Nguyen, H. A. (2020). Capital structure and firm performance of non-financial listed companies: Cross-sector empirical evidences from Vietnam. *Accounting*, 6, 137–150. https://doi.org/10.5267/j.ac.2019.11.002
+
+Nguyen, T. H. (2024). The impact of capital structure on the performance of state-invested enterprises in Vietnam. *Cogent Economics & Finance*, 12(1), 2399955. https://doi.org/10.1080/23322039.2024.2399955 Free version: https://www.econstor.eu/bitstream/10419/321593/1/10.1080_23322039.2024.2399955.pdf
 
 Nguyen, T. X., Tran, M. D., & Do, D. T. (2025). The relationship between capital structure and performance: The case of Vietnam. *SAGE Open*, 15(2), 1–14. https://doi.org/10.1177/21582440251343950
 
-Nickell, S. (1981). Biases in dynamic models with fixed effects. *Econometrica*, 49(6), 1417–1426. https://doi.org/10.2307/1911408
+Rajan, R. G., & Zingales, L. (1995). What do we know about capital structure? Some evidence from international data. *The Journal of Finance*, 50(5), 1421–1460. https://doi.org/10.1111/j.1540-6261.1995.tb05184.x Free working-paper version: https://www.nber.org/papers/w4875
 
-Rajan, R. G., & Zingales, L. (1995). What do we know about capital structure? Some evidence from international data. *The Journal of Finance*, 50(5), 1421–1460. https://doi.org/10.1111/j.1540-6261.1995.tb05184.x
+Roodman, D. (2009). How to do xtabond2: An introduction to difference and system GMM in Stata. *The Stata Journal*, 9(1), 86–136. https://doi.org/10.1177/1536867X0900900106 Free version: https://doi.org/10.22004/ag.econ.122704
 
-Titman, S., & Wessels, R. (1988). The determinants of capital structure choice. *The Journal of Finance*, 43(1), 1–19. https://doi.org/10.1111/j.1540-6261.1988.tb02585.x
+Titman, S., & Wessels, R. (1988). The determinants of capital structure choice. *The Journal of Finance*, 43(1), 1–19. https://doi.org/10.1111/j.1540-6261.1988.tb02585.x Free to read at the publisher.
 
-Tran, T. T. H., Afifa, M. A., & Nguyen, N. M. (2023). Does the capital structure affect the discretionary and non-discretionary firm performance? Evidence from Vietnam. *Global Business Review*. Advance online publication. https://doi.org/10.1177/09721509231194810
-
-Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. https://doi.org/10.1016/j.jfineco.2010.11.007
+Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. https://doi.org/10.1016/j.jfineco.2010.11.007 Free version: https://papers.ssrn.com/abstract=891582
 
 Xie, F., & Wang, Y. (2026). The causal effect of intangible cultural heritage on corporate performance: Evidence from a double machine learning model. *Sustainability*, 18(4), 2074. https://doi.org/10.3390/su18042074

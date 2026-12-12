@@ -36,6 +36,17 @@ Literature expansion, same day. Title, authors, journal, volume, issue, pages an
 
 Findings attributed to Vietnamese studies in Table A were checked against their Crossref abstracts for Nguyen et al. (2023), Bui et al. (2023), Dang and Do (2021), Tran et al. (2023) and Nguyen, Tran and Do (2025). This check corrected two earlier statements: Bui et al. (2023) report a positive total-debt effect, and Nguyen, Tran and Do (2025) study 116 feed producers rather than all listed firms. Le and Phan (2017) and Nguyen (2024) have no Crossref abstract; their entries rely on the earlier draft and should be checked against the full text.
 
+### Free-access check (2026-12-12)
+
+Rule adopted: every reference must have a full text that a reader without a subscription can open. Each DOI was checked with Unpaywall and each link was opened.
+
+- Removed because no free full text was found: Abor (2005), Arellano and Bond (1991), Booth et al. (2001), Kraus and Litzenberger (1973), Le and Phan (2017), Nickell (1981), Tran, Afifa and Nguyen (2023). The notes above about these references are kept for history only.
+- Added as free replacements: Nguyen and Nguyen (2020), *Accounting* 6, 137–150 (open access; 488 non-financial listed firms 2013–2018, GLS, negative relation, read from the article's first page); Roodman (2009), *Stata Journal* 9(1), 86–136 (free copy on AgEcon Search), which covers the dynamic-panel bias and GMM points.
+- Paywalled DOIs now carry a link to a free version (author working paper, NBER, SSRN, arXiv, Federal Reserve, EFMA, MIT DSpace, EconStor or the AEA).
+- Links that opened from this machine: Federal Reserve, MDPI, arXiv, Business Perspectives, EFMA, AEA, EconStor, Growing Science, AgEcon Search, NBER abstract pages, MIT DSpace record page.
+- Links behind a human-verification page (not bypassed by the checker; they open in a normal browser): Wiley, Oxford Academic, Emerald, SSRN, NBER PDF files, MIT DSpace file download. Their free status rests on Unpaywall plus the repository record.
+- Working-paper versions can differ from the published article; quote page numbers from the published version only when it has been read.
+
 ## What is not completed
 
 This is not a row-level validation of all 785 VCI listing windows. A full validation still requires downloading official HOSE/HNX notices for every transfer, suspension, first-trading date, and delisting event, then matching them to `data/raw/vci_v2_listing_windows.csv`. The current package therefore keeps the VCI-derived windows as the analysis universe and reports official-source cross-validation as an open release item.
