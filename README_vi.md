@@ -1,75 +1,59 @@
-# ARCHIVED VIETNAMESE README — ORIGINAL DRAFT
+# Tổng nợ phải trả và ROA của doanh nghiệp niêm yết Việt Nam: Chẩn đoán bằng Panel Double Machine Learning
 
-This file preserves the original Vietnamese README for provenance. Some binary-extension figures in this archived text predate the grouped-OOF correction. Use `README.md`, `README_EN.md`, and `reports/completion_checklist_en.md` for the GitHub-ready package.
+Đề tài NCKH sinh viên (Đại học Kinh tế Quốc dân) về mối liên hệ trong nội bộ doanh nghiệp giữa nợ phải trả và ROA của doanh nghiệp phi tài chính niêm yết trên HOSE và HNX, giai đoạn 2018–2025. English version: [`README.md`](README.md).
 
-# Capital Structure & ROA — Panel Double Machine Learning
-
-Nghiên cứu mối liên hệ có điều kiện giữa đòn bẩy tài chính và ROA của doanh nghiệp phi tài chính niêm yết trên HOSE/HNX, dùng Panel Double Machine Learning (DML). Đề tài NCKH, National Economics University.
+**Bài nghiên cứu:** [`paper/capital_structure_dml_paper_en.md`](paper/capital_structure_dml_paper_en.md)
 
 ## Kết quả chính
 
-| Đặc tả | θ / ATE | p | N |
-|---|---:|---:|---:|
-| **Leverage liên tục → ROA** (đặc tả chính) | −0,02571 | 0,0038 | 16.808 |
-| Excess leverage > median (binary, OLS first-stage, trimmed) | −0,01432 | <0,0001 | 14.224 |
-| Excess leverage > median (binary, Random Forest first-stage, trimmed) | −0,01057 | 0,0007 | 14.076 |
-| Leverage thô > 50% (binary, trimmed) | −0,01562 | <0,0001 | 12.843 |
+| | Hệ số | p |
+|---|---:|---:|
+| Tổng nợ/tài sản (t−1) → ROA TTM, đặc tả chính | −0,0257 | 0,004 |
+| Nợ vay chịu lãi/tài sản (t−1) → ROA TTM | −0,0613 | <0,001 |
+| First difference, toàn giai đoạn | −0,0174 | 0,010 |
+| Nợ(t−1)/Tài sản(t−4), kiểm soát tăng trưởng tài sản | −0,0491 | <0,001 |
+| Nợ quý sau → ROA quý này, kiểm soát Nợ(t−1) | −0,0381 | <0,001 |
 
-Leverage cao hơn gắn liền với ROA thấp hơn — nhất quán qua 9 đặc tả độc lập (1 liên tục + 8 nhị phân). **Đây là mối liên hệ có điều kiện, chưa phải bằng chứng nhân quả chắc chắn** — placebo test dùng leverage tương lai vẫn có ý nghĩa, và sensitivity analysis mất độ bền từ mức confounding giả định 3%. Xem đầy đủ trong [`paper/ban_thao_v2_hoan_chinh.md`](paper/ban_thao_v2_hoan_chinh.md).
+16.808 quan sát doanh nghiệp-quý, 622 doanh nghiệp, 29 quý. Sai số chuẩn cluster theo doanh nghiệp.
 
-![Hình dạng quan hệ Leverage-ROA](paper/figures/dose_response_plot.png)
+- Tỷ lệ nợ cao hơn 10 điểm % đi kèm ROA thấp hơn 0,26 điểm %. Một độ lệch chuẩn trong nội bộ doanh nghiệp tương ứng khoảng 4% ROA trung bình.
+- Dấu âm giữ nguyên qua các phép ước lượng, thuật toán (random forest, boosting, Lasso), bộ biến kiểm soát và mẫu.
+- Quan hệ âm **không** chủ yếu do lợi nhuận giữ lại làm phình mẫu số: dùng tài sản đo trước cửa sổ ROA và kiểm soát tăng trưởng, hệ số vẫn âm.
+- ROA tác động ngược lên tỷ lệ nợ, nên đây là mối liên hệ có điều kiện vững, **không phải tác động nhân quả của nợ**.
+- Một biến bị bỏ sót phải giải thích 5,2% phương sai còn lại của cả ROA lẫn nợ mới xóa được kết quả; không biến quan sát nào mạnh như vậy ở cả hai phía.
 
 ## Cấu trúc repo
 
-```
-├── paper/
-│   ├── ban_thao_v2_hoan_chinh.md   # Bài nghiên cứu đầy đủ (bản mới nhất)
-│   └── figures/                     # Hình minh họa dùng trong paper
-├── scripts/
-│   └── vci_panel_dml_v2.py         # Pipeline chính: thu thập dữ liệu, dựng panel, ước lượng DML
-├── extensions/
-│   ├── binary_treatment_irm.py     # Phần mở rộng: excess leverage + DoubleMLIRM
-│   └── dose_response_plot.py       # Vẽ biểu đồ hình dạng quan hệ sau khi partial-out
-├── data/
-│   ├── raw/                        # Dữ liệu thô tải từ VCI (đã cache)
-│   └── processed/                  # Panel đã dựng (master + analysis)
-├── results/vci_panel_dml_v2/       # Toàn bộ CSV kết quả (main, robustness, sensitivity, binary treatment...)
-├── reports/                        # Báo cáo tự sinh từ pipeline
-├── tests/                          # Unit tests
-└── requirements.txt
+```text
+paper/
+  capital_structure_dml_paper_en.md    # Bài nghiên cứu hiện hành (tiếng Anh)
+  figures/                             # Hình dùng trong bài
+scripts/
+  vci_panel_dml_v2.py                  # Tải dữ liệu, dựng panel, mô hình chính và robustness
+  identification_diagnostics.py        # Chẩn đoán nhận diện A-F trên cùng mẫu
+  descriptive_statistics.py            # Bảng 1 và ma trận tương quan
+  additional_robustness.py             # Độ trễ dài hơn và control xác định trước
+  analyze_missingness.py               # Độ phủ và chọn mẫu quanh 2021Q2/Q3
+  verify_listing_windows.py            # Đối chiếu cửa sổ niêm yết với dữ liệu chính thức
+  diagnose_irm_warning.py              # Chẩn đoán cảnh báo của phần mở rộng nhị phân
+  audit_outputs.py                     # Kiểm tra toàn vẹn các file kết quả
+extensions/
+  binary_treatment_irm.py              # Phần mở rộng binary treatment (thăm dò)
+  dose_response_plot.py                # Biểu đồ hình dạng quan hệ
+tests/                                 # Unit test, gồm test tìm lại hệ số trên dữ liệu giả lập
+data/raw/, data/processed/             # Dữ liệu VCI và panel đã dựng
+results/vci_panel_dml_v2/              # Toàn bộ bảng kết quả được trích trong bài
+reports/                               # Audit, missingness, kiểm tra nguồn, checklist, báo cáo tự sinh
+docs/data_dictionary_en.md             # Định nghĩa biến và đơn vị
+archive/                               # Bản thảo và báo cáo cũ, giữ để truy vết
 ```
 
 ## Cách chạy lại
 
-```bash
-pip install -r requirements.txt
+Xem các lệnh trong [`README.md`](README.md#reproduce). Cài môi trường bằng `python -m pip install -r requirements-lock.txt`; `vnstock` chỉ cần khi tải lại dữ liệu thô (`requirements-data.txt`).
 
-# 1. Dựng panel từ dữ liệu thô đã có sẵn trong data/raw/
-python scripts/vci_panel_dml_v2.py --stage panel --start 2018-Q1 --end 2025-Q4 --min-coverage 0.50
+## Ghi chú kỹ thuật
 
-# 2. Ước lượng toàn bộ đặc tả chính + robustness (mất nhiều thời gian trên máy yếu — có thể chạy qua đêm)
-python scripts/vci_panel_dml_v2.py --stage models --min-coverage 0.50 --min-quarters 12 --n-folds 5 --n-rep 2 --seed 2026
-
-# 3. Sinh báo cáo markdown từ kết quả
-python scripts/vci_panel_dml_v2.py --stage report
-
-# 4. Phần mở rộng: excess leverage + binary treatment IRM
-python extensions/binary_treatment_irm.py
-
-# 5. Biểu đồ hình dạng quan hệ (dose-response)
-python extensions/dose_response_plot.py
-
-# Chạy unit tests
-python -m unittest discover -s tests -v
-```
-
-## Ghi chú kỹ thuật quan trọng (đọc trước khi mở rộng thêm)
-
-1. **`DoubleMLIRM` dùng random state toàn cục cho việc chia fold**, không chỉ dựa vào `random_state` truyền cho Random Forest learners. Phải gọi `np.random.seed(seed)` ngay trước mỗi lần `.fit()` để đảm bảo tái lập — đã xác nhận bằng thực nghiệm (xem docstring trong `extensions/binary_treatment_irm.py`).
-2. **Excess leverage** (dùng cho binary treatment) được tính bằng cả OLS lẫn Random Forest cho bước first-stage, để kiểm tra độ nhạy với giả định tuyến tính — Random Forest giải thích nhiều hơn đáng kể ngay cả khi đánh giá ngoài mẫu (OOF R²=24,8% so với OLS in-sample R²=16,3%), cho thấy quan hệ có thành phần phi tuyến.
-3. **Overlap/positivity**: đặc tả tercile/quartile của excess leverage có tỷ lệ vi phạm overlap cao (42–57%) — chỉ dùng làm kiểm tra hướng tác động, không dùng làm bằng chứng chính. Chỉ median và ngưỡng cố định 50% có overlap chấp nhận được (15–24%).
-4. **`DoubleMLIRM` chưa có phiên bản panel-native** tương đương `wg_approx` trong thư viện `DoubleML` — phần binary treatment không loại bỏ được đặc điểm bất biến của từng doanh nghiệp như đặc tả chính. Đây là giới hạn đã biết, không phải lỗi.
-
-## Môi trường
-
-Python ≥ 3.10, xem `requirements.txt`. Đã kiểm tra hoạt động với `doubleml==0.11.4`, `scikit-learn==1.8.0`, `pandas==3.0.2`.
+1. `DoubleMLIRM` dùng random state toàn cục khi chia fold, nên phải gọi `np.random.seed(seed)` ngay trước mỗi lần `.fit()` để tái lập.
+2. Phần binary treatment không loại bỏ fixed effect doanh nghiệp như đặc tả chính, và overlap kém ở các ngưỡng tercile/quartile; chỉ dùng để đối chiếu dấu.
+3. Mọi so sánh trong `identification_diagnostics.py` chạy trên cùng một mẫu, nên chênh lệch hệ số không đến từ thay đổi mẫu.

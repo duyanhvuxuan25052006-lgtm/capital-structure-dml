@@ -1,90 +1,89 @@
-# Capital Structure & ROA — Panel Double Machine Learning
+# Total Liabilities and ROA in Vietnamese Listed Firms: A Panel Double Machine Learning Diagnosis
 
-Nghiên cứu mối liên hệ có điều kiện giữa tổng nghĩa vụ nợ, nợ vay chịu lãi và ROA của doanh nghiệp phi tài chính niêm yết trên HOSE/HNX, dùng Panel Double Machine Learning (DML). Bản tiếng Anh đã audit nằm ở [`README_EN.md`](README_EN.md) và paper hoàn chỉnh ở [`paper/capital_structure_dml_paper_en.md`](paper/capital_structure_dml_paper_en.md).
+Student research project (National Economics University) on the within-firm association between liabilities and return on assets for non-financial firms listed on HOSE and HNX, 2018–2025. Vietnamese version: [`README_vi.md`](README_vi.md).
 
-## Kết quả chính
+**Paper:** [`paper/capital_structure_dml_paper_en.md`](paper/capital_structure_dml_paper_en.md)
 
-| Đặc tả | θ / ATE | p | N |
-|---|---:|---:|---:|
-| **Leverage liên tục → ROA** (đặc tả chính) | −0,02571 | 0,0038 | 16.808 |
-| Residualized leverage > median (binary, OLS, trimmed) | −0,01458 | <0,0001 | 14.201 |
-| Residualized leverage > median (binary, Random Forest, trimmed) | −0,01156 | 0,0002 | 14.100 |
-| Total liabilities/assets > 50% (binary, trimmed) | −0,01346 | <0,0001 | 12.872 |
+## Main findings
 
-Tỷ lệ nghĩa vụ nợ cao hơn gắn với ROA thấp hơn trong đặc tả chính. **Đây là mối liên hệ có điều kiện, chưa phải bằng chứng nhân quả** — placebo dùng treatment tương lai vẫn có ý nghĩa kể cả khi đã kiểm soát leverage trễ (bằng chứng phản hồi từ ROA sang nợ). Xem mục *Chẩn đoán nhận diện* bên dưới: first difference trên toàn giai đoạn có ý nghĩa, và sensitivity analysis bền hơn mức mô tả trước đây. Binary IRM là exploratory, không tương đương panel fixed effects. Xem audit đầy đủ trong [`reports/technical_economic_audit_en.md`](reports/technical_economic_audit_en.md) và checklist trong [`reports/completion_checklist_en.md`](reports/completion_checklist_en.md).
+| | Estimate | p |
+|---|---:|---:|
+| Total liabilities/assets (t−1) → TTM ROA, primary panel DML | −0.0257 | 0.004 |
+| Interest-bearing debt/assets (t−1) → TTM ROA | −0.0613 | <0.001 |
+| First difference, full window | −0.0174 | 0.010 |
+| Rescaled ratio L(t−1)/A(t−4), holding asset growth fixed | −0.0491 | <0.001 |
+| Next-quarter leverage → current ROA, holding L(t−1) fixed | −0.0381 | <0.001 |
 
-![Hình dạng quan hệ Leverage-ROA](paper/figures/dose_response_plot.png)
+16,808 firm-quarters, 622 firms, 29 quarters. Firm-clustered standard errors.
 
-## Cấu trúc repo
+- A 0.10 higher liabilities ratio goes with 0.26 percentage points lower ROA; one within-firm SD corresponds to about 4% of mean ROA.
+- The sign holds across estimators, learners (random forest, boosting, Lasso), control sets and samples.
+- It is **not** mainly a retained-earnings artefact: with a denominator dated before the ROA window and asset growth held fixed, the coefficient stays negative.
+- ROA feeds back into the leverage ratio, so the estimate is a robust conditional association, **not a causal effect of debt**.
+- A confounder would need to explain 5.2% of residual variation in both ROA and leverage to remove the estimate; no observed control does so on both sides.
 
+## Repository layout
+
+```text
+paper/
+  capital_structure_dml_paper_en.md    # Current paper (English)
+  figures/                             # Figures used in the paper
+scripts/
+  vci_panel_dml_v2.py                  # Data download, panel construction, main and robustness models
+  identification_diagnostics.py        # Same-sample diagnostics A-F (placebo, mechanics, FD, controls, learners, sensitivity)
+  descriptive_statistics.py            # Table 1 and correlation matrix
+  additional_robustness.py             # Longer lags and predetermined controls
+  analyze_missingness.py               # 2021Q2/Q3 coverage and selection
+  verify_listing_windows.py            # Cross-check listing windows against an official export
+  diagnose_irm_warning.py              # Diagnostic for the binary-extension warning
+  audit_outputs.py                     # Integrity checks for shipped artifacts
+extensions/
+  binary_treatment_irm.py              # Exploratory binary-treatment extension
+  dose_response_plot.py                # Descriptive dose-response figure
+tests/                                 # Unit tests, including a simulated-panel coefficient-recovery test
+data/raw/, data/processed/             # VCI source extracts and constructed panels
+results/vci_panel_dml_v2/              # Every result table cited in the paper
+reports/                               # Audit, missingness, source checks, checklist, generated report
+docs/data_dictionary_en.md             # Variable definitions and units
+archive/                               # Superseded drafts and reports, kept for provenance
 ```
-├── paper/
-│   ├── ban_thao_v2_hoan_chinh.md   # Bài nghiên cứu đầy đủ (bản mới nhất)
-│   └── figures/                     # Hình minh họa dùng trong paper
-├── scripts/
-│   └── vci_panel_dml_v2.py         # Pipeline chính: thu thập dữ liệu, dựng panel, ước lượng DML
-├── extensions/
-│   ├── binary_treatment_irm.py     # Phần mở rộng: excess leverage + DoubleMLIRM
-│   └── dose_response_plot.py       # Vẽ biểu đồ hình dạng quan hệ sau khi partial-out
-├── data/
-│   ├── raw/                        # Dữ liệu thô tải từ VCI (đã cache)
-│   └── processed/                  # Panel đã dựng (master + analysis)
-├── results/vci_panel_dml_v2/       # Toàn bộ CSV kết quả (main, robustness, sensitivity, binary treatment...)
-├── reports/                        # Báo cáo tự sinh từ pipeline
-├── tests/                          # Unit tests
-└── requirements.txt
-```
 
-## Cách chạy lại
+## Reproduce
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 
-# 1. Dựng panel từ dữ liệu thô đã có sẵn trong data/raw/
+# Main pipeline (panel construction from shipped raw data, models, report)
 python scripts/vci_panel_dml_v2.py --stage panel --start 2018-Q1 --end 2025-Q4 --min-coverage 0.50
-
-# 2. Ước lượng toàn bộ đặc tả chính + robustness (mất nhiều thời gian trên máy yếu — có thể chạy qua đêm)
 python scripts/vci_panel_dml_v2.py --stage models --min-coverage 0.50 --min-quarters 12 --n-folds 5 --n-rep 2 --seed 2026
-
-# 3. Sinh báo cáo markdown từ kết quả
 python scripts/vci_panel_dml_v2.py --stage report
 
-# 4. Phần mở rộng: excess leverage + binary treatment IRM
-python extensions/binary_treatment_irm.py
+# Paper tables and diagnostics
+python scripts/descriptive_statistics.py
+python scripts/identification_diagnostics.py              # all blocks A-F, about 40 minutes
+python scripts/identification_diagnostics.py --blocks B   # rerun a single block
+python scripts/additional_robustness.py
+python scripts/analyze_missingness.py
 
-# 5. Biểu đồ hình dạng quan hệ (dose-response)
+# Exploratory extensions
+python extensions/binary_treatment_irm.py
 python extensions/dose_response_plot.py
 
-# 6. Chẩn đoán nhận diện (placebo có điều kiện, kênh cơ học, FD, control, learner, sensitivity benchmark)
-python scripts/identification_diagnostics.py            # toàn bộ khối A-F (~40 phút)
-python scripts/identification_diagnostics.py --blocks B # chỉ chạy lại một khối
-
-# Chạy unit tests
+# Checks
 python -m unittest discover -s tests -v
+python scripts/audit_outputs.py
 ```
 
-## Ghi chú kỹ thuật quan trọng (đọc trước khi mở rộng thêm)
+GitHub Actions runs the unit tests and artifact audit on every push.
 
-1. **`DoubleMLIRM` dùng random state toàn cục cho việc chia fold**, không chỉ dựa vào `random_state` truyền cho Random Forest learners. Phải gọi `np.random.seed(seed)` ngay trước mỗi lần `.fit()` để đảm bảo tái lập — đã xác nhận bằng thực nghiệm (xem docstring trong `extensions/binary_treatment_irm.py`).
-2. **Residualized leverage** (dùng cho binary treatment) dùng OLS và Random Forest với cùng firm-grouped out-of-fold folds. R² OOF lần lượt là 12,98% và 13,65%; đây là chẩn đoán dự báo, không phải bằng chứng causal. Một IRM fit ghi nhận warning về treatment-nuisance variance và được lưu trong result CSV.
-3. **Overlap/positivity**: đặc tả tercile/quartile của excess leverage có tỷ lệ vi phạm overlap cao (42–57%) — chỉ dùng làm kiểm tra hướng tác động, không dùng làm bằng chứng chính. Chỉ median và ngưỡng cố định 50% có overlap chấp nhận được (15–24%).
-4. **`DoubleMLIRM` chưa có phiên bản panel-native** tương đương `wg_approx` trong thư viện `DoubleML` — phần binary treatment không loại bỏ được đặc điểm bất biến của từng doanh nghiệp như đặc tả chính. Đây là giới hạn đã biết, không phải lỗi.
+## Environment
 
-## Chẩn đoán nhận diện (12/2026)
+Python 3.11, pinned in `requirements-lock.txt` (`doubleml` 0.11.3, `scikit-learn` 1.8.0, `pandas` 2.3.3, `numpy` 2.2.6). Seed 2026; 5 folds by firm, 2 repetitions. Verified on Windows and on the GitHub Actions Ubuntu runner.
 
-`scripts/identification_diagnostics.py` trả lời các phản biện về phương pháp. Mỗi so sánh chạy trên **cùng một mẫu**. Kết quả ở `results/vci_panel_dml_v2/identification_diagnostics.csv` và `sensitivity_benchmark.csv`.
+`vnstock` is needed only to re-download raw data (`requirements-data.txt`). The VCI service may revise historical values, so a fresh download is not expected to be byte-identical to the shipped panel; the request manifest in `data/raw/` records what was retrieved.
 
-| Khối | Câu hỏi | Kết quả |
-|---|---|---|
-| A | Placebo có ý nghĩa chỉ vì leverage bền? | Không: kiểm soát L(t-1), θ(L(t+1)) = −0,038 (p<0,001) → có phản hồi ROA → nợ |
-| B | Quan hệ âm do lợi nhuận giữ lại làm tăng mẫu số? | Phần lớn không: Nợ(t-1)/Tài sản(t-4) có kiểm soát tăng trưởng = −0,049 (p<0,001). Không kiểm soát tăng trưởng thì đổi dấu (+0,016) do hiệu ứng mở rộng |
-| C | FD không có ý nghĩa vì phép biến đổi? | Không, do cửa sổ 2022–2025 quá ngắn. FD toàn giai đoạn = −0,017 (p=0,010) |
-| D | Hệ số nhảy khi thêm control do mẫu? | Không: cùng mẫu, −0,023 → −0,054…−0,061; tăng trưởng tài sản là control quan trọng |
-| E | Phụ thuộc learner? | Cùng dấu: RF −0,026, boosting −0,030, Lasso −0,047 |
-| F | 3% confounding là nhỏ hay lớn? | Robustness value 5,2% (2,3% để mất ý nghĩa); không control quan sát nào mạnh ở cả hai phía |
+## Data notes and open items
 
-Paper trong `paper/` **chưa** được cập nhật theo các kết quả này.
-
-## Môi trường
-
-Python ≥ 3.10, xem `requirements.txt` và `requirements-lock.txt`. Môi trường rerun được khóa ở `doubleml==0.11.3`, `scikit-learn==1.8.0`, `pandas==2.3.3`, `numpy==2.2.6`. `vnstock` chỉ cần khi tải lại dữ liệu thô (`requirements-data.txt`); phân tích và test chạy được không cần nó.
+- The listing universe is reconstructed from VCI events; delisted securities have not all been cross-checked against official HOSE/HNX notices (`scripts/verify_listing_windows.py` performs the comparison once an official export is available).
+- 2021Q2–Q3 are excluded because of a source outage; see `reports/missingness_analysis_en.md`.
+- Reference checks: `reports/source_verification_notes_en.md`. Remaining release tasks: `reports/completion_checklist_en.md`.
