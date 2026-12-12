@@ -10,7 +10,7 @@ Higher leverage is widely reported to coincide with lower profitability, but the
 
 ## 1. Introduction
 
-Whether borrowing helps or hurts firm performance is one of the oldest questions in corporate finance. Debt can lower the cost of capital through tax shields and discipline managers, but it also raises interest burdens, refinancing risk and the cost of financial distress. Empirical studies of Vietnamese listed firms mostly report a negative relation between leverage and profitability (Le & Phan, 2017; Nguyen et al., 2023; Nguyen, Tran & Do, 2025), and a meta-analysis of the wider literature concludes that differences across studies stem largely from research design rather than from the underlying economics (Dao & Ta, 2020).
+Whether borrowing helps or hurts firm performance is one of the oldest questions in corporate finance. Debt can lower the cost of capital through tax shields and discipline managers, but it also raises interest burdens, refinancing risk and the cost of financial distress. Empirical studies of Vietnamese firms mostly report a negative relation between leverage and profitability (Le & Phan, 2017; Tran, Afifa & Nguyen, 2023; Nguyen, Tran & Do, 2025), although the sign depends on debt maturity and sample (Bui, Nguyen & Pham, 2023; Dang & Do, 2021), and a meta-analysis of the wider literature concludes that differences across studies stem largely from research design rather than from the underlying economics (Dao & Ta, 2020).
 
 A negative coefficient alone does not establish that debt reduces profitability. Three mechanisms produce the same sign:
 
@@ -30,7 +30,7 @@ The main finding is that the negative association is robust in sign, largely not
 
 Modigliani and Miller (1958) show that in frictionless markets financing choices do not affect firm value. Relaxing their assumptions yields the main theories used in this literature.
 
-**Trade-off theory** holds that firms balance the tax benefit of debt against expected bankruptcy and distress costs (Kraus & Litzenberger, 1973; Myers, 1984). It predicts an interior optimal leverage and allows performance to fall when firms borrow beyond it.
+**Trade-off theory** holds that firms balance the tax benefit of debt against expected bankruptcy and distress costs (Kraus & Litzenberger, 1973; Myers, 1984). It predicts an interior optimal leverage and allows performance to fall when firms borrow beyond it. Myers (1977) adds a debt-overhang cost: when existing debt captures part of the payoff from new projects, shareholders forgo profitable investment, so high leverage can lower future profitability.
 
 **Pecking-order theory** (Myers & Majluf, 1984) holds that information asymmetry makes internal funds cheapest, then debt, then equity. Profitable firms therefore use less debt. The theory implies causation running from profitability to leverage, not the reverse.
 
@@ -46,11 +46,38 @@ H1 is consistent with trade-off and agency-cost explanations, H3 with the peckin
 
 ## 3. Literature and research gap
 
-Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. For Vietnam, Le and Phan (2017) report a negative relation between debt ratios and performance over 2007–2012; Nguyen et al. (2023) find long-term debt negatively related to ROA over 2012–2018 using pooled, fixed- and random-effects models; Nguyen, Tran and Do (2025) use dynamic GMM and report negative two-way effects; Bui, Nguyen and Pham (2023) and Nguyen (2024) show that conclusions depend on the outcome and specification. Dao and Ta (2020) synthesise 340 estimates from 50 studies and attribute most heterogeneity to design choices.
+### 3.1. Profitability as a determinant of leverage
 
-Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, and Clarke and Polselli (2026) extend it to static panels with fixed effects. Chernozhukov et al. (2022) provide the omitted-variable sensitivity framework used here. Xie and Wang (2026) apply DML to firm performance in a different setting.
+A large literature treats leverage as the outcome and profitability as an explanatory variable, and its central regularity bears directly on the reverse-causality concern in this paper. Titman and Wessels (1988) find that more profitable US firms carry less debt relative to their market value. Rajan and Zingales (1995) document the same negative correlation between profitability and leverage across the G-7 countries, and Booth et al. (2001) show that it also holds in ten developing countries, where more profitable firms have lower debt ratios. In a systematic comparison of candidate determinants, Frank and Goyal (2009) identify profitability as one of a small set of factors that reliably predict market leverage, with more profitable firms using less debt. Graham and Leary (2011) review this evidence and stress that observed leverage reflects both deliberate choices and the accumulation of past profits and losses. If profitability shapes leverage this strongly, any regression of profitability on leverage inherits a feedback component, which is the mechanism tested by H3.
 
-The gap this paper addresses is therefore not the absence of a leverage–ROA coefficient for Vietnam. It is that existing Vietnamese evidence rarely tests the alternative mechanisms directly or calibrates how much unobserved confounding would overturn the estimate.
+### 3.2. Leverage as a determinant of performance
+
+Studies that reverse the direction report mixed signs. Abor (2005) finds that short-term and total debt are positively related to return on equity among listed Ghanaian firms, while long-term debt is negatively related. Berger and Bonaccorsi di Patti (2006) test agency theory on US banks and find that higher leverage is associated with higher profit efficiency, and they model the reverse effect of efficiency on capital structure explicitly. Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. The direction of causation is therefore a substantive part of the question, not a technicality.
+
+### 3.3. Evidence from Vietnam
+
+**Table A. Selected Vietnamese studies of capital structure and firm performance**
+
+| Study | Sample | Method | Main finding |
+|---|---|---|---|
+| Le & Phan (2017) | Listed firms, 2007–2012 | — | Debt ratios negatively related to performance |
+| Nguyen et al. (2023) | 300 firms, 2012–2018 | Regression | Long-term debt negatively and short-term debt positively related to ROA and ROE |
+| Bui, Nguyen & Pham (2023) | 769 listed firms, 2012–2022 | OLS, FE, RE, GLS | Total debt ratio positively related to ROA, ROE and Tobin's Q; short- and long-term debt ratios negatively related |
+| Dang & Do (2021) | 435 non-financial listed firms, 2012–2019 | GMM by industry | Positive effect on firm value in food and beverage; negative in wholesale, construction and real estate; insignificant when pooled |
+| Tran, Afifa & Nguyen (2023) | HOSE firms, 2018–2022 | — | Leverage negatively related to both discretionary and non-discretionary performance |
+| Nguyen, Tran & Do (2025) | 116 feed producers, 2010–2022 | Dynamic GMM | Capital structure lowers performance and performance lowers leverage |
+
+"—": method not stated in the abstract. Nguyen (2024) studies the same question for state-invested enterprises.
+
+Three features of this evidence motivate the present study. First, the sign is mostly negative but not uniform: it varies across industries (Dang & Do, 2021), across debt maturities (Nguyen et al., 2023; Bui et al., 2023), and even reverses for the total debt ratio in a broad recent sample (Bui et al., 2023), consistent with the meta-analytic conclusion of Dao and Ta (2020) that design choices drive much of the heterogeneity across 340 estimates. Second, studies that address endogeneity mostly rely on dynamic GMM with internal instruments; these estimators were developed because fixed effects are biased in dynamic panels with short time dimensions (Nickell, 1981; Arellano & Bond, 1991), but their validity rests on untested assumptions about which lags are exogenous. Third, none of the studies reviewed here separates the accounting link between retained earnings and the leverage ratio from behavioural feedback, or reports how strong an omitted confounder would have to be to overturn the estimate.
+
+### 3.4. Methods for flexible adjustment and sensitivity
+
+Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, using orthogonal scores and cross-fitting so that regularization errors in the nuisance functions do not bias the target parameter. Clarke and Polselli (2026) extend it to static panels with fixed effects, and Xie and Wang (2026) apply DML to firm performance in a different setting. The present design is static: it conditions on lagged covariates rather than the lagged outcome, which avoids the Nickell bias but makes the feedback from ROA to leverage an explicit threat to be tested rather than assumed away. For unobserved confounding, Cinelli and Hazlett (2020) express omitted-variable bias through the share of residual variation a confounder explains in treatment and outcome and benchmark it against observed covariates; Chernozhukov et al. (2022) extend this logic to DML estimators.
+
+### 3.5. Research gap
+
+The gap this paper addresses is therefore not the absence of a leverage–ROA coefficient for Vietnam. It is that existing Vietnamese evidence rarely tests the alternative mechanisms behind that coefficient directly, and does not calibrate how much unobserved confounding would overturn it.
 
 ## 4. Data and sample
 
@@ -193,7 +220,7 @@ Under the worst-case alignment ($\rho$ = 1), a confounder explaining 5.2% of res
 
 ### 7.5. Exploratory binary-treatment estimates
 
-As an exploratory extension, leverage is residualized on size, gross margin, sector and quarter, and firms above versus below the median residual are compared with `DoubleMLIRM`, trimming propensity scores outside [0.05, 0.95]. The trimmed median-split estimates are −0.0146 (OLS first stage) and −0.0116 (random-forest first stage), and liabilities above 50% of assets gives −0.0135; all are negative and significant. This estimator does not remove firm fixed effects, and overlap is poor for tercile and quartile splits (37–59% of observations trimmed), so these results only corroborate the sign.
+As an exploratory extension in the spirit of target-leverage models (Flannery & Rangan, 2006), where thresholds for "excess" leverage differ across studies (Caskey, Hughes & Liu, 2012; Uysal, 2011), leverage is residualized on size, gross margin, sector and quarter, and firms above versus below the median residual are compared with `DoubleMLIRM`, trimming propensity scores outside [0.05, 0.95]. The trimmed median-split estimates are −0.0146 (OLS first stage) and −0.0116 (random-forest first stage), and liabilities above 50% of assets gives −0.0135; all are negative and significant. This estimator does not remove firm fixed effects, and overlap is poor for tercile and quartile splits (37–59% of observations trimmed), so these results only corroborate the sign.
 
 ## 8. Discussion
 
@@ -221,6 +248,14 @@ Coverage in 2021Q2 falls below the 50% threshold because of a source outage, and
 
 ## References
 
+Abor, J. (2005). The effect of capital structure on profitability: An empirical analysis of listed firms in Ghana. *The Journal of Risk Finance*, 6(5), 438–445. https://doi.org/10.1108/15265940510633505
+
+Arellano, M., & Bond, S. (1991). Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations. *The Review of Economic Studies*, 58(2), 277–297. https://doi.org/10.2307/2297968
+
+Berger, A. N., & Bonaccorsi di Patti, E. (2006). Capital structure and firm performance: A new approach to testing agency theory and an application to the banking industry. *Journal of Banking & Finance*, 30(4), 1065–1102. https://doi.org/10.1016/j.jbankfin.2005.05.015
+
+Booth, L., Aivazian, V., Demirguc-Kunt, A., & Maksimovic, V. (2001). Capital structures in developing countries. *The Journal of Finance*, 56(1), 87–130. https://doi.org/10.1111/0022-1082.00320
+
 Bui, T. N., Nguyen, X. H., & Pham, K. T. (2023). The effect of capital structure on firm value: A study of companies listed on the Vietnamese stock market. *International Journal of Financial Studies*, 11(3), 100. https://doi.org/10.3390/ijfs11030100
 
 Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. https://doi.org/10.1007/s11142-011-9176-1
@@ -229,11 +264,19 @@ Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W.
 
 Chernozhukov, V., Cinelli, C., Newey, W., Sharma, A., & Syrgkanis, V. (2022). *Long story short: Omitted variable bias in causal machine learning* (NBER Working Paper No. 30302). National Bureau of Economic Research. https://doi.org/10.3386/w30302
 
+Cinelli, C., & Hazlett, C. (2020). Making sense of sensitivity: Extending omitted variable bias. *Journal of the Royal Statistical Society Series B: Statistical Methodology*, 82(1), 39–67. https://doi.org/10.1111/rssb.12348
+
 Clarke, P. S., & Polselli, A. (2026). Double machine learning for static panel models with fixed effects. *The Econometrics Journal*, 29(1), 69–86. https://doi.org/10.1093/ectj/utaf011
+
+Dang, T. D., & Do, T. V. T. (2021). Does capital structure affect firm value in Vietnam? *Investment Management and Financial Innovations*, 18(1), 33–41. https://doi.org/10.21511/imfi.18(1).2021.03
 
 Dao, B. T. T., & Ta, T. D. N. (2020). A meta-analysis: Capital structure and firm performance. *Journal of Economics and Development*, 22(1), 111–129. https://doi.org/10.1108/JED-12-2019-0072
 
 Flannery, M. J., & Rangan, K. P. (2006). Partial adjustment toward target capital structures. *Journal of Financial Economics*, 79(3), 469–506. https://doi.org/10.1016/j.jfineco.2005.03.004
+
+Frank, M. Z., & Goyal, V. K. (2009). Capital structure decisions: Which factors are reliably important? *Financial Management*, 38(1), 1–37. https://doi.org/10.1111/j.1755-053X.2009.01026.x
+
+Graham, J. R., & Leary, M. T. (2011). A review of empirical capital structure research and directions for the future. *Annual Review of Financial Economics*, 3(1), 309–345. https://doi.org/10.1146/annurev-financial-102710-144821
 
 Jensen, M. C. (1986). Agency costs of free cash flow, corporate finance, and takeovers. *American Economic Review*, 76(2), 323–329. https://www.jstor.org/stable/1818789
 
@@ -247,6 +290,8 @@ Margaritis, D., & Psillaki, M. (2010). Capital structure, equity ownership and f
 
 Modigliani, F., & Miller, M. H. (1958). The cost of capital, corporation finance and the theory of investment. *American Economic Review*, 48(3), 261–297. https://www.jstor.org/stable/1809766
 
+Myers, S. C. (1977). Determinants of corporate borrowing. *Journal of Financial Economics*, 5(2), 147–175. https://doi.org/10.1016/0304-405X(77)90015-0
+
 Myers, S. C. (1984). The capital structure puzzle. *The Journal of Finance*, 39(3), 575–592. https://doi.org/10.1111/j.1540-6261.1984.tb03646.x
 
 Myers, S. C., & Majluf, N. S. (1984). Corporate financing and investment decisions when firms have information that investors do not have. *Journal of Financial Economics*, 13(2), 187–221. https://doi.org/10.1016/0304-405X(84)90023-0
@@ -256,6 +301,14 @@ Nguyen, S. L., Pham, C. D., Truong, T. V., Phi, T. V., Le, L. T., & Vu, T. T. T.
 Nguyen, T. H. (2024). The impact of capital structure on the performance of state-invested enterprises in Vietnam. *Cogent Economics & Finance*, 12(1), 2399955. https://doi.org/10.1080/23322039.2024.2399955
 
 Nguyen, T. X., Tran, M. D., & Do, D. T. (2025). The relationship between capital structure and performance: The case of Vietnam. *SAGE Open*, 15(2), 1–14. https://doi.org/10.1177/21582440251343950
+
+Nickell, S. (1981). Biases in dynamic models with fixed effects. *Econometrica*, 49(6), 1417–1426. https://doi.org/10.2307/1911408
+
+Rajan, R. G., & Zingales, L. (1995). What do we know about capital structure? Some evidence from international data. *The Journal of Finance*, 50(5), 1421–1460. https://doi.org/10.1111/j.1540-6261.1995.tb05184.x
+
+Titman, S., & Wessels, R. (1988). The determinants of capital structure choice. *The Journal of Finance*, 43(1), 1–19. https://doi.org/10.1111/j.1540-6261.1988.tb02585.x
+
+Tran, T. T. H., Afifa, M. A., & Nguyen, N. M. (2023). Does the capital structure affect the discretionary and non-discretionary firm performance? Evidence from Vietnam. *Global Business Review*. Advance online publication. https://doi.org/10.1177/09721509231194810
 
 Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. https://doi.org/10.1016/j.jfineco.2010.11.007
 
