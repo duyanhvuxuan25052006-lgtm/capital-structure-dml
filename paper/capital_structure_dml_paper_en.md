@@ -52,7 +52,7 @@ A large literature treats leverage as the outcome and profitability as an explan
 
 ### 3.2. Leverage as a determinant of performance
 
-Studies that reverse the direction report mixed signs. Berger and Bonaccorsi di Patti (2006) test agency theory on US banks and find that higher leverage is associated with higher profit efficiency, and they model the reverse effect of efficiency on capital structure explicitly. Margaritis and Psillaki (2010) find a two-way relation between efficiency and leverage in French manufacturing. The direction of causation is therefore a substantive part of the question, not a technicality.
+Studies that treat performance as the outcome must contend with this feedback. Margaritis and Psillaki (2010) model both directions jointly for French manufacturing firms and find that leverage affects efficiency and efficiency affects leverage. The direction of causation is therefore a substantive part of the question, not a technicality.
 
 ### 3.3. Evidence from Vietnam
 
@@ -72,7 +72,7 @@ Three features of this evidence motivate the present study. First, the sign is m
 
 ### 3.4. Methods for flexible adjustment and sensitivity
 
-Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, using orthogonal scores and cross-fitting so that regularization errors in the nuisance functions do not bias the target parameter. Clarke and Polselli (2026) extend it to static panels with fixed effects, and Xie and Wang (2026) apply DML to firm performance in a different setting. The present design is static: it conditions on lagged covariates rather than the lagged outcome, which avoids the bias that fixed effects suffer with a lagged dependent variable in short panels (Roodman, 2009) but makes the feedback from ROA to leverage an explicit threat to be tested rather than assumed away. For unobserved confounding, Cinelli and Hazlett (2020) express omitted-variable bias through the share of residual variation a confounder explains in treatment and outcome and benchmark it against observed covariates; Chernozhukov et al. (2022) extend this logic to DML estimators.
+Double machine learning (Chernozhukov et al., 2018) estimates a low-dimensional parameter while letting flexible learners absorb high-dimensional controls, using orthogonal scores and cross-fitting so that regularization errors in the nuisance functions do not bias the target parameter. Clarke and Polselli (2026) extend it to static panels with fixed effects. The present design is static: it conditions on lagged covariates rather than the lagged outcome, which avoids the bias that fixed effects suffer with a lagged dependent variable in short panels (Roodman, 2009) but makes the feedback from ROA to leverage an explicit threat to be tested rather than assumed away. For unobserved confounding, Cinelli and Hazlett (2020) express omitted-variable bias through the share of residual variation a confounder explains in treatment and outcome and benchmark it against observed covariates; Chernozhukov et al. (2022) extend this logic to DML estimators.
 
 ### 3.5. Research gap
 
@@ -247,8 +247,6 @@ Coverage in 2021Q2 falls below the 50% threshold because of a source outage, and
 
 ## References
 
-Berger, A. N., & Bonaccorsi di Patti, E. (2006). Capital structure and firm performance: A new approach to testing agency theory and an application to the banking industry. *Journal of Banking & Finance*, 30(4), 1065–1102. https://doi.org/10.1016/j.jbankfin.2005.05.015 Free working-paper version: https://www.federalreserve.gov/pubs/feds/2002/200254/200254pap.pdf
-
 Bui, T. N., Nguyen, X. H., & Pham, K. T. (2023). The effect of capital structure on firm value: A study of companies listed on the Vietnamese stock market. *International Journal of Financial Studies*, 11(3), 100. https://doi.org/10.3390/ijfs11030100
 
 Caskey, J., Hughes, J. S., & Liu, J. (2012). Leverage, excess leverage, and future returns. *Review of Accounting Studies*, 17(2), 443–471. https://doi.org/10.1007/s11142-011-9176-1 Free version: https://papers.ssrn.com/abstract=1138082
@@ -300,5 +298,3 @@ Roodman, D. (2009). How to do xtabond2: An introduction to difference and system
 Titman, S., & Wessels, R. (1988). The determinants of capital structure choice. *The Journal of Finance*, 43(1), 1–19. https://doi.org/10.1111/j.1540-6261.1988.tb02585.x Free to read at the publisher.
 
 Uysal, V. B. (2011). Deviation from the target capital structure and acquisition choices. *Journal of Financial Economics*, 102(3), 602–620. https://doi.org/10.1016/j.jfineco.2010.11.007 Free version: https://papers.ssrn.com/abstract=891582
-
-Xie, F., & Wang, Y. (2026). The causal effect of intangible cultural heritage on corporate performance: Evidence from a double machine learning model. *Sustainability*, 18(4), 2074. https://doi.org/10.3390/su18042074

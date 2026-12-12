@@ -54,3 +54,5 @@ This is not a row-level validation of all 785 VCI listing windows. A full valida
 The final comparison is now reproducible once the official export is obtained: run `python scripts/verify_listing_windows.py --official <official.csv>`. The script writes matched-key, constructed-only, and official-only rows plus start/end date differences.
 
 The paper's reference section now contains DOI or stable-record links plus a legal free-reading route where one was verified. The Le–Phan publisher record remains NEU/library-dependent. No reference should be treated as evidence solely because a DOI resolves; the accessible version should be read and checked against the exact claim before submission.
+
+Relevance pass (2026-12-12): Berger and Bonaccorsi di Patti (2006; banks only) and Xie and Wang (2026; DML applied to cultural heritage, not leverage) were removed as weakly related to the research question. The paper now lists 26 references.
