@@ -809,7 +809,7 @@ def build_panel(study_start: str, study_end: str, min_coverage: float) -> pd.Dat
 
     quality_rows = [
         {"metric": "historical_security_master", "value": profiles["ticker"].nunique()},
-        {"metric": "verified_exchange_securities", "value": profiles["verified_exchange_window"].sum()},
+        {"metric": "verified_exchange_securities", "value": profiles.get("verified_exchange_window", profiles["verified_hose_hnx_window"]).sum()},
         {"metric": "verified_hose_hnx_securities", "value": profiles["verified_hose_hnx_window"].sum()},
         {"metric": "listing_windows", "value": len(windows)},
         {"metric": "delisted_or_transferred_windows", "value": (windows["end_source"] != "current_listing_snapshot").sum()},
@@ -896,7 +896,13 @@ def fit_panel_dml(
     random_state: int = 2026,
     approach: str = "wg_approx",
     n_estimators: int = 120,
+    learner: Any = None,
 ) -> FitOutput:
+    """Fit one panel-DML specification.
+
+    ``learner`` overrides the default random forest for both nuisance
+    functions; it is cloned by DoubleML, so one unfitted estimator suffices.
+    """
     import doubleml as dml
     from sklearn.ensemble import RandomForestRegressor
 
@@ -928,14 +934,15 @@ def fit_panel_dml(
         x_cols=panel_x,
         static_panel=True,
     )
-    learner = RandomForestRegressor(
-        n_estimators=n_estimators,
-        max_depth=7,
-        min_samples_leaf=6,
-        max_features=0.8,
-        random_state=random_state,
-        n_jobs=-1,
-    )
+    if learner is None:
+        learner = RandomForestRegressor(
+            n_estimators=n_estimators,
+            max_depth=7,
+            min_samples_leaf=6,
+            max_features=0.8,
+            random_state=random_state,
+            n_jobs=-1,
+        )
     np.random.seed(random_state)
     model = dml.DoubleMLPLPR(
         dml_data,

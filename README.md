@@ -1,92 +1,90 @@
-# VCI Panel DML v2: Cấu trúc vốn và hiệu quả doanh nghiệp HOSE-HNX
+# Capital Structure & ROA — Panel Double Machine Learning
 
-Repository này chứa duy nhất pipeline nghiên cứu **VCI Panel DML v2** cho doanh nghiệp phi tài chính có cửa sổ niêm yết được xác minh trên HOSE hoặc HNX. Pipeline dựng universe lịch sử, xử lý dữ liệu bảng theo quý và ước lượng mối liên hệ giữa đòn bẩy tài chính trễ một quý với ROA TTM bằng panel-specific Double Machine Learning.
+Nghiên cứu mối liên hệ có điều kiện giữa tổng nghĩa vụ nợ, nợ vay chịu lãi và ROA của doanh nghiệp phi tài chính niêm yết trên HOSE/HNX, dùng Panel Double Machine Learning (DML). Bản tiếng Anh đã audit nằm ở [`README_EN.md`](README_EN.md) và paper hoàn chỉnh ở [`paper/capital_structure_dml_paper_en.md`](paper/capital_structure_dml_paper_en.md).
 
-## Câu hỏi nghiên cứu
+## Kết quả chính
 
-> Đòn bẩy tài chính tại quý trước liên hệ như thế nào với ROA TTM hiện tại, sau khi kiểm soát đặc điểm tài chính quan sát được, hiệu ứng quý và đặc điểm bất biến của doanh nghiệp?
+| Đặc tả | θ / ATE | p | N |
+|---|---:|---:|---:|
+| **Leverage liên tục → ROA** (đặc tả chính) | −0,02571 | 0,0038 | 16.808 |
+| Residualized leverage > median (binary, OLS, trimmed) | −0,01458 | <0,0001 | 14.201 |
+| Residualized leverage > median (binary, Random Forest, trimmed) | −0,01156 | 0,0002 | 14.100 |
+| Total liabilities/assets > 50% (binary, trimmed) | −0,01346 | <0,0001 | 12.872 |
 
-Đặc tả chính:
+Tỷ lệ nghĩa vụ nợ cao hơn gắn với ROA thấp hơn trong đặc tả chính. **Đây là mối liên hệ có điều kiện, chưa phải bằng chứng nhân quả** — placebo dùng treatment tương lai vẫn có ý nghĩa kể cả khi đã kiểm soát leverage trễ (bằng chứng phản hồi từ ROA sang nợ). Xem mục *Chẩn đoán nhận diện* bên dưới: first difference trên toàn giai đoạn có ý nghĩa, và sensitivity analysis bền hơn mức mô tả trước đây. Binary IRM là exploratory, không tương đương panel fixed effects. Xem audit đầy đủ trong [`reports/technical_economic_audit_en.md`](reports/technical_economic_audit_en.md) và checklist trong [`reports/completion_checklist_en.md`](reports/completion_checklist_en.md).
 
-\[
-ROA^{TTM}_{i,t}
-=\theta Leverage_{i,t-1}
-+g(X_{i,t-1},Quarter_t)
-+\alpha_i+\varepsilon_{i,t}
-\]
+![Hình dạng quan hệ Leverage-ROA](paper/figures/dose_response_plot.png)
 
-- Outcome: ROA TTM tại quý \(t\).
-- Treatment: tổng nợ phải trả/tổng tài sản tại \(t-1\).
-- Treatment thay thế: nợ vay có lãi/tổng tài sản tại \(t-1\).
-- Controls trễ: current ratio, quick ratio, asset turnover, gross margin và log market cap.
-- Phạm vi: HOSE-HNX, 2018-Q1 đến 2025-Q4.
+## Cấu trúc repo
 
-## Pipeline
-
-1. Tải company details, listing events, ratios TTM và balance sheet từ VCI.
-2. Lưu cache request và manifest có status, timestamp, SHA-256.
-3. Dựng historical security master và cửa sổ niêm yết thực tế.
-4. Chỉ giữ doanh nghiệp phi tài chính trong cửa sổ HOSE-HNX hợp lệ.
-5. Ghép dữ liệu, kiểm tra phương trình kế toán và tạo biến trễ chính xác theo quý.
-6. Loại toàn bộ quý có coverage dưới 50%; yêu cầu tối thiểu 12 quý/doanh nghiệp.
-7. Winsorize 1%-99% và ước lượng `DoubleMLPLPR` với Random Forest.
-8. Chạy robustness, placebo, OOF diagnostics, sensitivity và kiểm định hai sàn.
-
-Mô hình dùng `DoubleMLPanelData(static_panel=True)`, biến đổi `wg_approx`, 5 folds theo doanh nghiệp, 2 lần repeated cross-fitting và sai số chuẩn cluster theo doanh nghiệp.
-
-## Dữ liệu và kết quả hiện tại
-
-| Chỉ số | Giá trị |
-|---|---:|
-| Historical security master | 924 mã |
-| Mã có cửa sổ HOSE-HNX xác minh | 750 |
-| Master panel | 18.618 quan sát, 677 doanh nghiệp |
-| Analysis panel | 17.362 quan sát, 673 doanh nghiệp |
-| Mẫu mô hình chính | 16.808 quan sát, 622 doanh nghiệp |
-| Quý bị loại | 2018-Q1, 2021-Q2, 2021-Q3 |
-
-Kết quả chính hiện tại: \(\theta=-0.02571\), firm-clustered SE = 0.00889, p = 0.00382, CI 95% = [-0.04313; -0.00829]. Tăng leverage 10 điểm phần trăm gắn với ROA thấp hơn khoảng 0,257 điểm phần trăm, giữ các điều kiện của mô hình không đổi.
-
-Placebo dùng leverage tương lai vẫn có ý nghĩa và sensitivity cho thấy kết quả nhạy với omitted confounding. Vì vậy, kết quả chỉ được diễn giải là **mối liên hệ có điều kiện**, không phải bằng chứng nhân quả tuyệt đối.
-
-## Cấu trúc repository
-
-```text
+```
+├── paper/
+│   ├── ban_thao_v2_hoan_chinh.md   # Bài nghiên cứu đầy đủ (bản mới nhất)
+│   └── figures/                     # Hình minh họa dùng trong paper
+├── scripts/
+│   └── vci_panel_dml_v2.py         # Pipeline chính: thu thập dữ liệu, dựng panel, ước lượng DML
+├── extensions/
+│   ├── binary_treatment_irm.py     # Phần mở rộng: excess leverage + DoubleMLIRM
+│   └── dose_response_plot.py       # Vẽ biểu đồ hình dạng quan hệ sau khi partial-out
 ├── data/
-│   ├── raw/                         # Security master, listing windows, ratios, balance sheet, manifest
-│   └── processed/                   # Master panel và analysis panel HOSE-HNX
-├── reports/
-│   ├── methodology.md               # Câu hỏi, nguồn dữ liệu, sơ đồ và phương pháp
-│   ├── vci_panel_dml_v2_report.md    # Báo cáo kỹ thuật tự sinh
-│   └── vci_panel_dml_v2_ket_qua_nghien_cuu.md
-├── results/vci_panel_dml_v2/        # Kết quả, coverage, robustness và diagnostics
-├── scripts/vci_panel_dml_v2.py      # Pipeline duy nhất
-├── tests/test_vci_panel_dml_v2.py   # Unit tests
+│   ├── raw/                        # Dữ liệu thô tải từ VCI (đã cache)
+│   └── processed/                  # Panel đã dựng (master + analysis)
+├── results/vci_panel_dml_v2/       # Toàn bộ CSV kết quả (main, robustness, sensitivity, binary treatment...)
+├── reports/                        # Báo cáo tự sinh từ pipeline
+├── tests/                          # Unit tests
 └── requirements.txt
 ```
 
-## Cài đặt và chạy lại
+## Cách chạy lại
 
-```powershell
-python -m venv .venv
-& ".\.venv\Scripts\Activate.ps1"
-python -m pip install -r requirements.txt
-```
+```bash
+pip install -r requirements.txt
 
-Chạy toàn bộ pipeline:
+# 1. Dựng panel từ dữ liệu thô đã có sẵn trong data/raw/
+python scripts/vci_panel_dml_v2.py --stage panel --start 2018-Q1 --end 2025-Q4 --min-coverage 0.50
 
-```powershell
-python scripts/vci_panel_dml_v2.py --stage all --start 2018-Q1 --end 2025-Q4 --min-coverage 0.50 --min-quarters 12 --n-folds 5 --n-rep 2 --seed 2026
-```
+# 2. Ước lượng toàn bộ đặc tả chính + robustness (mất nhiều thời gian trên máy yếu — có thể chạy qua đêm)
+python scripts/vci_panel_dml_v2.py --stage models --min-coverage 0.50 --min-quarters 12 --n-folds 5 --n-rep 2 --seed 2026
 
-Có thể chạy riêng các stage `download`, `panel`, `models` hoặc `report`. Stage `download` cần truy cập VCI và có thể dùng cache trong `data/raw/vci_v2_cache/`; cache không được commit, còn các CSV tổng hợp và request manifest được lưu để kiểm toán.
+# 3. Sinh báo cáo markdown từ kết quả
+python scripts/vci_panel_dml_v2.py --stage report
 
-Chạy unit tests:
+# 4. Phần mở rộng: excess leverage + binary treatment IRM
+python extensions/binary_treatment_irm.py
 
-```powershell
+# 5. Biểu đồ hình dạng quan hệ (dose-response)
+python extensions/dose_response_plot.py
+
+# 6. Chẩn đoán nhận diện (placebo có điều kiện, kênh cơ học, FD, control, learner, sensitivity benchmark)
+python scripts/identification_diagnostics.py            # toàn bộ khối A-F (~40 phút)
+python scripts/identification_diagnostics.py --blocks B # chỉ chạy lại một khối
+
+# Chạy unit tests
 python -m unittest discover -s tests -v
 ```
 
-## Tài liệu
+## Ghi chú kỹ thuật quan trọng (đọc trước khi mở rộng thêm)
 
-Đọc [phương pháp nghiên cứu](reports/methodology.md) trước để xem sơ đồ pipeline, định nghĩa biến, quy tắc coverage và giới hạn nhận dạng. Báo cáo kết quả đầy đủ nằm tại [vci_panel_dml_v2_ket_qua_nghien_cuu.md](reports/vci_panel_dml_v2_ket_qua_nghien_cuu.md).
+1. **`DoubleMLIRM` dùng random state toàn cục cho việc chia fold**, không chỉ dựa vào `random_state` truyền cho Random Forest learners. Phải gọi `np.random.seed(seed)` ngay trước mỗi lần `.fit()` để đảm bảo tái lập — đã xác nhận bằng thực nghiệm (xem docstring trong `extensions/binary_treatment_irm.py`).
+2. **Residualized leverage** (dùng cho binary treatment) dùng OLS và Random Forest với cùng firm-grouped out-of-fold folds. R² OOF lần lượt là 12,98% và 13,65%; đây là chẩn đoán dự báo, không phải bằng chứng causal. Một IRM fit ghi nhận warning về treatment-nuisance variance và được lưu trong result CSV.
+3. **Overlap/positivity**: đặc tả tercile/quartile của excess leverage có tỷ lệ vi phạm overlap cao (42–57%) — chỉ dùng làm kiểm tra hướng tác động, không dùng làm bằng chứng chính. Chỉ median và ngưỡng cố định 50% có overlap chấp nhận được (15–24%).
+4. **`DoubleMLIRM` chưa có phiên bản panel-native** tương đương `wg_approx` trong thư viện `DoubleML` — phần binary treatment không loại bỏ được đặc điểm bất biến của từng doanh nghiệp như đặc tả chính. Đây là giới hạn đã biết, không phải lỗi.
+
+## Chẩn đoán nhận diện (12/2026)
+
+`scripts/identification_diagnostics.py` trả lời các phản biện về phương pháp. Mỗi so sánh chạy trên **cùng một mẫu**. Kết quả ở `results/vci_panel_dml_v2/identification_diagnostics.csv` và `sensitivity_benchmark.csv`.
+
+| Khối | Câu hỏi | Kết quả |
+|---|---|---|
+| A | Placebo có ý nghĩa chỉ vì leverage bền? | Không: kiểm soát L(t-1), θ(L(t+1)) = −0,038 (p<0,001) → có phản hồi ROA → nợ |
+| B | Quan hệ âm do lợi nhuận giữ lại làm tăng mẫu số? | Phần lớn không: Nợ(t-1)/Tài sản(t-4) có kiểm soát tăng trưởng = −0,049 (p<0,001). Không kiểm soát tăng trưởng thì đổi dấu (+0,016) do hiệu ứng mở rộng |
+| C | FD không có ý nghĩa vì phép biến đổi? | Không, do cửa sổ 2022–2025 quá ngắn. FD toàn giai đoạn = −0,017 (p=0,010) |
+| D | Hệ số nhảy khi thêm control do mẫu? | Không: cùng mẫu, −0,023 → −0,054…−0,061; tăng trưởng tài sản là control quan trọng |
+| E | Phụ thuộc learner? | Cùng dấu: RF −0,026, boosting −0,030, Lasso −0,047 |
+| F | 3% confounding là nhỏ hay lớn? | Robustness value 5,2% (2,3% để mất ý nghĩa); không control quan sát nào mạnh ở cả hai phía |
+
+Paper trong `paper/` **chưa** được cập nhật theo các kết quả này.
+
+## Môi trường
+
+Python ≥ 3.10, xem `requirements.txt` và `requirements-lock.txt`. Môi trường rerun được khóa ở `doubleml==0.11.3`, `scikit-learn==1.8.0`, `pandas==2.3.3`, `numpy==2.2.6`. `vnstock` chỉ cần khi tải lại dữ liệu thô (`requirements-data.txt`); phân tích và test chạy được không cần nó.

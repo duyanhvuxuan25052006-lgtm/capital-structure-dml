@@ -1,0 +1,7 @@
+# Environment used for the GitHub-ready rerun on 2026-09-11
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.8.0
+doubleml==0.11.3
+scipy==1.17.1
+requests==2.34.2
