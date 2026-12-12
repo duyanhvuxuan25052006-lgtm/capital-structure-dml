@@ -63,7 +63,9 @@ python scripts/additional_robustness.py
 python -m unittest discover -s tests -v
 ```
 
-The current package has 9 passing unit tests and a passing artifact-integrity audit. The timing/control robustness table is in `results/vci_panel_dml_v2/additional_robustness.csv`. GitHub Actions reruns the unit tests and artifact audit on every push. The binary extension now uses firm-grouped OOF first stages and quarter indicators, but it remains non-panel-native and exploratory. One IRM fit emitted a treatment-nuisance-variance warning; the warning is preserved in the result CSV and must be diagnosed before confirmatory use.
+Identification diagnostics (same-sample comparisons for the conditional placebo, the retained-earnings denominator channel, window-matched first differences, control sets, learners, and sensitivity benchmarks) are produced by `python scripts/identification_diagnostics.py` and written to `results/vci_panel_dml_v2/identification_diagnostics.csv` and `sensitivity_benchmark.csv`. The paper text has not yet been revised to reflect them. `vnstock` is needed only to re-download raw data (`requirements-data.txt`).
+
+The current package has 12 passing unit tests, including a fixture-panel coefficient-recovery test, and a passing artifact-integrity audit. The timing/control robustness table is in `results/vci_panel_dml_v2/additional_robustness.csv`. GitHub Actions reruns the unit tests and artifact audit on every push. The binary extension now uses firm-grouped OOF first stages and quarter indicators, but it remains non-panel-native and exploratory. One IRM fit emitted a treatment-nuisance-variance warning; the warning is preserved in the result CSV and must be diagnosed before confirmatory use.
 
 ## Data and citation
 
